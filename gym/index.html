@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>九龙湖体育馆 · 360° 环视 | 东大数字孪生</title>
+<meta name="description" content="拖动查看东南大学九龙湖体育馆的金属外壳、入口台阶与透明玻璃环廊。">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="preload" as="image" href="views/v06.webp">
+<link rel="stylesheet" href="gym.css">
+<script src="gym.js" defer></script>
+</head>
+<body>
+<header><a href="../#cases"><span aria-hidden="true">←</span> 建模案例</a><b>东大数字孪生</b><a href="../#contact">合作联系 <span aria-hidden="true">↗</span></a></header>
+<main>
+ <section class="top"><h1>九龙湖体育馆</h1><span>东南大学　/　建筑环视</span></section>
+ <figure>
+ <div id="stage" tabindex="0" role="region" aria-label="体育馆环视，左右拖动或用方向键切换视角">
+  <img src="views/v06.webp" alt="九龙湖体育馆东南侧" width="1440" height="900" id="frame" draggable="false" fetchpriority="high">
+  <div id="label">东南侧</div>
+  <button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
+  <div id="notice" role="status"></div>
+ </div>
+ <div class="scrub"><button id="left" aria-label="向左旋转">←</button><output id="degree">030°</output><input type="range" min="0" max="71" value="6" aria-label="旋转视角"><span>360°</span><button id="right" aria-label="向右旋转">→</button></div>
+ <figcaption id="hint">左右拖动环视，点选下方细部近看</figcaption>
+ </figure>
+ <nav aria-label="模型视角">
+  <button data-k="orbit" aria-pressed="true">360° 环视</button><button data-k="skin">金属外壳</button><button data-k="stairs">主入口</button><button data-k="lobby">玻璃门厅</button><button data-k="arc">弧形环廊</button><button data-k="ground">首层</button>
+ </nav>
+ <p>主馆按航拍数据与东入口照片建模，其余立面参照正面推定。透过玻璃可见的环廊与室内陈设为示意。</p>
+</main>
+<footer>© Nankong 版权所有　·　仅供浏览，禁止商用</footer>
+</body>
+</html>

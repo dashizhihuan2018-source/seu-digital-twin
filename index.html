@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c24">
+<meta name="description" content="Nankong 的东南大学校园数字孪生作品。从四牌楼到九龙湖，逐栋旋转浏览建筑模型。仅供在线观赏，禁止商用。">
+<meta name="author" content="Nankong">
+<title>东大数字孪生 · 数字孪生，无限可能。</title>
+<link rel="icon" href="media/logo.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="catalog.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header id="top">
+<nav class="wrap"><a href="#top" class="brand"><img width="52" height="52" src="media/logo.png" alt="">东大数字孪生</a><div><a href="#cases">建模案例</a><a href="#method">建模方法</a><a href="#rights">版权声明</a><a href="#contact">合作联系 ↗</a></div></nav>
+<section class="wrap intro">
+<p class="eyebrow">SOUTHEAST UNIVERSITY　 /　 DIGITAL TWIN</p>
+<h1>数字孪生，<br>无限可能。</h1>
+<p>从四牌楼到九龙湖，逐栋看见校园。</p>
+<a href="#cases" class="enter">浏览建筑 <span>↓</span></a>
+</section>
+<div class="wrap bar"><span>四牌楼校区　 /　 大礼堂</span><span>© Nankong　·　禁止商用</span></div>
+</header>
+<main>
+<section class="wrap" id="cases">
+<div class="eyebrow">01　/　ARCHITECTURE</div>
+<div class="line"><h2>建模案例</h2><span id="total" aria-live="polite"></span></div>
+<div class="tools"><div role="group" aria-label="选择校区"><button data-site="all" aria-pressed="true">全部</button><button data-site="s" aria-pressed="false">四牌楼</button><button data-site="j" aria-pressed="false">九龙湖</button></div>
+<input type="search" id="q" placeholder="搜索建筑名称" aria-label="搜索建筑名称" autocomplete="off"></div>
+<p class="guide">选择一栋建筑，左右拖动或按方向键环视。仅限在线浏览，禁止下载模型及商业使用。</p>
+<div id="grid"></div>
+<button id="more" hidden>查看更多建筑　＋</button>
+<noscript>建筑环视需要启用 JavaScript。也可直接进入<a href="gym/">九龙湖体育馆</a>。</noscript>
+</section>
+<section id="method"><div class="wrap"><p class="eyebrow">02　/　METHOD</p><h2>校园如何重建</h2>
+<div class="pair">
+<article><img loading="lazy" alt="四牌楼林荫道尽端的大礼堂" src="media/axis.jpg"><h3>四牌楼 · 在照片里找轴线</h3><p>从南门沿中央大道走向大礼堂，树冠挡住了两侧的墙脚。用历史图纸核对门廊与两翼，再从侧面照片辨认穹顶收边。把单体放回整校后，沿屋脊检查新旧屋面是否相互遮挡。</p></article>
+<article><img loading="lazy" alt="从空中俯瞰九龙湖校区图书馆与水面" src="media/lake.jpg"><h3>九龙湖 · 从屋顶走到入口</h3><p>从高斯实景提取屋顶轮廓，把导览图中的楼梯和内院对齐。李文正图书馆南侧平台通往二层，北侧连接首层。只有把两端放到同一个剖面里，才能看清人从哪一级台阶走入大厅。</p></article>
+</div><p class="note">本项目为 Nankong 的个人数字重建作品。环视展示建筑外观与局部构件，部分背面、尺寸和材质依据可见资料估绘，不能作为工程图纸使用。</p></div></section>
+</main>
+<footer><div class="wrap">
+<section id="contact"><div><p class="eyebrow">03　/　CONTACT</p><h2>合作联系</h2><p>建筑数字化、校园展示或研究交流，请联系 Nankong。</p></div>
+<div><a class="enter" target="_blank" rel="noopener noreferrer" href="https://github.com/dashizhihuan2018-source/seu-digital-twin/issues/new?title=合作咨询&amp;body=项目名称及合作意向">联系 Nankong <span>↗</span></a><p class="small">GitHub 公开留言，请勿填写隐私信息。</p></div></section>
+<section id="rights"><h3>版权声明</h3><p>© 2026 Nankong 版权所有。本站原创数字建筑模型、渲染图、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载、分发或用于其他项目。合作请联系 Nankong。</p>
+<p>东南大学名称及建筑名称用于识别项目对象。参考资料与第三方素材的相关权利归原权利人。校园建模参考东南大学公开资料、校区导览、鳞图绘卷团队的九龙湖实景及玄境创新原站资料。地图数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）、<a href="https://openmaptiles.org/">OpenMapTiles</a> 和 <a href="https://openfreemap.org/">OpenFreeMap</a>。</p></section>
+<div class="end"><a href="#top" class="brand"><img width="46" height="46" alt="" src="media/logo.png">东大数字孪生</a><a href="#top">回到顶部 ↑</a></div>
+</div></footer>
+<dialog aria-labelledby="name" id="viewer"><div class="vhead"><div><small id="campus"></small><h2 id="name"></h2></div><button aria-label="关闭环视" id="close">×</button></div>
+<div id="stage" tabindex="0" role="region" aria-label="拖动或使用左右方向键旋转"><canvas width="1104" height="786" aria-label="建筑环视"></canvas><span id="waiting" role="status">载入视图…</span></div>
+<div class="controls"><button aria-label="上一角度" id="prev">←</button><input type="range" id="angle" aria-label="旋转角度" value="0" min="0" max="23"><span id="deg">0°</span><button aria-label="下一角度" id="next">→</button></div>
+<div class="vfoot">© Nankong　·　仅供在线浏览，禁止商用<a href="#contact">合作联系 ↗</a></div>
+</dialog>
+</body></html>
