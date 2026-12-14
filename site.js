@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],grid=$('#grid'),more=$('#more'),viewer=$('#viewer'),stage=$('#stage'),angle=$('#angle'),ctx=$('canvas').getContext('2d');
 let site='all',limit=12,active=null,pos=0,drag=null,cache=new Map(),tick=0,returnTo=null;
-const area=id=>id.startsWith('s')?'四牌楼':'九龙湖',file=(id,k)=>'views/'+id+'/'+String(k).padStart(2,'0')+'.webp';
+const area=id=>id.startsWith('s')?'四牌楼':'九龙湖',file=(id,k)=>'views/'+id+'/'+String(k).padStart(2,'0')+'.webp?v=2';
 const norm=s=>s.toLowerCase().replace(/第|[\s·（）-]/g,'').replace(/[一二三四五六七八]/g,t=>' 一二三四五六七八'.indexOf(t)).replace(/教学楼/g,'教');
 function list(){
  let term=norm($('#q').value),matches=buildings.filter(([id,n])=>(site==='all'||id.startsWith(site)||site==='j'&&id==='gym')&&norm(area(id)+n+id+(id==='gym'?'体育馆':'')+(id==='s099'?'东南大学大礼堂':'')).includes(term));
@@ -20,7 +20,7 @@ all('[data-site]').forEach(b=>b.onclick=()=>{site=b.dataset.site;limit=12;all('[
 $('#q').oninput=()=>{limit=12;list()};more.onclick=()=>{let prev=limit;limit+=12;list();grid.children[prev]?.focus({preventScroll:true})};
 function image(k){if(cache.has(k))return cache.get(k);let v=new Image();v.src=file(active,k);cache.set(k,v);return v}
 async function show(k){
- pos=(k+24)%24;angle.value=pos;$('#deg').textContent=pos*15+'°';let q=++tick;
+ pos=((k%24)+24)%24;angle.value=pos;$('#deg').textContent=pos*15+'°';let q=++tick;
  try{let v=image(pos);await v.decode();if(q!==tick)return;ctx.drawImage(v,0,0);$('#waiting').hidden=true;for(let d of [-2,-1,1,2])image((pos+d+24)%24)}
  catch{if(q===tick){cache.delete(pos);$('#waiting').textContent='加载失败，请切换角度重试';$('#waiting').hidden=false}}
 }
@@ -39,3 +39,31 @@ stage.onpointerdown=e=>{if(!e.isPrimary)return;drag=[e.clientX,pos,e.pointerId];
 stage.onpointermove=e=>{if(!drag||drag[2]!==e.pointerId)return;let n=drag[1]+Math.round((drag[0]-e.clientX)/Math.max(11,stage.clientWidth/22));if((n+240)%24!==pos)show(n)};
 stage.onlostpointercapture=()=>{drag=null};
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);list();route();
+const contact=$('#wechat');
+function openContact(){
+ if(!contact.open)contact.showModal();
+ document.body.style.overflow='hidden';
+}
+all('[data-contact]').forEach(a=>a.onclick=e=>{e.preventDefault();openContact()});
+$('#dismiss').onclick=()=>contact.close();
+contact.onclose=()=>{if(!viewer.open)document.body.style.overflow='';if(location.hash==='#contact')history.replaceState(null,'','#contact-info')};
+$('#contact').id='contact-info';
+contact.onclick=e=>{const r=contact.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close()};
+function openFromLink(){if(location.hash==='#contact')openContact()}
+addEventListener('hashchange',openFromLink);openFromLink();
+const film=$('#film'),premiere=$('#premiere');
+function startFilm(src){
+ premiere.hidden=false;film.muted=true;film.src=src;
+ const play=()=>film.play().catch(()=>{film.controls=true});
+ if(!location.hash)play();
+ $('#sound').onclick=()=>{film.muted=!film.muted;play()};
+ film.onvolumechange=()=>{$('#sound').textContent=film.muted?'开启声音':'静音'};
+ $('#fullscreen').onclick=async()=>{play();try{if(document.fullscreenElement)await document.exitFullscreen();else if(premiere.requestFullscreen)await premiere.requestFullscreen();else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()}catch{film.controls=true}};
+ document.addEventListener('fullscreenchange',()=>{$('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏播放'});
+ const exit=()=>{film.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ $('#premiere a').onclick=exit;
+ film.onended=()=>{exit();if(premiere.getBoundingClientRect().top>-100)$('#top').scrollIntoView()};
+ film.onerror=()=>{premiere.hidden=true};
+ new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&!document.fullscreenElement)film.pause()}).observe(premiere)
+}
+if(film.dataset.release)startFilm(film.dataset.release);
