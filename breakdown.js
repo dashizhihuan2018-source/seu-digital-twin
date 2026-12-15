@@ -62,7 +62,8 @@
   for (const event of ['playing','pause','ended','error','waiting']) main.addEventListener(event,wake);
   for (const event of ['pointermove','pointerdown','keydown','focusin','scroll']) addEventListener(event,wake,{passive:true});
 
-  let intro;
+  let intro, cancelled = false;
+  function cancelIntro() { cancelled = true; clearTimeout(intro); }
   function bind(video, other) {
     const panel = video.closest('.cinema');
     const get = selector => panel.querySelector(selector);
@@ -79,13 +80,13 @@
       }
     }
     function run() {
-      clearTimeout(intro);
+      cancelIntro();
       other.pause();
       load();
       video.play().catch(() => { panel.classList.remove('loading'); state(); });
     }
     function toggle() {
-      clearTimeout(intro);
+      cancelIntro();
       if (video.paused || video.ended) run(); else video.pause();
     }
     function state() {
@@ -129,7 +130,7 @@
       } catch { video.controls = true; }
     };
     bar.oninput = () => {
-      clearTimeout(intro);
+      cancelIntro();
       if (video.readyState) video.currentTime = +bar.value;
       else { seekTo = +bar.value; load(); }
       progress();
@@ -158,7 +159,7 @@
     document.addEventListener('fullscreenchange',state);
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && !document.fullscreenElement && !video.webkitDisplayingFullscreen) {
-        if (video===main) clearTimeout(intro);
+        if (video===main) cancelIntro();
         video.pause();
       }
     }).observe(panel);
@@ -196,12 +197,12 @@
     one('#premiere').scrollIntoView(); main.currentTime = 0; feature.run();
   };
   one('#skip').onclick = e => {
-    e.preventDefault(); clearTimeout(intro); main.pause();
+    e.preventDefault(); cancelIntro(); main.pause();
     history.pushState(null,'','#breakdown');
     fx.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
   };
   document.querySelectorAll('[data-contact]').forEach(a => a.addEventListener('click',() => {
-    clearTimeout(intro); main.pause(); reel.pause();
+    cancelIntro(); main.pause(); reel.pause();
   }));
   if (!main.hasAttribute('src')) {
     new IntersectionObserver(([entry], observer) => {
@@ -209,8 +210,14 @@
     },{threshold:.25}).observe(main);
   } else if (!reduced.matches) {
     feature.load();
-    intro = setTimeout(() => {
+    // Give the original still time to paint while the movie buffers.
+    const cover = new Image();
+    cover.src = main.poster;
+    const ready = cover.decode().catch(() => {});
+    intro = setTimeout(async () => {
+      await Promise.race([ready.then(() => new Promise(resolve=>setTimeout(resolve,850))), new Promise(resolve=>setTimeout(resolve,3000))]);
+      if (cancelled || main.currentTime>0 || !main.paused || !reel.paused) return;
       if (main.getBoundingClientRect().bottom > innerHeight*.42 && !document.querySelector('dialog[open]')) feature.run();
-    },1800);
+    },950);
   }
 })();
