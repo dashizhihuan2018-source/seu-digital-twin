@@ -10,7 +10,7 @@ function list(){
  for(let [id,n] of matches.slice(0,limit)){
  let a=document.createElement('a');a.className='card';a.dataset.id=id;a.href=id==='gym'?'gym/':'#view-'+id;
  a.innerHTML='<div><img loading="lazy" width="1104" height="786" draggable="false" alt="" src="'+(id==='gym'?'gym/views/v06.webp':file(id,0))+'"><b>360°</b></div><small>'+area(id)+'校区</small><h3>'+n+'<span>↗</span></h3>';
- if(id!=='gym')a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();returnTo=a;history.pushState({orbit:true},'',a.hash);route()});
+ if(id!=='gym')a.addEventListener('click',openView);
  grid.appendChild(a)
  }
  more.hidden=matches.length<=limit;
@@ -24,6 +24,17 @@ async function show(k){
  try{let v=image(pos);await v.decode();if(q!==tick)return;ctx.drawImage(v,0,0);$('#waiting').hidden=true;for(let d of [-2,-1,1,2])image((pos+d+24)%24)}
  catch{if(q===tick){cache.delete(pos);$('#waiting').textContent='加载失败，请切换角度重试';$('#waiting').hidden=false}}
 }
+function openView(e){
+ const link=e.currentTarget;
+ if(!link.hash.startsWith('#view-')||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ $('#fx-player').pause();
+ $('#film').pause();
+ returnTo=link;
+ history.pushState({orbit:true},'',link.hash);
+ route();
+}
+$('#orbit').addEventListener('click',openView);
 function route(){
  const item=buildings.find(([id])=>id!=='gym'&&location.hash==='#view-'+id);
  if(!item){if(viewer.open){viewer.close();document.body.style.overflow='';active=null;tick++;cache.clear();returnTo?.focus({preventScroll:true});returnTo=null}return}
@@ -51,69 +62,3 @@ $('#contact').id='contact-info';
 contact.onclick=e=>{const r=contact.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close()};
 function openFromLink(){if(location.hash==='#contact')openContact()}
 addEventListener('hashchange',openFromLink);openFromLink();
-const film=$('#film'),premiere=$('#premiere');
-const timeline=$('#timeline'),playBtn=$('#play'),sound=$('#sound'),errorMsg=$('#play-error');
-let introTimer,hideTimer;
-const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function refresh(){
- const duration=film.duration;
- if(Number.isFinite(duration)&&duration>0){
-  timeline.max=duration;timeline.value=film.currentTime;
-  $('#timestamp').textContent=clock(film.currentTime)+' / '+clock(duration);
-  timeline.setAttribute('aria-valuetext',$('#timestamp').textContent);
- }
- playBtn.textContent=film.paused?'播放':'暂停';
- sound.textContent=film.muted?'开启声音':'静音';
-}
-function wake(){
- premiere.classList.remove('idle');clearTimeout(hideTimer);
- if(!film.paused)hideTimer=setTimeout(()=>premiere.classList.add('idle'),1600);
-}
-function stop(){
- clearTimeout(introTimer);film.pause();wake();
- if(document.fullscreenElement===premiere)document.exitFullscreen().catch(()=>{});
-}
-function loadFilm(){
- if(!film.getAttribute('src')||film.error){
-  errorMsg.hidden=true;film.src=film.dataset.release;film.load();
- }
-}
-function playFilm(){
- clearTimeout(introTimer);loadFilm();
- film.play().catch(()=>{refresh();wake()});
-}
-function enterSite(){
- stop();history.replaceState(null,'','#top');
- requestAnimationFrame(()=>$('#top').scrollIntoView({block:'start'}));
-}
-function startFilm(showCover){
- premiere.hidden=false;film.muted=true;$('#fx-player')?.pause();premiere.scrollIntoView({behavior:'instant'});loadFilm();
- if(film.readyState)film.currentTime=0;
- clearTimeout(introTimer);
- if(showCover)introTimer=setTimeout(playFilm,1800);else playFilm();
-}
-$('#skip').onclick=e=>{e.preventDefault();enterSite()};
-$('#replay').onclick=e=>{e.preventDefault();history.replaceState(null,'','#premiere');startFilm(false)};
-playBtn.onclick=film.onclick=()=>{if(film.paused)playFilm();else film.pause()};
-sound.onclick=()=>{film.muted=!film.muted;playFilm()};
-timeline.oninput=()=>{if(film.readyState)film.currentTime=+timeline.value;wake()};
-$('#fullscreen').onclick=async()=>{
- try{
-  if(document.fullscreenElement)await document.exitFullscreen();
-  else{playFilm();if(premiere.requestFullscreen)await premiere.requestFullscreen();
-   else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();else film.controls=true}
- }catch{film.controls=true}
-};
-document.addEventListener('fullscreenchange',()=>{$('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏播放'});
-for(const evt of ['pointermove','pointerdown','keydown','focusin'])premiere.addEventListener(evt,wake);
-for(const evt of ['timeupdate','loadedmetadata','volumechange'])film.addEventListener(evt,refresh);
-film.onpause=film.onplay=()=>{refresh();wake()};
-film.onended=()=>{
- if(premiere.getBoundingClientRect().bottom<=innerHeight/2)return;
- stop();history.replaceState(null,'','#breakdown');
- requestAnimationFrame(()=>$('#breakdown').scrollIntoView());
-};
-film.onerror=()=>{errorMsg.hidden=false;refresh();wake()};
-new IntersectionObserver(([e])=>{if(e.intersectionRatio<.2&&premiere.getBoundingClientRect().bottom<innerHeight*.2&&!document.fullscreenElement)stop()},{threshold:[0,.2]}).observe(premiere);
-window.addEventListener('hashchange',()=>{if(location.hash==='#premiere'||!location.hash)startFilm(true);else stop()});
-if(!location.hash||location.hash==='#premiere')startFilm(true);
