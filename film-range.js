@@ -48,11 +48,13 @@ async function streamFilm(request,start,end) {
     if (tag) version = tag;
     return response;
   }
+  // Stream the opening (about 13 seconds) in one response, never waiting
+  // for a block to finish before forwarding its bytes to the decoder.
   // Leave most of the link to the current reader. Overlap only its tail
   // with the next request so a slow connection does not starve frame one.
   function nextBlock() {
     const first = next;
-    next = Math.min(end + 1, first === 0 ? MiB/2 : first < 2*MiB ? 2*MiB : first+4*MiB);
+    next = Math.min(end + 1, first + (first === 0 ? 8 : 4)*MiB);
     return read(first,next-1).then(res => ({
       reader:res.body.getReader(), length:next-first
     }));
@@ -72,7 +74,7 @@ async function streamFilm(request,start,end) {
         const chunk = await current.read();
         if (!chunk.done) {
           remaining -= chunk.value.byteLength;
-          if (!pending && next <= end && remaining <= (next < 2*MiB ? 128 : 512)*1024)
+          if (!pending && next <= end && remaining <= 1.25*MiB)
             pending = nextBlock().catch(() => null);
           controller.enqueue(chunk.value);
           return;
