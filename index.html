@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#20341c">
 <meta name="description" content="Nankong 的东南大学校园数字孪生作品。从四牌楼到九龙湖，逐栋旋转浏览建筑模型。仅供在线观赏，禁止商用。">
 <meta property="og:title" content="东大数字孪生 · Nankong">
 <meta property="og:image" content="https://dashizhihuan2018-source.github.io/seu-digital-twin/media/cover.jpg">
 <meta name="author" content="Nankong">
 <title>东大数字孪生 · 数字孪生，无限可能。</title>
+<link rel="preload" as="image" href="media/cover.jpg" fetchpriority="high">
 <link rel="icon" href="media/logo.png">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <script defer src="catalog.js?v=2"></script>
-<script defer src="site.js?v=5"></script>
-<link rel="stylesheet" href="breakdown.css?v=5">
-<script defer src="breakdown.js?v=5"></script>
+<script defer src="site.js?v=6"></script>
+<link rel="stylesheet" href="breakdown.css?v=6">
+<script defer src="breakdown.js?v=6"></script>
 </head>
 <body>
 <div id="top"></div>
@@ -29,19 +30,20 @@
 </header>
 <main>
 <section id="premiere" aria-labelledby="headline">
- <div class="film-inner"><svg class="drawing" viewBox="0 0 540 170" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
- <defs><g id="wing">
- <path d="M9 148V80H185V148M14 80V74H67V80M69 82H185M10 85H184M65 85V148M68 85V148M10 104H184M10 123H184M10 143H185M8 148H218M6 151H227"/>
- <path d="M22 90h7v10h-7zM22 109h7v10h-7zM22 128h7v10h-7zM38 90h7v10h-7zM38 109h7v10h-7zM38 128h7v10h-7zM54 90h7v10h-7zM54 109h7v10h-7zM54 128h7v10h-7zM76 90h7v10h-7zM76 109h7v10h-7zM76 128h7v10h-7zM92 90h7v10h-7zM92 109h7v10h-7zM92 128h7v10h-7zM108 90h7v10h-7zM108 109h7v10h-7zM108 128h7v10h-7zM124 90h7v10h-7zM124 109h7v10h-7zM124 128h7v10h-7zM140 90h7v10h-7zM140 109h7v10h-7zM140 128h7v10h-7zM156 90h7v10h-7zM156 109h7v10h-7zM156 128h7v10h-7zM172 90h7v10h-7zM172 109h7v10h-7zM172 128h7v10h-7z"/>
- </g></defs>
- <use href="#wing"/><use href="#wing" transform="translate(540 0) scale(-1 1)"/>
- <path d="M185 149V78H355V149M197 78V69H343V78M201 69Q210 30 249 27H291Q330 30 339 69M250 27V15L270 9 290 15V27M250 17H290M257 17V27M264 17V27M276 17V27M283 17V27M270 9V3M201 69H339M197 74H343M209 90H331L270 66ZM221 86H319L270 70ZM213 90V146H327V90M211 95H329M213 126H327M213 129H327M209 146H331M205 151H335M200 155H340M192 158H348M192 100H204V115H192ZM336 100H348V115H336Z"/>
- <path d="M250 27Q222.4 37 208.0 69M254 27Q231.92000000000002 37 220.4 69M258 27Q241.44 37 232.8 69M262 27Q250.96 37 245.2 69M266 27Q260.48 37 257.6 69M270 27Q270.0 37 270.0 69M274 27Q279.52 37 282.4 69M278 27Q289.04 37 294.8 69M282 27Q298.56 37 307.2 69M286 27Q308.08 37 319.6 69M290 27Q317.6 37 332.0 69M221 95h5v31h-5zM244 95h5v31h-5zM267 95h5v31h-5zM290 95h5v31h-5zM313 95h5v31h-5zM239 131h11v15h-11zM265 131h11v15h-11zM291 131h11v15h-11z"/>
- <path d="M0 158H540M270 0V170M9 63V165M531 63V165M183 63V168M357 63V168" opacity=".62" stroke-dasharray="4 4"/>
-</svg>
+ <div class="film-inner">
    <div class="cinema" id="main-screen">
      <div class="frame">
-      <video id="film" data-release="media/seu-film.mp4" data-short="media/seu-film.mp4" muted playsinline preload="none" poster="media/cover.jpg" controlslist="nodownload" aria-label="东大数字孪生 · 双校区宣传片，内嵌中文字幕"></video>
+      <canvas id="ambient" width="128" height="72" aria-hidden="true"></canvas>
+      <video id="film" data-release="media/seu-film.mp4" data-short="media/seu-film.mp4" muted playsinline preload="auto" poster="media/cover.jpg" controlslist="nodownload" aria-label="东大数字孪生 · 双校区宣传片，内嵌中文字幕"></video>
+      <script>
+        // Let the media loader fill its own buffer while the rest of the page parses.
+        (() => {
+          const video = document.getElementById('film');
+          if (new URLSearchParams(location.search).get('film') === 'short')
+            video.dataset.release = video.dataset.short;
+          if (['', '#top', '#premiere'].includes(location.hash)) video.src = video.dataset.release;
+        })();
+      </script>
       <button class="big-play" aria-label="播放宣传片"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg></button>
      </div>
      <div class="transport">
@@ -56,7 +58,7 @@
    </div>
    <div class="film-caption">
     <div class="film-title"><p class="kicker">CAMPUS FILM</p><h1 id="headline">四牌楼 <svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg> <span>九龙湖</span></h1></div>
-    <div class="hero-actions"><a class="journal" href="film.html">宣传片制作手记 ↗</a><a class="discover" href="#breakdown" id="skip">向下探索<svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13L12 21 20 13"/></svg></a></div>
+    <div class="hero-actions"><a class="journal" href="film.html">宣传片制作手记 ↗</a><a class="discover" href="#breakdown" id="skip">拆解镜头<svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13L12 21 20 13"/></svg></a></div>
    </div>
  </div>
 </section>

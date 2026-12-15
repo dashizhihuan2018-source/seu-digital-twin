@@ -20,19 +20,48 @@
       if (i === Math.max(0,index)) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
+    document.body.classList.toggle('at-film', scrollY < innerHeight - links.parentElement.offsetHeight);
     queued = false;
   }
   addEventListener('scroll', () => {
     if (!queued) { queued = true; requestAnimationFrame(highlight); }
   }, {passive:true});
   highlight();
+  addEventListener("resize",highlight);
 
   const time = s => [Math.floor(s/60), Math.floor(s%60)].map(n => String(n).padStart(2,'0')).join(':');
   const name = (el, value) => { el.title = value; el.setAttribute('aria-label',value); };
   const fx = one('#breakdown');
   const main = one('#film');
-  if (new URLSearchParams(location.search).get('film') === 'short') main.dataset.release = main.dataset.short;
+
   const reel = one('#fx-player');
+  const ambient = one('#ambient');
+  const brush = ambient.getContext('2d',{alpha:false});
+  // Soft edge extension with one decoder and no extra media requests.
+  function sample() {
+    if (!brush || main.readyState < 2 || document.fullscreenElement || Math.abs(innerWidth/innerHeight-16/9)<.01) return;
+    brush.drawImage(main, 0, 0, ambient.width, ambient.height);
+  }
+  let frames;
+  main.addEventListener('playing', () => {
+    sample(); clearInterval(frames);
+    if (!reduced.matches) frames = setInterval(sample, 160);
+  });
+  for (const event of ['pause','waiting','ended','error','emptied'])
+    main.addEventListener(event, () => clearInterval(frames));
+  main.addEventListener('seeked',sample);
+  addEventListener('resize',sample);
+  let hide;
+  function wake() {
+    clearTimeout(hide);
+    document.body.classList.remove('watching');
+    if (!main.paused && !main.ended) hide = setTimeout(() => {
+      if (!main.paused && !main.ended && main.readyState >= 3) document.body.classList.add('watching');
+    },2600);
+  }
+  for (const event of ['playing','pause','ended','error','waiting']) main.addEventListener(event,wake);
+  for (const event of ['pointermove','pointerdown','keydown','focusin','scroll']) addEventListener(event,wake,{passive:true});
+
   let intro;
   function bind(video, other) {
     const panel = video.closest('.cinema');
@@ -80,6 +109,14 @@
       get('.length').textContent = time(length);
       bar.setAttribute('aria-valuetext',time(value)+' / '+time(length));
     }
+    function buffered() {
+      let end = 0;
+      for (let i=0; i<video.buffered.length; i++) {
+        if (video.buffered.start(i)<=video.currentTime+.15) end=video.buffered.end(i);
+      }
+      bar.style.setProperty('--buffered',(video.duration ? 100*end/video.duration : 0)+'%');
+    }
+    video.onprogress = video.onseeked = video.onemptied = buffered;
     play.onclick = poster.onclick = video.onclick = toggle;
     sound.onclick = () => { video.muted = !video.muted; if (video.paused && !video.muted) run(); };
     full.onclick = async () => {
@@ -114,7 +151,7 @@
         video.pause();
       }
     }).observe(panel);
-    state(); progress();
+    state(); progress(); buffered();
     return {load,run,toggle,change(url,image,title) {
       seekTo = null; video.pause(); panel.classList.remove('started');
       video.poster = image; video.dataset.release = url;
@@ -155,7 +192,11 @@
   document.querySelectorAll('[data-contact]').forEach(a => a.addEventListener('click',() => {
     clearTimeout(intro); main.pause(); reel.pause();
   }));
-  if (['','#top','#premiere'].includes(location.hash) && !reduced.matches) {
+  if (!main.hasAttribute('src')) {
+    new IntersectionObserver(([entry], observer) => {
+      if (entry.intersectionRatio >= .25) { feature.load(); observer.disconnect(); }
+    },{threshold:.25}).observe(main);
+  } else if (!reduced.matches) {
     feature.load();
     intro = setTimeout(() => {
       if (main.getBoundingClientRect().bottom > innerHeight*.42 && !document.querySelector('dialog[open]')) feature.run();

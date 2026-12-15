@@ -1,5 +1,5 @@
 'use strict';
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],grid=$('#grid'),more=$('#more'),viewer=$('#viewer'),stage=$('#stage'),angle=$('#angle'),ctx=$('canvas').getContext('2d');
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],grid=$('#grid'),more=$('#more'),viewer=$('#viewer'),stage=$('#stage'),angle=$('#angle'),ctx=$('#stage canvas').getContext('2d');
 let site='all',limit=12,active=null,pos=0,drag=null,cache=new Map(),tick=0,returnTo=null;
 const area=id=>id.startsWith('s')?'四牌楼':'九龙湖',file=(id,k)=>'views/'+id+'/'+String(k).padStart(2,'0')+'.webp?v=2';
 const norm=s=>s.toLowerCase().replace(/第|[\s·（）-]/g,'').replace(/[一二三四五六七八]/g,t=>' 一二三四五六七八'.indexOf(t)).replace(/教学楼/g,'教');
