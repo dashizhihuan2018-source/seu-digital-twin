@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092a24">
+<title>滑动对照 · 东大数字孪生</title>
+<meta name="description" content="拖动分界线，让李文正图书馆的门厅从实拍切换到模型，再看四牌楼和九龙湖五处校园细节的建模变化。">
+<link rel="icon" href="../media/hall.svg">
+<link rel="stylesheet" href="compare.css">
+<script defer src="compare.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="../"><img src="../media/hall.svg" width="37" height="37" alt="">东大数字孪生</a>
+ <h1>滑动对照</h1>
+ <nav aria-label="主导航"><a href="../#premiere">宣传片</a><a href="../#breakdown">拆解镜头</a><a href="../#cases">建筑环视</a></nav>
+ <a class="home" href="../">返回首页 ↗</a>
+</header>
+<main>
+ <section id="screen" aria-label="滑动对照">
+  <div id="frame" role="slider" tabindex="0" aria-label="左右拖动或按方向键调整左图占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+   <div id="pair"></div>
+   <span id="left"></span><span id="right"></span>
+   <div class="rail"><b><svg viewBox="0 0 32 24"><path d="M10 5l-7 7 7 7m12-14 7 7-7 7"/></svg></b></div>
+  </div>
+  <div id="status" role="status">正在载入对照图…</div>
+ </section>
+ <section class="caption" aria-label="画面说明">
+  <div aria-live="polite"><div class="location"><small id="where"></small><h2 id="title"></h2></div><p id="detail"></p></div>
+  <div class="tools">
+   <button id="play" aria-label="自动演示" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/><path d="M7 4v16M17 4v16"/></svg><span>自动演示</span></button>
+   <button id="fit" aria-label="看全图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg><span>看全图</span></button>
+  </div>
+ </section>
+ <div class="strip" role="group" aria-label="切换对照案例">
+  <button data-id="hall">实景还原</button>
+  <button data-id="facade">建筑立面</button>
+  <button data-id="studio">透窗陈设</button>
+  <button data-id="avenue">道路铺装</button>
+  <button data-id="garden">植被层次</button>
+  <button data-id="lake">水面倒影</button>
+ </div>
+</main>
+<footer>
+ <p>左右拖动分界线，或用方向键微调。只有门厅左图为实拍，其余画面均为不同阶段的模型预览。</p>
+ <p>© 2026 Nankong　仅供在线浏览，禁止商用。参考资料权利归原权利人。<a href="../#rights">完整版权声明 ↗</a></p>
+</footer>
+</body>
+</html>

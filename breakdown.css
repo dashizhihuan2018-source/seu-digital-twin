@@ -234,3 +234,34 @@
 .stepper button:hover,.picker a:hover{color:white}
 @media(max-width:600px){.picker .stepper{order:3;width:100%;justify-content:space-between}.picker a{margin-left:auto}.picker label{display:none}.picker select{max-width:70%}.picker{gap:4px 9px;margin-bottom:12px}}
 @media(max-width:380px){.picker{font-size:13px}}
+
+/* Sliding comparison feature */
+.compare-shortcut{display:none}
+.compare-feature{display:block;background:#092a24;color:var(--gold);padding:clamp(38px,5vw,90px) 0}
+.compare-feature .wrap{display:grid;grid-template-columns:2fr 3fr;gap:5vw;align-items:center}
+.compare-feature .kicker{color:inherit}
+.compare-feature h2{font:600 clamp(36px,5vw,84px)/1.2 "Songti SC",STSong,serif;letter-spacing:.04em}
+.compare-feature h2 span{font:400 .62em var(--sans)}
+.compare-feature h2+p{color:#dbe3d6;max-width:21em;margin-top:18px}
+.compare-feature:hover,.compare-shortcut:hover{color:#ffe3a4}
+.compare-cover{aspect-ratio:1.817;position:relative;--line:50%;overflow:hidden}
+.compare-cover img{position:absolute;inset:0;width:100%;height:100%}
+.compare-cover img+img{clip-path:inset(0 calc(100% - var(--line)) 0 0);transition:clip-path .7s}
+.compare-cover i{position:absolute;inset:0 auto 0 var(--line);width:2px;background:white;transition:left .7s}
+.compare-cover i:before{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid white;border-radius:50%;background:var(--forest);width:42px;height:42px;font:24px/1 Arial}
+.compare-feature:is(:hover,:focus-visible) .compare-cover{--line:32%}
+@media(min-width:941px){
+ .mast #links a,.at-film .mast #links a{padding-inline:clamp(8px,calc(3vw - 20px),32px);white-space:nowrap}
+}
+@media(max-width:940px){
+ .compare-shortcut{display:block;margin-left:auto;font-size:13px;white-space:nowrap}
+ #links a{height:clamp(40px,calc((100dvh - var(--nav))/7),52px)}
+}
+@media(max-width:700px){
+ .compare-feature .wrap{grid-template-columns:1fr}
+ .compare-feature h2+p{margin-top:9px;font-size:14px;max-width:none}
+}
+@media(max-width:380px){
+ .mast nav{gap:6px}
+ .compare-shortcut{font-size:12px}
+}
