@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],grid=$('#grid'),more=$('#more'),viewer=$('#viewer'),stage=$('#stage');
-let site='all',limit=12,active=null,returnTo=null;
+let site='all',offset=0,active=null,returnTo=null;
 const area=id=>id.startsWith('s')?'四牌楼':'九龙湖',file=(id,k)=>'views/'+id+'/'+String(k).padStart(2,'0')+'.webp?v=2';
 const norm=s=>s.toLowerCase().replace(/第|[\s·（）-]/g,'').replace(/[一二三四五六七八]/g,t=>' 一二三四五六七八'.indexOf(t)).replace(/教学楼/g,'教');
 // Native lazy-loading can fetch several screens ahead on slow connections.
@@ -8,29 +8,37 @@ const pictures = new IntersectionObserver(entries => {
  for (const {target, isIntersecting} of entries) {
   if (!isIntersecting) continue;
   pictures.unobserve(target);
-  if (target.matches('.dusk')) target.style.setProperty('--dusk-image','url(media/dusk.jpg)');
-  else target.src = target.dataset.src;
+  target.src = target.dataset.src;
  }
 }, {rootMargin:'240px 0px'});
-pictures.observe($('.dusk'));
-all('.pair img[data-src]').forEach(img=>pictures.observe(img));
+const previous=$('#prev');
+const pageSize=()=>innerHeight<650 ? (innerWidth<=760 ? 2 : 4) : (innerWidth<=760 ? 4 : 8);
+let size=pageSize();
+addEventListener('resize',()=>{
+ if(size===pageSize())return;
+ size=pageSize();offset=Math.floor(offset/size)*size;list();
+});
 function list(){
  let term=norm($('#q').value),matches=buildings.filter(([id,n])=>(site==='all'||id.startsWith(site)||site==='j'&&id==='gym')&&norm(area(id)+n+id+(id==='gym'?'体育馆':'')+(id==='s099'?'东南大学大礼堂':'')).includes(term));
  $('#total').textContent=matches.length+' 组建筑环视';
  grid.querySelectorAll('img').forEach(img=>pictures.unobserve(img));
  grid.replaceChildren();
- for(let [id,n] of matches.slice(0,limit)){
+ for(let [id,n] of matches.slice(offset,offset+size)){
  let a=document.createElement('a');a.className='card';a.dataset.id=id;a.href='#view-'+id;
  a.innerHTML='<div><img loading="lazy" width="1104" height="786" draggable="false" alt="" data-src="'+(id==='gym'?'gym/views/v06.webp':file(id,0))+'"><b>3D　↗</b></div><small>'+area(id)+'校区</small><h3>'+n+'<span>↗</span></h3>';
  a.addEventListener('click',openView);
  grid.appendChild(a);
  pictures.observe(a.querySelector('img'));
  }
- more.hidden=matches.length<=limit;
+ previous.disabled=offset===0;
+ more.disabled=offset+size>=matches.length;
+ $('#page').textContent=matches.length?(offset/size+1)+' / '+Math.ceil(matches.length/size):'0 / 0';
  if(!matches.length)grid.textContent='没有找到这栋建筑。请换一个名称或选择全部校区。'
 }
-all('[data-site]').forEach(b=>b.onclick=()=>{site=b.dataset.site;limit=12;all('[data-site]').forEach(v=>v.setAttribute('aria-pressed',v===b));list()});
-$('#q').oninput=()=>{limit=12;list()};more.onclick=()=>{let prev=limit;limit+=12;list();grid.children[prev]?.focus({preventScroll:true})};
+all('[data-site]').forEach(b=>b.onclick=()=>{site=b.dataset.site;offset=0;all('[data-site]').forEach(v=>v.setAttribute('aria-pressed',v===b));list()});
+$('#q').oninput=()=>{offset=0;list()};
+previous.onclick=()=>{offset-=size;list()};
+more.onclick=()=>{offset+=size;list()};
 let job=null,action=null,ownsScreen=false;
 const native=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function fullscreen(){
@@ -150,7 +158,7 @@ function openContact(){
 all('[data-contact]').forEach(a=>a.onclick=e=>{e.preventDefault();openContact()});
 $('#dismiss').onclick=()=>contact.close();
 contact.onclose=()=>{if(!viewer.open)document.body.style.overflow='';if(location.hash==='#contact')history.replaceState(null,'','#contact-info')};
-$('#contact').id='contact-info';
+
 contact.onclick=e=>{const r=contact.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close()};
 function openFromLink(){if(location.hash==='#contact')openContact()}
 addEventListener('hashchange',openFromLink);openFromLink();

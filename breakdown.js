@@ -20,7 +20,7 @@
       if (i === Math.max(0,index)) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
-    document.body.classList.toggle('at-film', one('#breakdown').getBoundingClientRect().top > one('.mast').offsetHeight + 1);
+    document.body.classList.toggle('at-film', index <= 0);
     queued = false;
   }
   addEventListener('scroll', () => {
@@ -29,38 +29,95 @@
   highlight();
   addEventListener("resize",highlight);
 
+  // Trackpads emit several events per gesture. Leave pinch zoom, lists and tall pages native.
+  const stops = [...document.querySelectorAll('main > section, footer#contact-info')];
+  let still, turning = false;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) ||
+        document.fullscreenElement || document.querySelector('dialog[open]') ||
+        e.target.closest('select, input, #links')) return;
+    const index = stops.findLastIndex(el => el.getBoundingClientRect().top <= 1);
+    if (index < 0) return;
+    const {top,bottom} = stops[index].getBoundingClientRect();
+    if (!turning && (e.deltaY > 0 ? bottom > innerHeight+1 : top < -1)) return;
+    e.preventDefault();
+    clearTimeout(still);
+    still = setTimeout(()=>turning=false, 420);
+    if (turning || (e.deltaMode === 0 && Math.abs(e.deltaY)<3)) return;
+    const target = stops[index+Math.sign(e.deltaY)];
+    if (!target) return;
+    turning = true;
+    target.scrollIntoView({block:e.deltaY<0?'end':'start'});
+  }, {passive:false});
+
   const time = s => [Math.floor(s/60), Math.floor(s%60)].map(n => String(n).padStart(2,'0')).join(':');
   const name = (el, value) => { el.title = value; el.setAttribute('aria-label',value); };
   const fx = one('#breakdown');
   const main = one('#film');
 
   const reel = one('#fx-player');
-  const ambient = one('#ambient');
-  const brush = ambient.getContext('2d',{alpha:false});
-  // Soft edge extension with one decoder and no extra media requests.
-  function sample() {
-    if (!brush || main.readyState < 2 || document.fullscreenElement || Math.abs(innerWidth/innerHeight-16/9)<.01) return;
-    brush.drawImage(main, 0, 0, ambient.width, ambient.height);
+  const theater = one('#theater');
+  const short = new URLSearchParams(location.search).get('film') === 'short';
+  const source = short ? 'media/seu-film.mp4' : 'media/seu-campus-152.mp4';
+  if (short) {
+    one('#play small').textContent = '01:16';
+    one('#alternate-film').href = './#premiere';
+    one('#alternate-film').textContent = '切换完整宣传片　02:32';
   }
-  let frames;
-  main.addEventListener('playing', () => {
-    sample(); clearInterval(frames);
-    if (!reduced.matches) frames = setInterval(sample, 160);
+  // Resolve the optional byte-range worker before the gesture, never await it during playback.
+  const sw = navigator.serviceWorker;
+  const worker = new URL('film-range.js',location.href).href;
+  if (!short && sw) sw.register(worker).catch(()=>{});
+  const error = one('#theater p');
+  function playFilm() {
+    reel.pause();
+    error.hidden = true;
+    if (!theater.open) theater.showModal();
+    if (!main.hasAttribute('src') || main.error)
+      main.src = !short && sw?.controller?.scriptURL === worker && !main.error
+        ? source + '?stream=81a353f0' : source;
+    main.play().catch(err => {
+      if (err.name !== 'AbortError' && theater.open) error.hidden = false;
+    });
+  }
+  function enterFilm() {
+    playFilm();
+    const enter = main.requestFullscreen || main.webkitRequestFullscreen || main.webkitEnterFullscreen;
+    if (!enter) return;
+    try { Promise.resolve(enter.call(main)).catch(()=>{}); }
+    catch { /* The dialog still fills the viewport. */ }
+  }
+  main.onerror = () => {
+    if (main.src.endsWith('?stream=81a353f0') && theater.open) {
+      const t = main.currentTime;
+      playFilm();
+      main.currentTime = t;
+    } else error.hidden = false;
+  };
+  const closeFilm = () => {
+    main.pause();
+    if (theater.open) theater.close();
+  };
+  for (const event of ['fullscreenchange','webkitfullscreenchange'])
+    document.addEventListener(event,()=>{
+      if (theater.open && !document.fullscreenElement && !document.webkitFullscreenElement) closeFilm();
+    });
+  main.addEventListener('webkitendfullscreen',closeFilm);
+  theater.onclose = () => main.pause();
+  one('#screen').onclick = one('#play').onclick = enterFilm;
+  one('#retry').onclick = playFilm;
+  one('#leave').onclick = closeFilm;
+  const seasons = [...document.querySelectorAll('[data-season]')];
+  seasons.forEach(button => button.onclick = () => {
+    const season = button.dataset.season;
+    seasons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    one('.scene').href = one('#vr .cta').href = './vr/?season='+season;
+    one('.scene img').src = 'media/'+season+'.webp';
+    one('.scene img').alt = '大礼堂'+button.textContent+'景预览，进入四季 VR';
   });
-  for (const event of ['pause','waiting','ended','error','emptied'])
-    main.addEventListener(event, () => clearInterval(frames));
-  main.addEventListener('seeked',sample);
-  addEventListener('resize',sample);
-  let hide;
-  function wake() {
-    clearTimeout(hide);
-    document.body.classList.remove('watching');
-    if (!main.paused && !main.ended) hide = setTimeout(() => {
-      if (!main.paused && !main.ended && main.readyState >= 3) document.body.classList.add('watching');
-    },2600);
-  }
-  for (const event of ['playing','pause','ended','error','waiting']) main.addEventListener(event,wake);
-  for (const event of ['pointermove','pointerdown','keydown','focusin','scroll']) addEventListener(event,wake,{passive:true});
+  const slider = one('.compare-cover input');
+  slider.oninput = () => slider.parentElement.style.setProperty('--line',slider.value+'%');
+  slider.oninput();
 
   function bind(video, other) {
     const panel = video.closest('.cinema');
@@ -81,7 +138,6 @@
       other.pause();
       load();
       video.play().catch(() => {
-        if (video === main) showCover();
         panel.classList.remove('loading'); state();
       });
     }
@@ -154,13 +210,6 @@
     video.addEventListener('playing', () => { cancelAnimationFrame(frame); follow(); });
     video.ontimeupdate = progress;
     video.onerror = () => {
-      if (video === main && video.src.endsWith('?stream=81a353f0')) {
-        const resume = !video.paused || panel.classList.contains('playing');
-        seekTo = video.currentTime;
-        video.src = video.dataset.release;
-        if (resume) run();
-        return;
-      }
       if (video.getAttribute('src')) fault.hidden = false;
       state();
     };
@@ -179,20 +228,12 @@
     }};
   }
 
-  if (main.dataset.release === main.dataset.short) {
-    one('#timeline').max = '76.5';
-    one('.film-title .kicker').textContent = 'CAMPUS FILM　/　短片';
-    main.setAttribute('aria-label','东大数字孪生 · 76.5 秒短片，内嵌中文字幕');
-    const alternate = one('#alternate-film');
-    alternate.href = './#premiere';
-    alternate.textContent = '观看完整宣传片 · 02:32 ↗';
-  }
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     if (!reel.poster && !reel.hasAttribute('src')) reel.poster = reel.dataset.poster;
     observer.disconnect();
   },{rootMargin:'48px 0px'}).observe(reel);
-  const feature = bind(main,reel);
+
   const clips = bind(reel,main);
   const choices = [...fx.querySelectorAll('button[data-clip]')];
   const pages = [38, 39, 40, 41, 56, 57, 211, 360, 218, 386, 215, 381, 135, 379, 384, 223, 219, 209, 134, 117, 378, 216, 224, 208, 116];
@@ -253,51 +294,7 @@
   new IntersectionObserver(([entry],observer) => {
     if (entry.isIntersecting) { fx.classList.add('reveal'); observer.disconnect(); }
   },{threshold:.05}).observe(fx);
-  one('#replay').onclick = e => {
-    e.preventDefault(); history.replaceState(null,'','#premiere');
-    one('#premiere').scrollIntoView(); main.currentTime = 0; feature.run();
-  };
-  one('#skip').onclick = e => {
-    e.preventDefault(); main.pause();
-    history.pushState(null,'','#breakdown');
-    fx.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-  };
   document.querySelectorAll('[data-contact]').forEach(a => a.addEventListener('click',() => {
     main.pause(); reel.pause();
   }));
-  // Avoid racing the first video bytes with the full-size still. Retain the
-  // original poster for manual playback, blocked autoplay and slow starts.
-  const showCover = () => {
-    if (main.poster) return;
-    main.poster = main.dataset.poster;
-    one('#main-screen').style.setProperty('--cover-image', 'url("' + main.poster + '")');
-    main.removeEventListener('progress', whenBuffered);
-  };
-  function whenBuffered() {
-    if (main.buffered.length && main.buffered.end(0) - main.currentTime >= 8) showCover();
-  }
-  main.addEventListener('error', showCover);
-  main.addEventListener('pause', showCover);
-  if (!['', '#top', '#premiere'].includes(location.hash) && !main.hasAttribute('src')) {
-    new IntersectionObserver(([entry], observer) => {
-      if (entry.intersectionRatio >= .25) { showCover(); feature.load(); observer.disconnect(); }
-    },{threshold:.25}).observe(main);
-  } else if (!reduced.matches && main.getBoundingClientRect().bottom > innerHeight*.42 &&
-             !document.querySelector('dialog[open]')) {
-    // Let the browser start as soon as it can play, independent of poster decoding.
-    main.addEventListener('progress', whenBuffered);
-    whenBuffered();
-    // A manual click, navigation or scroll always takes priority.
-    const begin = () => {
-      if (main.paused && !main.currentTime && !reduced.matches &&
-          main.getBoundingClientRect().bottom > innerHeight*.42 &&
-          !document.querySelector('dialog[open]') && reel.paused) feature.run();
-    };
-    if (main.hasAttribute('src')) begin();
-    else main.addEventListener('loadstart',begin,{once:true});
-    // Only the fallback image has a timer. Playback never waits for it.
-    setTimeout(() => { if (main.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || main.paused || (!main.readyState && !main.buffered.length)) showCover(); }, 1800);
-  } else {
-    showCover();
-  }
 })();

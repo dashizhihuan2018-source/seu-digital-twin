@@ -105,5 +105,6 @@ window.onkeydown=e=>{if(e.key==='ArrowLeft')yaw-=.1;if(e.key==='ArrowRight')yaw+
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();hint.textContent='图形环境恢复中…'});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
 const month=+new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Shanghai'}).format(new Date());
-show(Math.floor(month/3+3)%4);
+const selectedSeason=names.indexOf(new URLSearchParams(location.search).get('season'));
+show(selectedSeason<0?Math.floor(month/3+3)%4:selectedSeason);
 </script></html>
