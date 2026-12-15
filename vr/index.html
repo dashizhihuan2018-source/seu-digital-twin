@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#132420;color:ivory;font:14px system-ui,sans-serif;overflow:hidden}
 canvas,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}#shade{pointer-events:none;background:linear-gradient(#0419178a,transparent 21%,transparent 74%,#031e1abf)}
+canvas:not([data-scene]){opacity:0}body.embedded{background:transparent}canvas:active{cursor:grabbing}#shade{pointer-events:none;background:linear-gradient(#0419178a,transparent 21%,transparent 74%,#031e1abf)}
 header,footer,aside,#hint{position:fixed;display:flex;align-items:center;gap:15px}
 header{left:4%;top:5%;text-shadow:0 1px 8px #13241eaa}
 strong{font:600 clamp(22px,3.6vw,38px) "Songti SC",serif;letter-spacing:.12em}
@@ -112,13 +112,29 @@ const inView=embedded?new Promise(resolve=>{
  },{threshold:.2});
  observer.observe(canvas);
 }):Promise.resolve();
+let download;
 async function show(i){
+ download?.abort();
+ download=new AbortController();
+ const {signal}=download;
  const rev=++serial;clearTimeout(ann);hint.textContent='正在载入'+buttons[i].textContent+'景…';
  try{
-  for(const quality of ['preview','full']){
-  if(quality==='full'){await inView;if(rev!==serial)return}
+  for(const quality of (embedded?['fast','preview','full']:['preview','full'])){
+  if(embedded && quality!=='fast'){
+   await inView;
+   await new Promise(done=>setTimeout(done,quality==='full'?900:350));
+   if(signal.aborted)return;
+  }
   const maxTexture=gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  const img=new Image();img.src=names[i]+(quality==='preview'?'-preview.jpg':'.webp');await img.decode();if(rev!==serial)return;
+  const img=new Image();
+  const url=names[i]+({fast:'-fast.webp',preview:'-preview.jpg',full:'.webp'})[quality];
+  if(embedded){
+   const response=await fetch(url,{signal});
+   if(!response.ok){if(quality==='fast')continue;throw Error('全景资源加载失败')}
+   const resource=URL.createObjectURL(await response.blob());
+   try{img.src=resource;await img.decode()}finally{URL.revokeObjectURL(resource)}
+  }else{img.src=url;await img.decode()}
+  if(rev!==serial)return;
   let source=img;const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);
   if(img.width>max){source=document.createElement('canvas');source.width=max;source.height=max/2;source.getContext('2d').drawImage(img,0,0,max,max/2)}
   const next=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,next);
@@ -131,7 +147,7 @@ async function show(i){
   document.querySelector('#mode').textContent=(source.width/1024)+'K  /  360° × 180°';
   canvas.dataset.scene=names[i];canvas.dataset.quality=quality;paint();clearTimeout(ann);
   hint.textContent=tips[i]+(inline()?'　·　左右拖动环视':'　·　拖动环视　滚轮缩放');ann=setTimeout(()=>hint.textContent=tips[i],4100)
- if(maxTexture<=3072)break;
+ if(quality!=='fast'&&maxTexture<=3072)break;
  }
  }catch(err){if(rev===serial){clearTimeout(ann);hint.textContent=active===i?'当前为预览，点击季节重试高清':'加载失败，请点选季节重试'}}
 }
