@@ -57,7 +57,7 @@ nav{height:100%}
 #more:not([hidden]),.enter,#replay{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:13px 24px;border:1px solid var(--ink);font-size:15px}
 #more:not([hidden]){display:flex;margin:54px auto 0}
 #more:hover,.enter:hover,#replay:hover{color:white;background:var(--green);border-color:var(--green)}
-.dusk{background:linear-gradient(90deg,#0c1e12cc,transparent 60%,#0c1e12a6),url(media/dusk.jpg) center 52%/cover;color:var(--gold)}
+.dusk{background:linear-gradient(90deg,#0c1e12cc,transparent 60%,#0c1e12a6),var(--dusk-image,none) center 52%/cover var(--forest);color:var(--gold)}
 .dusk .wrap{min-height:clamp(330px,35vw,630px)}
 .dusk p+p{font-size:clamp(28px,3.45vw,65px);font-weight:500;letter-spacing:-.05em}
 .dusk .kicker,#replay{color:var(--gold);border-color:#e9c574aa}

@@ -3,15 +3,28 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],gr
 let site='all',limit=12,active=null,pos=0,drag=null,cache=new Map(),tick=0,returnTo=null;
 const area=id=>id.startsWith('s')?'四牌楼':'九龙湖',file=(id,k)=>'views/'+id+'/'+String(k).padStart(2,'0')+'.webp?v=2';
 const norm=s=>s.toLowerCase().replace(/第|[\s·（）-]/g,'').replace(/[一二三四五六七八]/g,t=>' 一二三四五六七八'.indexOf(t)).replace(/教学楼/g,'教');
+// Native lazy-loading can fetch several screens ahead on slow connections.
+const pictures = new IntersectionObserver(entries => {
+ for (const {target, isIntersecting} of entries) {
+  if (!isIntersecting) continue;
+  pictures.unobserve(target);
+  if (target.matches('.dusk')) target.style.setProperty('--dusk-image','url(media/dusk.jpg)');
+  else target.src = target.dataset.src;
+ }
+}, {rootMargin:'240px 0px'});
+pictures.observe($('.dusk'));
+all('.pair img[data-src]').forEach(img=>pictures.observe(img));
 function list(){
  let term=norm($('#q').value),matches=buildings.filter(([id,n])=>(site==='all'||id.startsWith(site)||site==='j'&&id==='gym')&&norm(area(id)+n+id+(id==='gym'?'体育馆':'')+(id==='s099'?'东南大学大礼堂':'')).includes(term));
  $('#total').textContent=matches.length+' 组建筑环视';
+ grid.querySelectorAll('img').forEach(img=>pictures.unobserve(img));
  grid.replaceChildren();
  for(let [id,n] of matches.slice(0,limit)){
  let a=document.createElement('a');a.className='card';a.dataset.id=id;a.href=id==='gym'?'gym/':'#view-'+id;
- a.innerHTML='<div><img loading="lazy" width="1104" height="786" draggable="false" alt="" src="'+(id==='gym'?'gym/views/v06.webp':file(id,0))+'"><b>360°</b></div><small>'+area(id)+'校区</small><h3>'+n+'<span>↗</span></h3>';
+ a.innerHTML='<div><img loading="lazy" width="1104" height="786" draggable="false" alt="" data-src="'+(id==='gym'?'gym/views/v06.webp':file(id,0))+'"><b>360°</b></div><small>'+area(id)+'校区</small><h3>'+n+'<span>↗</span></h3>';
  if(id!=='gym')a.addEventListener('click',openView);
- grid.appendChild(a)
+ grid.appendChild(a);
+ pictures.observe(a.querySelector('img'));
  }
  more.hidden=matches.length<=limit;
  if(!matches.length)grid.textContent='没有找到这栋建筑。请换一个名称或选择全部校区。'
@@ -52,6 +65,8 @@ stage.onlostpointercapture=()=>{drag=null};
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);list();route();
 const contact=$('#wechat');
 function openContact(){
+ const qr=contact.querySelector('img');
+ if(!qr.hasAttribute('src'))qr.src=qr.dataset.src;
  if(!contact.open)contact.showModal();
  document.body.style.overflow='hidden';
 }

@@ -62,8 +62,6 @@
   for (const event of ['playing','pause','ended','error','waiting']) main.addEventListener(event,wake);
   for (const event of ['pointermove','pointerdown','keydown','focusin','scroll']) addEventListener(event,wake,{passive:true});
 
-  let intro, cancelled = false;
-  function cancelIntro() { cancelled = true; clearTimeout(intro); }
   function bind(video, other) {
     const panel = video.closest('.cinema');
     const get = selector => panel.querySelector(selector);
@@ -80,13 +78,14 @@
       }
     }
     function run() {
-      cancelIntro();
       other.pause();
       load();
-      video.play().catch(() => { panel.classList.remove('loading'); state(); });
+      video.play().catch(() => {
+        if (video === main) showCover();
+        panel.classList.remove('loading'); state();
+      });
     }
     function toggle() {
-      cancelIntro();
       if (video.paused || video.ended) run(); else video.pause();
     }
     function state() {
@@ -130,7 +129,6 @@
       } catch { video.controls = true; }
     };
     bar.oninput = () => {
-      cancelIntro();
       if (video.readyState) video.currentTime = +bar.value;
       else { seekTo = +bar.value; load(); }
       progress();
@@ -159,7 +157,6 @@
     document.addEventListener('fullscreenchange',state);
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && !document.fullscreenElement && !video.webkitDisplayingFullscreen) {
-        if (video===main) cancelIntro();
         video.pause();
       }
     }).observe(panel);
@@ -180,6 +177,11 @@
     alternate.href = './#premiere';
     alternate.textContent = '观看完整宣传片 · 02:32 ↗';
   }
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    if (!reel.poster && !reel.hasAttribute('src')) reel.poster = reel.dataset.poster;
+    observer.disconnect();
+  },{rootMargin:'48px 0px'}).observe(reel);
   const feature = bind(main,reel);
   const clips = bind(reel,main);
   const choices = [...fx.querySelectorAll('button[data-clip]')];
@@ -205,27 +207,39 @@
     one('#premiere').scrollIntoView(); main.currentTime = 0; feature.run();
   };
   one('#skip').onclick = e => {
-    e.preventDefault(); cancelIntro(); main.pause();
+    e.preventDefault(); main.pause();
     history.pushState(null,'','#breakdown');
     fx.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
   };
   document.querySelectorAll('[data-contact]').forEach(a => a.addEventListener('click',() => {
-    cancelIntro(); main.pause(); reel.pause();
+    main.pause(); reel.pause();
   }));
+  // Avoid racing the first video bytes with the full-size still. Retain the
+  // original poster for manual playback, blocked autoplay and slow starts.
+  const showCover = () => {
+    if (main.poster) return;
+    main.poster = main.dataset.poster;
+    one('#main-screen').style.setProperty('--cover-image', 'url("' + main.poster + '")');
+    main.removeEventListener('progress', whenBuffered);
+  };
+  function whenBuffered() {
+    if (main.buffered.length && main.buffered.end(0) - main.currentTime >= 8) showCover();
+  }
+  main.addEventListener('error', showCover);
+  main.addEventListener('pause', showCover);
   if (!main.hasAttribute('src')) {
     new IntersectionObserver(([entry], observer) => {
-      if (entry.intersectionRatio >= .25) { feature.load(); observer.disconnect(); }
+      if (entry.intersectionRatio >= .25) { showCover(); feature.load(); observer.disconnect(); }
     },{threshold:.25}).observe(main);
-  } else if (!reduced.matches) {
-    feature.load();
-    // Give the original still time to paint while the movie buffers.
-    const cover = new Image();
-    cover.src = main.poster;
-    const ready = cover.decode().catch(() => {});
-    intro = setTimeout(async () => {
-      await Promise.race([ready.then(() => new Promise(resolve=>setTimeout(resolve,850))), new Promise(resolve=>setTimeout(resolve,3000))]);
-      if (cancelled || main.currentTime>0 || !main.paused || !reel.paused) return;
-      if (main.getBoundingClientRect().bottom > innerHeight*.42 && !document.querySelector('dialog[open]')) feature.run();
-    },950);
+  } else if (!reduced.matches && main.getBoundingClientRect().bottom > innerHeight*.42 &&
+             !document.querySelector('dialog[open]')) {
+    // Let the browser start as soon as it can play, independent of poster decoding.
+    main.addEventListener('progress', whenBuffered);
+    whenBuffered();
+    feature.run();
+    // Only the fallback image has a timer. Playback never waits for it.
+    setTimeout(() => { if (main.readyState < 2 || main.paused) showCover(); }, 1800);
+  } else {
+    showCover();
   }
 })();

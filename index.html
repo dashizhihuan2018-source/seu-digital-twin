@@ -9,15 +9,28 @@
 <meta property="og:image" content="https://dashizhihuan2018-source.github.io/seu-digital-twin/media/cover-f006-share.png">
 <meta name="author" content="Nankong">
 <title>东大数字孪生 · 数字孪生，无限可能。</title>
-<link rel="preload" as="image" href="media/cover-f006-mobile.webp" media="(max-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/cover-f006-hd.webp" media="(900px < width <= 1920px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/cover-f006.webp" media="(width > 1920px)" fetchpriority="high">
+<script>
+  // Start one native Range request before stylesheets block the parser.
+  // Mount this same element in the cinema, including on the short-film route.
+  const premiereVideo = document.createElement('video');
+  premiereVideo.id = 'film';
+  premiereVideo.muted = premiereVideo.defaultMuted = premiereVideo.playsInline = true;
+  premiereVideo.preload = 'auto';
+  premiereVideo.setAttribute('controlslist','nodownload');
+  premiereVideo.setAttribute('aria-label','东大数字孪生 · 双校区宣传片，内嵌中文字幕');
+  premiereVideo.dataset.short = 'media/seu-film.mp4';
+  premiereVideo.dataset.release = new URLSearchParams(location.search).get('film') === 'short'
+    ? premiereVideo.dataset.short : 'media/seu-campus-152.mp4';
+  if (['', '#top', '#premiere'].includes(location.hash)) {
+    premiereVideo.src = premiereVideo.dataset.release;
+  }
+</script>
 <link rel="icon" type="image/svg+xml" href="media/hall.svg?v=gold2">
-<link rel="stylesheet" href="site.css?v=10-film">
+<link rel="stylesheet" href="site.css?v=11-stream">
+<link rel="stylesheet" href="breakdown.css?v=11-stream">
+<script defer src="breakdown.js?v=11-stream"></script>
 <script defer src="catalog.js?v=2"></script>
-<script defer src="site.js?v=6"></script>
-<link rel="stylesheet" href="breakdown.css?v=9-gold">
-<script defer src="breakdown.js?v=10-film"></script>
+<script defer src="site.js?v=7-stream"></script>
 </head>
 <body>
 <div id="top"></div>
@@ -36,16 +49,10 @@
    <div class="cinema" id="main-screen">
      <div class="frame">
       <canvas id="ambient" width="128" height="72" aria-hidden="true"></canvas>
-      <video id="film" data-release="media/seu-campus-152.mp4" data-short="media/seu-film.mp4" muted playsinline preload="auto" data-poster="media/cover-f006.webp" controlslist="nodownload" aria-label="东大数字孪生 · 双校区宣传片，内嵌中文字幕"></video>
       <script>
-        // Let the media loader fill its own buffer while the rest of the page parses.
-        (() => {
-          const video = document.getElementById('film');
-          video.poster = innerWidth <= 900 ? 'media/cover-f006-mobile.webp' : innerWidth <= 1920 ? 'media/cover-f006-hd.webp' : video.dataset.poster;
-          if (new URLSearchParams(location.search).get('film') === 'short')
-            video.dataset.release = video.dataset.short;
-          if (['', '#top', '#premiere'].includes(location.hash)) video.src = video.dataset.release;
-        })();
+        document.currentScript.replaceWith(premiereVideo);
+        premiereVideo.dataset.poster = innerWidth <= 900 ? 'media/cover-f006-mobile.webp'
+          : innerWidth <= 1920 ? 'media/cover-f006-hd.webp' : 'media/cover-f006.webp';
       </script>
       <button class="big-play" aria-label="播放宣传片"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg></button>
      </div>
@@ -73,7 +80,7 @@
    <div class="fx-stage">
      <div class="cinema" id="fx-screen">
       <div class="frame">
-       <video id="fx-player" data-release="media/breakdown/01.mp4" playsinline preload="none" poster="media/breakdown/01.jpg" controlslist="nodownload" aria-label="大礼堂 · 穹顶展开"></video>
+       <video id="fx-player" data-release="media/breakdown/01.mp4" playsinline preload="none" data-poster="media/breakdown/01.jpg" controlslist="nodownload" aria-label="大礼堂 · 穹顶展开"></video>
        <button class="big-play" aria-label="播放拆解镜头"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg></button>
       </div>
       <div class="transport">
@@ -120,8 +127,8 @@
 </section>
 <aside class="dusk"><div class="wrap"><div><p class="kicker">SOUTHEAST UNIVERSITY</p><p>数字孪生，无限可能。</p></div><div class="film-editions"><a href="#premiere" id="replay"><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg>重播宣传片</a><a id="alternate-film" href="?film=short#premiere">观看短片 · 76.5 秒 ↗</a></div></div></aside><section id="method"><div class="wrap"><p class="kicker">METHOD</p><h2>校园如何重建</h2>
 <div class="pair">
-<article><img loading="lazy" alt="四牌楼林荫道尽端的大礼堂" src="media/axis.jpg"><h3>四牌楼 · 在照片里找轴线</h3><p>从南门沿中央大道走向大礼堂，树冠挡住了两侧的墙脚。用历史图纸核对门廊与两翼，再从侧面照片辨认穹顶收边。把单体放回整校后，沿屋脊检查新旧屋面是否相互遮挡。</p></article>
-<article><img loading="lazy" alt="从空中俯瞰九龙湖校区图书馆与水面" src="media/lake.jpg"><h3>九龙湖 · 从屋顶走到入口</h3><p>从高斯实景提取屋顶轮廓，把导览图中的楼梯和内院对齐。李文正图书馆南侧平台通往二层，北侧连接首层。只有把两端放到同一个剖面里，才能看清人从哪一级台阶走入大厅。</p></article>
+<article><img loading="lazy" alt="四牌楼林荫道尽端的大礼堂" data-src="media/axis.jpg"><h3>四牌楼 · 在照片里找轴线</h3><p>从南门沿中央大道走向大礼堂，树冠挡住了两侧的墙脚。用历史图纸核对门廊与两翼，再从侧面照片辨认穹顶收边。把单体放回整校后，沿屋脊检查新旧屋面是否相互遮挡。</p></article>
+<article><img loading="lazy" alt="从空中俯瞰九龙湖校区图书馆与水面" data-src="media/lake.jpg"><h3>九龙湖 · 从屋顶走到入口</h3><p>从高斯实景提取屋顶轮廓，把导览图中的楼梯和内院对齐。李文正图书馆南侧平台通往二层，北侧连接首层。只有把两端放到同一个剖面里，才能看清人从哪一级台阶走入大厅。</p></article>
 </div><p class="note">本项目为 Nankong 的个人数字重建作品。环视展示建筑外观与局部构件，部分背面、尺寸和材质依据可见资料估绘，不能作为工程图纸使用。</p></div></section>
 </main>
 <footer><div class="wrap">
@@ -150,7 +157,7 @@
 <button aria-label="关闭联系方式" id="dismiss">×</button>
 <p class="eyebrow">LET'S WORK TOGETHER</p><h2 id="wechatTitle">微信扫码，添加 Nankong</h2>
 <p>建筑设计、数字孪生与 AI 产品合作，欢迎直接联系。</p>
-<img src="media/wechat.png" alt="Nankong 微信二维码" width="320" height="407">
+<img data-src="media/wechat.png" alt="Nankong 微信二维码" width="320" height="407">
 <small>电脑端微信扫一扫 · 手机端长按保存后，在微信中识别</small>
 <a href="mailto:archseuyang@163.com">发送邮件　archseuyang@163.com ↗</a>
 </dialog>
