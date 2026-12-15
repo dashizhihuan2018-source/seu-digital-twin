@@ -1,6 +1,6 @@
 # 东大数字孪生
 
-[播放宣传片](https://dashizhihuan2018-source.github.io/seu-digital-twin/) · [制作手记](https://dashizhihuan2018-source.github.io/seu-digital-twin/film.html) · [浏览建筑](https://dashizhihuan2018-source.github.io/seu-digital-twin/#cases) · [合作联系 Nankong](https://dashizhihuan2018-source.github.io/seu-digital-twin/#contact)
+[完整宣传片 · 02:32](https://dashizhihuan2018-source.github.io/seu-digital-twin/) · [双校区短片 · 76.5 秒](https://dashizhihuan2018-source.github.io/seu-digital-twin/?film=short#premiere) · [制作手记](https://dashizhihuan2018-source.github.io/seu-digital-twin/film.html) · [浏览建筑](https://dashizhihuan2018-source.github.io/seu-digital-twin/#cases) · [合作联系 Nankong](https://dashizhihuan2018-source.github.io/seu-digital-twin/#contact)
 
 © 2026 Nankong 版权所有。原创建筑模型、渲染图、宣传片、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载或分发。第三方资料的权利归各自权利人。
 

@@ -122,3 +122,10 @@ dialog::backdrop{background:#102114c9;backdrop-filter:blur(8px)}
  .pair h3{margin-top:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.film-editions{display:flex;flex-direction:column;align-items:center;gap:14px}
+#alternate-film{color:var(--gold);font-size:15px;text-underline-offset:5px}
+#alternate-film:hover{text-decoration:underline}
+#film-credits{margin-block:12px}#film-credits summary{cursor:pointer;color:var(--gold)}
+#film-credits ul{padding-left:1.3em;line-height:2;columns:2 19em}
+#film-credits li{break-inside:avoid}

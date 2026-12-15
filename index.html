@@ -13,11 +13,11 @@
 <link rel="preload" as="image" href="media/cover-f006-hd.webp" media="(900px < width <= 1920px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/cover-f006.webp" media="(width > 1920px)" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="media/hall.svg?v=gold2">
-<link rel="stylesheet" href="site.css?v=9-gold">
+<link rel="stylesheet" href="site.css?v=10-film">
 <script defer src="catalog.js?v=2"></script>
 <script defer src="site.js?v=6"></script>
 <link rel="stylesheet" href="breakdown.css?v=9-gold">
-<script defer src="breakdown.js?v=9-cover"></script>
+<script defer src="breakdown.js?v=10-film"></script>
 </head>
 <body>
 <div id="top"></div>
@@ -36,7 +36,7 @@
    <div class="cinema" id="main-screen">
      <div class="frame">
       <canvas id="ambient" width="128" height="72" aria-hidden="true"></canvas>
-      <video id="film" data-release="media/seu-film.mp4" data-short="media/seu-film.mp4" muted playsinline preload="auto" data-poster="media/cover-f006.webp" controlslist="nodownload" aria-label="东大数字孪生 · 双校区宣传片，内嵌中文字幕"></video>
+      <video id="film" data-release="media/seu-campus-152.mp4" data-short="media/seu-film.mp4" muted playsinline preload="auto" data-poster="media/cover-f006.webp" controlslist="nodownload" aria-label="东大数字孪生 · 双校区宣传片，内嵌中文字幕"></video>
       <script>
         // Let the media loader fill its own buffer while the rest of the page parses.
         (() => {
@@ -52,15 +52,15 @@
      <div class="transport">
    <button type="button" id="play" aria-label="播放" title="播放"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg></button>
    <span class="mono elapsed" id="timestamp">00:00</span>
-   <input type="range" id="timeline" aria-label="播放进度" min="0" max="76.5" value="0" step="0.05">
-   <span class="mono length">01:16</span>
+   <input type="range" id="timeline" aria-label="播放进度" min="0" max="152" value="0" step="0.05">
+   <span class="mono length">02:32</span>
    <button type="button" id="sound" aria-label="开启声音" title="开启声音"><svg class="ic sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM15 9Q18 12 15 15M18 6Q23 12 18 18"/></svg><svg class="ic muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM16 10L21 15M21 10L16 15"/></svg></button>
    <button type="button" id="fullscreen" aria-label="全屏播放" title="全屏播放"><svg class="ic full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15"/></svg><svg class="ic exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4V9H3M21 9H15V4M15 20V15H21M3 15H9V20"/></svg></button>
    <p class="fault" role="status" hidden>影片载入失败，请点击播放重试。</p>
  </div>
    </div>
    <div class="film-caption">
-    <div class="film-title"><p class="kicker">CAMPUS FILM</p><h1 id="headline">四牌楼 <svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg> <span>九龙湖</span></h1></div>
+    <div class="film-title"><p class="kicker">CAMPUS FILM　/　02:32</p><h1 id="headline">四牌楼 <svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg> <span>九龙湖</span></h1></div>
     <div class="hero-actions"><a class="journal" href="film.html">宣传片制作手记 ↗</a><a class="discover" href="#breakdown" id="skip">拆解镜头<svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13L12 21 20 13"/></svg></a></div>
    </div>
  </div>
@@ -118,7 +118,7 @@
 <button id="more" hidden>查看更多建筑　＋</button>
 <noscript>建筑环视需要启用 JavaScript。也可直接进入<a href="gym/">九龙湖体育馆</a>。</noscript>
 </section>
-<aside class="dusk"><div class="wrap"><div><p class="kicker">SOUTHEAST UNIVERSITY</p><p>数字孪生，无限可能。</p></div><a href="#premiere" id="replay"><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg>重播宣传片</a></div></aside><section id="method"><div class="wrap"><p class="kicker">METHOD</p><h2>校园如何重建</h2>
+<aside class="dusk"><div class="wrap"><div><p class="kicker">SOUTHEAST UNIVERSITY</p><p>数字孪生，无限可能。</p></div><div class="film-editions"><a href="#premiere" id="replay"><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg>重播宣传片</a><a id="alternate-film" href="?film=short#premiere">观看短片 · 76.5 秒 ↗</a></div></div></aside><section id="method"><div class="wrap"><p class="kicker">METHOD</p><h2>校园如何重建</h2>
 <div class="pair">
 <article><img loading="lazy" alt="四牌楼林荫道尽端的大礼堂" src="media/axis.jpg"><h3>四牌楼 · 在照片里找轴线</h3><p>从南门沿中央大道走向大礼堂，树冠挡住了两侧的墙脚。用历史图纸核对门廊与两翼，再从侧面照片辨认穹顶收边。把单体放回整校后，沿屋脊检查新旧屋面是否相互遮挡。</p></article>
 <article><img loading="lazy" alt="从空中俯瞰九龙湖校区图书馆与水面" src="media/lake.jpg"><h3>九龙湖 · 从屋顶走到入口</h3><p>从高斯实景提取屋顶轮廓，把导览图中的楼梯和内院对齐。李文正图书馆南侧平台通往二层，北侧连接首层。只有把两端放到同一个剖面里，才能看清人从哪一级台阶走入大厅。</p></article>
@@ -128,7 +128,16 @@
 <section id="contact"><div><p class="kicker">CONTACT</p><h2>合作联系</h2><p>建筑数字化、校园展示或研究交流，请联系 Nankong。</p></div>
 <div><a class="enter" href="#contact" data-contact aria-haspopup="dialog">联系 Nankong <span>↗</span></a><p class="small">微信扫码或发送邮件</p></div></section>
 <section id="rights"><h3>版权声明</h3><p>© 2026 Nankong 版权所有。本站原创数字建筑模型、渲染图、宣传片、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载、分发或用于其他项目。合作请联系 Nankong。</p>
-<p>片中人物素材来自 Digital Reality Lab 的 <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），经网格减面、法线重算、纹理重采样、姿态调整和动画绑定。</p>
+<p>片中人物素材来自 Digital Reality Lab 的 <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），经网格减面、法线重算、纹理重采样、姿态变形和动画绑定。</p>
+<details id="film-credits"><summary>人物素材来源与修改记录</summary><p>七个人物原型用于片中十二位读者的布景。以下链接指向 Digital Reality Lab 的原始素材。</p><ul>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0015/HSR0015-Body-035">RW0001 绿条纹衫步行者</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0042/HSR0042-Body-014">RW0006 整理夹克的人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0112/HSR0112-Body-036">RW0009 灰开衫步行者</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0027/HSR0027-Body-006">RW0003 抱臂等候的人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0081/HSR0081-Body-033">RW0007 侧身指路的人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0161/HSR0161-Body-015">RW0010 手搭外套的行人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0040/HSR0040-Body-039">RW0005 挥手致意的人</a></li>
+</ul></details>
 <p>东南大学名称及建筑名称用于识别项目对象。参考资料与第三方素材的相关权利归原权利人。校园建模参考东南大学公开资料、校区导览、鳞图绘卷团队的九龙湖实景及玄境创新原站资料。地图数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）、<a href="https://openmaptiles.org/">OpenMapTiles</a> 和 <a href="https://openfreemap.org/">OpenFreeMap</a>。</p></section>
 <div class="end"><a href="#top" class="brand"><img class="emblem" alt="" src="media/hall.svg?v=gold2" width="42" height="42">东大数字孪生</a><a href="#top">回到顶部 ↑</a></div>
 </div></footer>

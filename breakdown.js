@@ -172,6 +172,14 @@
     }};
   }
 
+  if (main.dataset.release === main.dataset.short) {
+    one('#timeline').max = '76.5';
+    one('.film-title .kicker').textContent = 'CAMPUS FILM　/　短片';
+    main.setAttribute('aria-label','东大数字孪生 · 76.5 秒短片，内嵌中文字幕');
+    const alternate = one('#alternate-film');
+    alternate.href = './#premiere';
+    alternate.textContent = '观看完整宣传片 · 02:32 ↗';
+  }
   const feature = bind(main,reel);
   const clips = bind(reel,main);
   const choices = [...fx.querySelectorAll('button[data-clip]')];
