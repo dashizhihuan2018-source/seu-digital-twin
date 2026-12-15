@@ -5,21 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102c24">
 <meta name="description" content="Nankong 的东南大学校园数字孪生作品。从四牌楼到九龙湖，逐栋旋转浏览建筑模型。仅供在线观赏，禁止商用。">
+<meta property="og:title" content="东大数字孪生 · Nankong">
+<meta property="og:image" content="https://dashizhihuan2018-source.github.io/seu-digital-twin/media/cover.jpg">
 <meta name="author" content="Nankong">
 <title>东大数字孪生 · 数字孪生，无限可能。</title>
 <link rel="icon" href="media/logo.png">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <script defer src="catalog.js?v=2"></script>
-<script defer src="site.js?v=3"></script>
+<script defer src="site.js?v=4"></script>
 <link rel="stylesheet" href="breakdown.css">
 <script defer src="breakdown.js"></script>
 </head>
 <body>
 <section id="premiere" hidden aria-label="东大数字孪生宣传片">
-<span class="premiere-badge">宣传片占位　·　双校区开场试听</span>
-<video id="film" data-release="media/opening-placeholder.mp4" muted playsinline preload="metadata" poster="media/dusk.jpg" controls controlslist="nodownload" aria-label="双校区开场 · 宣传片占位试听"></video>
-<div><button id="sound" type="button">开启声音</button><button id="fullscreen" type="button">全屏播放</button><a href="#top">进入网站 ↓</a></div>
-<p class="premiere-note">本地试听素材占位　·　非完整宣传片　·　© Nankong</p>
+<video id="film" data-release="media/seu-film.mp4" muted playsinline preload="none" poster="media/cover.jpg" controlslist="nodownload" aria-label="东大数字孪生 · 双校区宣传片，内嵌中文字幕"></video>
+<div class="film-actions">
+<button id="sound" type="button">开启声音</button>
+<button id="fullscreen" type="button">全屏播放</button>
+<a href="#top" id="skip">进入网站 ↓</a>
+</div>
+<div class="transport">
+<button id="play" type="button">播放</button>
+<input id="timeline" type="range" value="0" min="0" max="1" step="0.1" aria-label="播放进度">
+<span id="timestamp"></span>
+</div>
+<p id="play-error" role="status" hidden>影片暂时无法载入，请重试或进入网站。</p>
 </section>
 <section id="breakdown" aria-labelledby="fx-title">
   <div class="wrap">
@@ -56,7 +66,8 @@
 <p class="eyebrow">SOUTHEAST UNIVERSITY　 /　 DIGITAL TWIN</p>
 <h1>数字孪生，<br>无限可能。</h1>
 <p>从四牌楼到九龙湖，逐栋看见校园。</p>
-<a href="#cases" class="enter">浏览建筑 <span>↓</span></a>
+<div class="intro-actions"><a href="#cases" class="enter">浏览建筑 <span>↓</span></a>
+<a id="replay" href="#premiere"><img src="media/cover.jpg" width="100" height="56" alt="">播放宣传片 ▷</a></div>
 </section>
 <div class="wrap bar"><span>四牌楼校区　 /　 大礼堂</span><span>© Nankong　·　禁止商用</span></div>
 </header>
@@ -80,7 +91,8 @@
 <footer><div class="wrap">
 <section id="contact"><div><p class="eyebrow">03　/　CONTACT</p><h2>合作联系</h2><p>建筑数字化、校园展示或研究交流，请联系 Nankong。</p></div>
 <div><a class="enter" href="#contact" data-contact aria-haspopup="dialog">联系 Nankong <span>↗</span></a><p class="small">微信扫码或发送邮件</p></div></section>
-<section id="rights"><h3>版权声明</h3><p>© 2026 Nankong 版权所有。本站原创数字建筑模型、渲染图、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载、分发或用于其他项目。合作请联系 Nankong。</p>
+<section id="rights"><h3>版权声明</h3><p>© 2026 Nankong 版权所有。本站原创数字建筑模型、渲染图、宣传片、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载、分发或用于其他项目。合作请联系 Nankong。</p>
+<p>片中人物素材来自 Digital Reality Lab 的 <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），经网格减面、法线重算、纹理重采样、姿态调整和动画绑定。</p>
 <p>东南大学名称及建筑名称用于识别项目对象。参考资料与第三方素材的相关权利归原权利人。校园建模参考东南大学公开资料、校区导览、鳞图绘卷团队的九龙湖实景及玄境创新原站资料。地图数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）、<a href="https://openmaptiles.org/">OpenMapTiles</a> 和 <a href="https://openfreemap.org/">OpenFreeMap</a>。</p></section>
 <div class="end"><a href="#top" class="brand"><img width="46" height="46" alt="" src="media/logo.png">东大数字孪生</a><a href="#top">回到顶部 ↑</a></div>
 </div></footer>

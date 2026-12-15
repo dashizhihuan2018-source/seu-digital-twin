@@ -52,19 +52,68 @@ contact.onclick=e=>{const r=contact.getBoundingClientRect();if(e.clientX<r.left|
 function openFromLink(){if(location.hash==='#contact')openContact()}
 addEventListener('hashchange',openFromLink);openFromLink();
 const film=$('#film'),premiere=$('#premiere');
-function startFilm(src){
- premiere.hidden=false;film.muted=true;film.src=src;film.load();
- const play=()=>film.play().catch(()=>{film.controls=true});
- if(!location.hash)play();
- $('#sound').onclick=()=>{film.muted=!film.muted;play()};
- film.onvolumechange=()=>{$('#sound').textContent=film.muted?'开启声音':'静音'};
- $('#fullscreen').onclick=async()=>{play();try{if(document.fullscreenElement)await document.exitFullscreen();else if(premiere.requestFullscreen)await premiere.requestFullscreen();else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()}catch{film.controls=true}};
- document.addEventListener('fullscreenchange',()=>{$('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏播放'});
- const entered=()=>{film.muted=true;play()};const enter=document.querySelector('#premiere a');enter.setAttribute('href','');enter.onclick=async e=>{e.preventDefault();exit();await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);premiere.scrollIntoView({block:'start'});entered()};
- const exit=()=>{film.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
- $('#premiere a').onclick=exit;
- film.onended=()=>{exit();if(premiere.getBoundingClientRect().top>-100)$('#top').scrollIntoView()};
- film.onerror=()=>{premiere.hidden=true};
- new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&!document.fullscreenElement)film.pause()}).observe(premiere)
+const timeline=$('#timeline'),playBtn=$('#play'),sound=$('#sound'),errorMsg=$('#play-error');
+let introTimer,hideTimer;
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function refresh(){
+ const duration=film.duration;
+ if(Number.isFinite(duration)&&duration>0){
+  timeline.max=duration;timeline.value=film.currentTime;
+  $('#timestamp').textContent=clock(film.currentTime)+' / '+clock(duration);
+  timeline.setAttribute('aria-valuetext',$('#timestamp').textContent);
+ }
+ playBtn.textContent=film.paused?'播放':'暂停';
+ sound.textContent=film.muted?'开启声音':'静音';
 }
-if(film.dataset.release)startFilm(film.dataset.release);
+function wake(){
+ premiere.classList.remove('idle');clearTimeout(hideTimer);
+ if(!film.paused)hideTimer=setTimeout(()=>premiere.classList.add('idle'),1600);
+}
+function stop(){
+ clearTimeout(introTimer);film.pause();wake();
+ if(document.fullscreenElement===premiere)document.exitFullscreen().catch(()=>{});
+}
+function loadFilm(){
+ if(!film.getAttribute('src')||film.error){
+  errorMsg.hidden=true;film.src=film.dataset.release;film.load();
+ }
+}
+function playFilm(){
+ clearTimeout(introTimer);loadFilm();
+ film.play().catch(()=>{refresh();wake()});
+}
+function enterSite(){
+ stop();history.replaceState(null,'','#top');
+ requestAnimationFrame(()=>$('#top').scrollIntoView({block:'start'}));
+}
+function startFilm(showCover){
+ premiere.hidden=false;film.muted=true;$('#fx-player')?.pause();premiere.scrollIntoView({behavior:'instant'});loadFilm();
+ if(film.readyState)film.currentTime=0;
+ clearTimeout(introTimer);
+ if(showCover)introTimer=setTimeout(playFilm,1800);else playFilm();
+}
+$('#skip').onclick=e=>{e.preventDefault();enterSite()};
+$('#replay').onclick=e=>{e.preventDefault();history.replaceState(null,'','#premiere');startFilm(false)};
+playBtn.onclick=film.onclick=()=>{if(film.paused)playFilm();else film.pause()};
+sound.onclick=()=>{film.muted=!film.muted;playFilm()};
+timeline.oninput=()=>{if(film.readyState)film.currentTime=+timeline.value;wake()};
+$('#fullscreen').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else{playFilm();if(premiere.requestFullscreen)await premiere.requestFullscreen();
+   else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();else film.controls=true}
+ }catch{film.controls=true}
+};
+document.addEventListener('fullscreenchange',()=>{$('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏播放'});
+for(const evt of ['pointermove','pointerdown','keydown','focusin'])premiere.addEventListener(evt,wake);
+for(const evt of ['timeupdate','loadedmetadata','volumechange'])film.addEventListener(evt,refresh);
+film.onpause=film.onplay=()=>{refresh();wake()};
+film.onended=()=>{
+ if(premiere.getBoundingClientRect().bottom<=innerHeight/2)return;
+ stop();history.replaceState(null,'','#breakdown');
+ requestAnimationFrame(()=>$('#breakdown').scrollIntoView());
+};
+film.onerror=()=>{errorMsg.hidden=false;refresh();wake()};
+new IntersectionObserver(([e])=>{if(e.intersectionRatio<.2&&premiere.getBoundingClientRect().bottom<innerHeight*.2&&!document.fullscreenElement)stop()},{threshold:[0,.2]}).observe(premiere);
+window.addEventListener('hashchange',()=>{if(location.hash==='#premiere'||!location.hash)startFilm(true);else stop()});
+if(!location.hash||location.hash==='#premiere')startFilm(true);

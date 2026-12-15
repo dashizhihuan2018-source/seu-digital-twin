@@ -6,9 +6,29 @@ nav,.brand,nav>div,.line,.tools,.bar,.end,#contact-info,.vhead,.vfoot,.controls{
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .card[data-id="gym"] img{object-fit:contain;background:#bcc4c7}.card:hover img{transform:none}.card:hover h3{color:#87612f}.card:hover>div{outline:2px solid #b38a48;outline-offset:2px}
 #wechat{position:relative;width:min(620px,94vw);background:#f6f9f8;color:#17212d;border:0;border-radius:0;text-align:center;padding:48px 15px 28px;max-height:94dvh;font:16px/1.45 system-ui}#wechat::backdrop{background:#12191fb3;backdrop-filter:blur(8px)}#wechat #dismiss{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:100%;font:600 26px/1 system-ui;background:#17212d;color:white}#wechat .eyebrow{font:bold 12px system-ui;letter-spacing:.2em;color:#305bff;margin:6px 0 14px}#wechat h2{font:700 clamp(21px,5.5vw,39px)/1.32 system-ui;letter-spacing:-.04em}#wechat p:not(.eyebrow){color:#606c7b;margin:15px auto 21px}#wechat img{width:min(320px,78vw,43dvh);height:auto;margin:0 auto;user-select:auto;-webkit-user-drag:auto;-webkit-touch-callout:default}#wechat small{display:block;font:12px/1.6 system-ui;letter-spacing:0;color:#59687b;margin:14px 0}#wechat a{display:inline-block;color:#214fca;font-weight:600;border-top:1px solid #ced7de;padding:12px 12px 0;font-size:15px}
-#premiere{height:100vh;height:100dvh;position:relative;background:#030605}#premiere video{width:100%;height:100%;display:block;object-fit:contain}#premiere>div{position:absolute;right:4%;top:4%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:white;font-size:14px}#premiere button,#premiere a{background:#101c21b8;color:#fff;border-radius:30px;padding:8px 13px}
-@media(max-width:520px){#wechat p:not(.eyebrow){font-size:14px}#wechat #dismiss{width:32px;height:32px;font-size:22px}nav>div{font-size:clamp(11px,3.25vw,14px)}#wechat img{width:min(80vw,320px)}#premiere>div{font-size:12px}}
+@media(max-width:520px){#wechat p:not(.eyebrow){font-size:14px}#wechat #dismiss{width:32px;height:32px;font-size:22px}nav>div{font-size:clamp(11px,3.25vw,14px)}#wechat img{width:min(80vw,320px)}}
 
-.premiere-badge{position:absolute;z-index:2;left:4%;top:4%;padding:7px 12px;background:#101c21e6;color:#fff;border-radius:30px;font-size:13px;letter-spacing:.04em;pointer-events:none}
-.premiere-note{position:absolute;z-index:2;bottom:8%;left:4%;right:4%;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 5px #000;pointer-events:none}
-@media(max-width:520px){.premiere-badge{left:3%;top:84px;font-size:12px}.premiere-note{font-size:11px}}
+
+#premiere{height:100vh;height:100dvh;position:relative;background:#030605;color:#fff;font-size:14px}
+#premiere video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#premiere button,#skip{border-radius:24px;padding:8px 15px;background:#071713c9;color:#fff;white-space:nowrap}
+#premiere button:hover,#skip:hover{background:var(--gold);color:var(--ink)}
+.film-actions,.transport,.intro-actions,#replay{display:flex;align-items:center;gap:10px}
+.film-actions,.transport{position:absolute;right:2%;z-index:1}
+.film-actions{top:max(1.5%,env(safe-area-inset-top))}
+.transport{bottom:max(1%,env(safe-area-inset-bottom));left:2%;font-size:13px;font-variant-numeric:tabular-nums;transition:opacity .25s}
+#premiere .transport button{padding:4px 12px}
+#timeline{flex:1;min-width:40px;cursor:pointer;accent-color:var(--gold)}
+#premiere.idle .transport:not(:focus-within){opacity:0;pointer-events:none}
+#play-error{position:absolute;left:0;right:0;bottom:15%;background:#081b18db;text-align:center;padding:12px}
+.intro-actions{gap:24px;flex-wrap:wrap}
+#replay{font-size:15px;color:#fff}#replay:hover{color:var(--gold)}
+#replay img{border-radius:3px;object-fit:contain}
+@media(max-width:670px),(max-height:540px){
+ #premiere{font-size:12px}.film-actions,.transport{gap:5px}
+ #premiere button,#skip{padding:7px 10px}
+ .film-actions{top:max(8px,env(safe-area-inset-top))}
+ .transport{bottom:max(8px,env(safe-area-inset-bottom));font-size:12px}
+ .intro-actions{gap:16px}.intro-actions .enter{padding:12px 15px;gap:14px}
+ #replay img{width:68px;height:39px}#replay{font-size:13px;gap:7px}
+}
