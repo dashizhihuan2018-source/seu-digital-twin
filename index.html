@@ -9,11 +9,12 @@
 <meta property="og:image" content="https://dashizhihuan2018-source.github.io/seu-digital-twin/media/cover-f006-share.png">
 <meta name="author" content="Nankong">
 <title>东大数字孪生 · 四牌楼与九龙湖</title>
+<link rel="preload" as="image" href="media/opening.webp" fetchpriority="high">
 <link rel="preload" href="media/brush.png" as="image">
 <link rel="icon" type="image/svg+xml" href="media/hall.svg?v=gold2">
 <link rel="stylesheet" href="site.css?v=12-orbit">
 <link rel="stylesheet" href="breakdown.css?v=15-compare">
-<script defer src="breakdown.js?v=18-pages"></script>
+<script defer src="breakdown.js?v=19-pano"></script>
 <script defer src="catalog.js?v=2"></script>
 <script defer src="site.js?v=10-pages"></script>
 </head>
@@ -58,17 +59,8 @@
  <button id="leave" aria-label="关闭影片">×</button>
  <p hidden role="status">影片加载失败，<button id="retry">重试</button></p>
 </dialog>
-<section id="vr" aria-labelledby="vr-title">
- <div class="wrap split">
-  <div class="copy">
-   <p class="folio">01　/　360° VR</p>
-   <h2 id="vr-title">大礼堂四季 VR</h2>
-   <p>在涌泉池畔环视大礼堂与梧桐大道。</p>
-   <div class="seasons" role="group" aria-label="预览季节"><button data-season="spring">春</button><button data-season="summer">夏</button><button data-season="autumn" aria-pressed="true">秋</button><button data-season="winter">冬</button></div>
-   <a class="cta" href="./vr/?season=autumn">进入全景　↗</a>
-  </div>
-  <a class="scene" href="./vr/?season=autumn"><img loading="lazy" src="media/autumn.webp" alt="大礼堂秋景预览，进入四季 VR"><span>360°</span></a>
- </div>
+<section id="vr" aria-label="大礼堂四季 VR">
+ <iframe title="大礼堂四季 VR 全景" src="./vr/?embed=1" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
 </section>
 <section id="breakdown" aria-labelledby="fx-title">
  <div class="wrap">
@@ -232,7 +224,7 @@
    <p>六节课拆看 26 段镜头，用 38 张 4K 实帧讲解运镜、渲染与剪辑。</p>
    <div class="actions"><a class="cta" href="film-course/">进入教程　↗</a><a href="film.html">制作手记　↗</a></div>
   </div>
-  <a href="film-course/" class="strip" aria-label="逐镜查看宣传片"><img loading="lazy" src="film-course/stills/F1016.jpg" alt="大礼堂点云镜头"><div>
+  <a href="film-course/" class="strip" aria-label="逐镜查看宣传片"><img loading="lazy" src="media/lesson.webp" alt="大礼堂点云镜头"><div>
   <img loading="lazy" src="film-course/thumbs/F0384.webp" alt=""><img loading="lazy" src="film-course/thumbs/F0735.webp" alt=""><img loading="lazy" src="film-course/thumbs/F1482.webp" alt=""><img loading="lazy" src="film-course/thumbs/F2430.webp" alt=""></div></a>
  </div>
 </section>
@@ -250,8 +242,18 @@
 </section>
 </main>
 <footer id="contact-info"><div class="wrap">
-<div class="contact-row"><div><p class="folio">07　/　CONTACT</p><h2>合作联系</h2><p>建筑数字化、校园展示与研究交流</p></div>
-<div><a class="enter" href="#contact" data-contact aria-haspopup="dialog">联系 Nankong <span>↗</span></a><p class="small">微信扫码或发送邮件</p></div></div>
+<div class="contact-row">
+ <div class="contact-copy">
+  <p class="folio">07　/　CONTACT</p>
+  <h2>合作联系</h2>
+  <p>建筑数字化、校园展示与研究交流</p>
+  <a class="mail" href="mailto:archseuyang@163.com">archseuyang@163.com <span>↗</span></a>
+ </div>
+ <figure class="qr">
+  <button type="button" data-contact aria-label="放大微信二维码" aria-haspopup="dialog"><img loading="lazy" src="media/wechat.png" width="888" height="1131" alt="Nankong 微信二维码"></button>
+  <figcaption>微信联系 Nankong　<span>点击放大 ↗</span></figcaption>
+ </figure>
+</div>
 <section id="rights"><p>Copyright © 2026 Nankong. 保留所有权利</p><details class="credits"><summary>版权声明与素材来源</summary><p>本站原创数字建筑模型、渲染图、宣传片、建筑拆解、研究报告、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载、分发或用于其他项目。合作请联系 Nankong。</p>
 <p>片中人物素材来自 Digital Reality Lab 的 <a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100">HSRD-100</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），经网格减面、法线重算、纹理重采样、姿态变形和动画绑定。</p>
 <details id="film-credits"><summary>人物素材来源与修改记录</summary><p>七个人物原型用于片中十二位读者的布景。以下链接指向 Digital Reality Lab 的原始素材。</p><ul>
@@ -264,7 +266,7 @@
 <li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0040/HSR0040-Body-039">RW0005 挥手致意的人</a></li>
 </ul></details>
 <p>东南大学名称及建筑名称用于识别项目对象。参考资料与第三方素材的相关权利归原权利人。校园建模参考东南大学公开资料、校区导览、鳞图绘卷团队的九龙湖实景及玄境创新原站资料。地图数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）、<a href="https://openmaptiles.org/">OpenMapTiles</a> 和 <a href="https://openfreemap.org/">OpenFreeMap</a>。</p></details></section>
-<div class="end"><a href="#top" class="brand"><img class="emblem" alt="" src="media/hall.svg?v=gold2" width="42" height="42">东大数字孪生</a><a href="#top">回到顶部 ↑</a></div>
+<div class="end"><a href="#premiere">回到首页 ↑</a></div>
 </div></footer>
 <dialog aria-labelledby="name" id="viewer">
  <div id="stage" tabindex="0" role="region" aria-label="单指拖动旋转，双指平移和缩放。也可按方向键旋转，加减键缩放，Home 复位。">

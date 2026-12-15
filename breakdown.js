@@ -107,13 +107,24 @@
   one('#screen').onclick = one('#play').onclick = enterFilm;
   one('#retry').onclick = playFilm;
   one('#leave').onclick = closeFilm;
-  const seasons = [...document.querySelectorAll('[data-season]')];
-  seasons.forEach(button => button.onclick = () => {
-    const season = button.dataset.season;
-    seasons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    one('.scene').href = one('#vr .cta').href = './vr/?season='+season;
-    one('.scene img').src = 'media/'+season+'.webp';
-    one('.scene img').alt = '大礼堂'+button.textContent+'景预览，进入四季 VR';
+  const panorama = one('#vr iframe');
+  let immersive = false;
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement === panorama) immersive = true;
+    else if (immersive && !document.fullscreenElement) {
+      immersive = false;
+      requestAnimationFrame(() => one('#vr').scrollIntoView({behavior:'instant'}));
+    }
+  });
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || e.source !== panorama.contentWindow || turning) return;
+    if (e.data === 'next-section' || e.data === 'previous-section') {
+      const next = one(e.data === 'next-section' ? '#breakdown' : '#premiere');
+      next.scrollIntoView();
+      turning = true;
+      clearTimeout(still);
+      still = setTimeout(()=>turning=false, 650);
+    }
   });
   const slider = one('.compare-cover input');
   slider.oninput = () => slider.parentElement.style.setProperty('--line',slider.value+'%');

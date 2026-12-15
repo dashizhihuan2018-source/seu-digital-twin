@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>大礼堂四季 · 东南大学四牌楼</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#132420;color:ivory;font:14px system-ui,sans-serif;overflow:hidden}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#132420;color:ivory;font:14px system-ui,sans-serif;overflow:hidden}
 canvas,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}#shade{pointer-events:none;background:linear-gradient(#0419178a,transparent 21%,transparent 74%,#031e1abf)}
 header,footer,aside,#hint{position:fixed;display:flex;align-items:center;gap:15px}
@@ -21,6 +21,19 @@ aside{right:4%;bottom:5%;gap:2px;background:#0b2424bf;border-radius:26px}aside b
 #mode{position:fixed;right:4%;top:6%;letter-spacing:.12em;font-size:11px;text-shadow:0 1px 4px #000}
 body.clean :is(aside,footer,header,#mode,#hint,#shade){display:none}
 body.clean #home{display:none}@media(max-width:800px){#home span{display:none}#home{left:2%!important;padding:9px!important}aside{bottom:calc(5% + 80px);flex-direction:column}#mode{display:none}#hint{font-size:11px}footer button{min-width:57px}}
+body.embedded:not(:fullscreen) #home,body.embedded:not(:fullscreen) #copyright{display:none}
+#next{display:none}
+.embedded:not(.clean):not(:fullscreen) #next{display:block;position:fixed;bottom:5%;left:4%;background:#06211ee0;color:white}
+.embedded:not(:fullscreen) #shade{background:linear-gradient(#04191785,transparent 25%,transparent 66%,#021412aa)}
+@media(max-width:800px){
+ .embedded header{top:3%}
+ .embedded strong{font-size:20px}
+ .embedded small{font-size:10px}
+ .embedded aside{bottom:42%;right:3%}
+ .embedded #hint{font-size:11px;bottom:107px}
+ .embedded:not(:fullscreen) footer{bottom:48px}
+ .embedded:not(.clean):not(:fullscreen) #next{bottom:3px;left:50%;transform:translateX(-50%);background:none;text-shadow:0 1px 5px black;font-size:12px}
+}
 </style>
 <canvas aria-label="四牌楼大礼堂全景，拖动环视，滚轮缩放，双击隐藏或恢复操作栏"></canvas>
 <div id="shade"></div>
@@ -29,11 +42,39 @@ body.clean #home{display:none}@media(max-width:800px){#home span{display:none}#h
 <div role="status" id="hint">正在载入全景…</div>
 <footer aria-label="切换季节"><button>春</button><button>夏</button><button>秋</button><button>冬</button></footer>
 <aside><button id="reset" title="正对大礼堂" aria-label="正对大礼堂">⌂</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="fs" aria-label="全屏">⛶</button></aside>
-<div style="position:fixed;bottom:6px;text-align:center;width:100%;font-size:10px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none">Copyright © 2026 Nankong. 保留所有权利</div>
+<button id="next">拆解镜头　↓</button>
+<div id="copyright" style="position:fixed;bottom:6px;text-align:center;width:100%;font-size:10px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none">Copyright © 2026 Nankong. 保留所有权利</div>
 <script>
+const embedded=window!==parent && new URLSearchParams(location.search).has('embed');
+const inline=()=>embedded && !document.fullscreenElement;
+const turn=next=>parent.postMessage(next?'next-section':'previous-section',location.origin);
+if(embedded){
+ document.body.classList.add('embedded');
+ document.querySelector('strong').textContent='大礼堂四季 VR';
+ document.querySelector('#next').onclick=()=>turn(true);
+ // Reserve vertical swipes for page changes. Fullscreen keeps unrestricted camera movement.
+ let start;
+ addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ addEventListener('touchend',e=>{
+  if(!inline()||!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dy)>65 && Math.abs(dy)>1.6*Math.abs(dx))turn(dy<0);
+ },{passive:true});
+ addEventListener('wheel',e=>{
+  if(!inline()||e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  e.preventDefault();
+  if(e.deltaMode||Math.abs(e.deltaY)>3)turn(e.deltaY>0);
+ },{passive:false});
+}
 const data=/*IMAGES*/null;
 const canvas=document.querySelector('canvas'), hint=document.querySelector('#hint'), gl=canvas.getContext('webgl2',{alpha:false,antialias:false});
-if(!gl){hint.textContent='请用支持 WebGL 2 的浏览器打开';throw Error('WebGL 2')}
+if(!gl){
+ document.body.style.background='url(../media/winter.webp) center/cover fixed';
+ document.querySelectorAll('canvas,footer,aside').forEach(el=>el.hidden=true);
+ hint.textContent='全景浏览需要支持 WebGL 2 的浏览器';
+ throw Error('WebGL 2');
+}
 const p=gl.createProgram();
 function shader(type,source){
  const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+source);gl.compileShader(s);
@@ -64,10 +105,18 @@ function paint(){
  const h=Math.tan(fov*Math.PI/360)*Math.min(1,aspect*1.28);
  gl.uniform4f(cam,yaw,pitch,h,h/aspect);if(tex)gl.drawArrays(gl.TRIANGLES,0,3);
 }
+// Only fetch a high-resolution sphere once this section comes into view.
+const inView=embedded?new Promise(resolve=>{
+ const observer=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting && entry.intersectionRatio>.2){observer.disconnect();resolve()}
+ },{threshold:.2});
+ observer.observe(canvas);
+}):Promise.resolve();
 async function show(i){
  const rev=++serial;clearTimeout(ann);hint.textContent='正在载入'+buttons[i].textContent+'景…';
  try{
   for(const quality of ['preview','full']){
+  if(quality==='full'){await inView;if(rev!==serial)return}
   const maxTexture=gl.getParameter(gl.MAX_TEXTURE_SIZE);
   const img=new Image();img.src=names[i]+(quality==='preview'?'-preview.jpg':'.webp');await img.decode();if(rev!==serial)return;
   let source=img;const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);
@@ -81,7 +130,7 @@ async function show(i){
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
   document.querySelector('#mode').textContent=(source.width/1024)+'K  /  360° × 180°';
   canvas.dataset.scene=names[i];canvas.dataset.quality=quality;paint();clearTimeout(ann);
-  hint.textContent=tips[i]+'　·　拖动环视　滚轮缩放';ann=setTimeout(()=>hint.textContent=tips[i],4100)
+  hint.textContent=tips[i]+(inline()?'　·　左右拖动环视':'　·　拖动环视　滚轮缩放');ann=setTimeout(()=>hint.textContent=tips[i],4100)
  if(maxTexture<=3072)break;
  }
  }catch(err){if(rev===serial){clearTimeout(ann);hint.textContent=active===i?'当前为预览，点击季节重试高清':'加载失败，请点选季节重试'}}
@@ -93,14 +142,18 @@ canvas.onpointerdown=e=>{points.set(e.pointerId,e);canvas.setPointerCapture(e.po
 canvas.onpointermove=e=>{
  const old=points.get(e.pointerId);if(!old)return;const prev=points.size===2?span():0;
  points.set(e.pointerId,e);const scale=fov*Math.PI/180/Math.max(innerWidth,innerHeight*.78);
- if(prev)fov*=prev/Math.max(span(),1);else{yaw-=(e.x-old.x)*scale;pitch+=(e.y-old.y)*scale}paint()};
+ if(prev)fov*=prev/Math.max(span(),1);else{yaw-=(e.x-old.x)*scale;if(!inline()||e.pointerType!=='touch')pitch+=(e.y-old.y)*scale}paint()};
 canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>points.delete(e.pointerId);
-canvas.onwheel=e=>{e.preventDefault();fov*=Math.exp(e.deltaY*.001);paint()};
+canvas.onwheel=e=>{if(inline()&&!e.ctrlKey)return;e.preventDefault();fov*=Math.exp(e.deltaY*.001);paint()};
 canvas.ondblclick=()=>document.body.classList.toggle('clean');
 document.querySelector('#plus').onclick=()=>{fov/=1.22;paint()};
 document.querySelector('#minus').onclick=()=>{fov*=1.22;paint()};
 document.querySelector('#reset').onclick=()=>{yaw=0;pitch=-.06;fov=79;paint()};
-document.querySelector('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+document.querySelector('#fs').onclick=async()=>{
+ if(document.fullscreenElement)return document.exitFullscreen();
+ try{await document.documentElement.requestFullscreen()}
+ catch{if(embedded)window.top.location.href=new URL('./?season='+names[Math.max(0,active)],location.href).href}
+};
 window.onkeydown=e=>{if(e.key==='ArrowLeft')yaw-=.1;if(e.key==='ArrowRight')yaw+=.1;if(e.key==='ArrowUp')pitch+=.1;if(e.key==='ArrowDown')pitch-=.1;if('1234'.includes(e.key))show(+e.key-1);if(e.key==='Escape')document.body.classList.remove('clean');paint()};
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();hint.textContent='图形环境恢复中…'});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
