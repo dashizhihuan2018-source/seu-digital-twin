@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东南大学 · 数字孪生宣传片实作课</title>
+<meta name="description" content="以东大数字孪生152秒宣传片讲解运镜、渲染、调色与剪辑。26段可循环播放，38张4K实帧可对照。"><link rel="icon" href="../media/hall.svg"><style>
+*{box-sizing:border-box}body{margin:0;background:#0d1b20;color:#edf3f0;font:16px/1.75 system-ui,"PingFang SC",sans-serif}main{width:min(1440px,94%);margin:auto;padding:32px 0 80px}a{color:#e9c48b;text-underline-offset:4px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:18px}small,.time{font:13px/1.6 ui-monospace,monospace;letter-spacing:1px;color:#9dc5be}h1,h2,h3,p{margin:0}h1{font:600 clamp(23px,3vw,40px)/1.6 "Songti SC",serif}nav{font-size:14px;gap:22px}.stage{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(300px,1fr);gap:22px;align-items:start}video{width:100%;display:block;aspect-ratio:16/9;background:black}aside{height:100%;position:relative}#list{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}button{font:inherit;background:none;color:inherit;border:0;cursor:pointer}#list button{display:flex;align-items:center;text-align:left;padding:10px;gap:14px;width:100%;border-bottom:1px solid #294047}#list img{width:32%;aspect-ratio:16/9;object-fit:cover}#list button.active,button:hover{background:#20423e}#list button.active{box-shadow:inset 3px 0 #dcb77c}#list b{font-size:15px;display:block}#list small{font-size:12px}#note{color:#bad1ce;margin-top:6px}#bar{padding:14px 0}#bar button{border:1px solid #426364;border-radius:4px;font-size:14px;padding:4px 12px}#bar button[aria-pressed=true]{color:#f0c78d}h2{font-size:23px;line-height:1.45;margin:38px 0 16px;color:#f3d5a7}#extras{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}#extras img{width:100%;display:block;margin-bottom:6px}#extras a{font-size:13px;text-decoration:none}article{max-width:960px;margin:48px auto 0;font-size:17px;line-height:1.9}article img{width:100%;height:auto}article p,article li{margin:14px 0}table{border-collapse:collapse;font-size:15px}td,th{padding:10px 12px;text-align:left;border:1px solid #375054}th{background:#1d3539}pre,code{font-size:14px;background:#071318;overflow-wrap:anywhere}pre{overflow:auto;padding:15px}details{margin-top:30px}summary{cursor:pointer;color:#e9c48b}footer{margin-top:36px;padding-top:16px;border-top:1px solid #375054}a:focus-visible,button:focus-visible{outline:2px solid #efc387}
+@media(max-width:960px){.stage{display:block}#list{position:static;max-height:310px}#list img{max-width:104px}#extras{grid-template-columns:repeat(3,1fr)}table{display:block;overflow:auto}td{min-width:126px}article{font-size:16px}main{padding-top:14px}nav{gap:12px}#bar{gap:6px}#bar button{padding:3px 7px}}
+@media(max-width:540px){#extras{grid-template-columns:repeat(2,1fr)}}
+body{background:#091e1b}main{width:min(1440px,92%)}header nav a,.chapters a{text-decoration:none}header nav a:hover,.chapters a:hover{text-decoration:underline}
+.brandbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #34514b;padding:0 0 14px;margin-bottom:22px;font-size:14px}.brandbar img{width:48px;vertical-align:middle;margin-right:12px}.brandbar a{text-decoration:none}
+.chapters{display:flex;gap:9px 20px;flex-wrap:wrap;font-size:15px;border-block:1px solid #34514b;margin:24px 0 0;padding:14px 0}.chapters a{white-space:nowrap}#list{overscroll-behavior:contain}#list img,#extras img{aspect-ratio:16/9;object-fit:cover}
+#lesson{overflow-wrap:anywhere}#lesson h2{border-top:1px solid #34514b;padding-top:28px;margin-top:48px}#lesson p,#lesson li{color:#dae6df}#lesson h2,#lesson,#still{scroll-margin-top:18px}
+@media(max-width:600px){.brandbar{font-size:13px;margin-bottom:14px}.brandbar img{width:32px;margin-right:8px}header nav{font-size:13px}#list{max-height:236px}#list button{min-height:58px}#bar button{min-height:38px}#bar .time{font-size:12px}#bar{gap:8px}h1{font-size:22px}.chapters{gap:9px 14px;font-size:14px}#lesson ul,#lesson ol{padding-left:20px}#lesson h2{font-size:20px}}
+</style>
+<main id="top"><div class="brandbar"><a href="../#premiere"><img src="../media/hall.svg" alt="">东大数字孪生</a><a href="../film.html">宣传片制作手记 ↗</a></div><header><div><small>NANKONG　/　FILM STUDY　　 02:32　·　24 FPS</small><h1>东大数字孪生 · 逐镜实作课</h1></div><nav><a href="#still">接点对照</a><a href="#lesson">制作教程</a><a href="../media/seu-campus-152.mp4">完整视频</a><a href="seu-152-plan.tsv">镜头表</a></nav></header>
+<div class="stage"><section><video id="movie" playsinline controls preload="metadata" poster="thumbs/F0006.webp" src="../media/seu-campus-152.mp4"></video>
+<div class="line" id="bar"><span id="now" class="time"></span><div><button id="prev">上一段</button> <button id="next">下一段</button> <button aria-pressed="false" id="loop">单段循环</button></div><a id="full" target="_blank">4K 实帧 ↗</a></div>
+<h3 id="name"></h3><p id="note"></p></section><aside><div id="list" aria-label="26 段镜头索引"></div></aside></div>
+<nav class="chapters" aria-label="实作课章节"><a href="#part1">01　分镜</a><a href="#part2">02　运镜</a><a href="#part3">03　渲染</a><a href="#part4">04　调色</a><a href="#part5">05　接镜</a><a href="#part6">06　验收</a></nav><h2 id="still">接点与细节 · 4K 实帧</h2><div id="extras"></div>
+<article id="lesson"><small>制作教程　/　东南大学 · 四牌楼与九龙湖</small><p>先静音看开场 40 秒，再听一次。记下自己何时认出学校、何时知道换了校区、何时预期镜头要转弯。纯享版拿掉旁白后，先用建筑、方向和环境声补回这三个信息。案例页点击镜头可跳转，点实帧可看 4K 细节。帧号从 0 起，出帧不含。下文区分成片做法和新片建议。</p>
+<h2 id="part1">01　把故事写成相机能做的动作</h2>
+<table>
+<thead>
+<tr>
+<th>段落</th>
+<th>成片做法</th>
+<th>无旁白时的改法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–40 秒</td>
+<td>涌泉池中轴起飞，建立两处校区方位，分别进入九龙湖、四牌楼</td>
+<td>先让人看清池、门、铜顶的关系。跨区用朝向或轮廓相似的两帧衔接。长镜头如有时空跳跃，保留换区提示</td>
+</tr>
+<tr>
+<td>40–65.5 秒</td>
+<td>地标转为点集，四栋各取 60 帧结构动作</td>
+<td>用展开、剖开、拉层、起伏表达四个不同动作。实景漫游需要连续空间时，拆解放在停稳的观察位，原位复合后再走</td>
+</tr>
+<tr>
+<td>65.5–138 秒</td>
+<td>柱列和铜顶讲规则，环形馆讲拟合，五层双院讲配准</td>
+<td>每个方法保留一个能看懂的变化。先见整楼，再见约束，最后回到同一轮廓。删去依赖解说才读得懂的密集字卡</td>
+</tr>
+<tr>
+<td>138–152 秒</td>
+<td>四镜直切 7.5 秒，再留 6.5 秒致谢</td>
+<td>可改为一次从日落到星轨的完整长镜。让光线推进时间，最后锁住一处地标，不为对齐旧时长强行加速</td>
+</tr>
+</tbody>
+</table>
+<p><strong>练习</strong>　先用低成本路线预演，把“何处进入、经过什么、何处离开、下一镜承接什么”写进<a href="storyboard.tsv">分镜表</a>。每镜指定唯一负责方。新模型只替换命中范围，回查白模、玻璃、阴影、倒影、风表与旧缓存。一个镜头曾被退回，就沿依赖表撤掉它派生的所有待用合成。</p>
+<h2 id="part2">02　先摆机位，再决定镜头如何移动</h2>
+<p><img loading="lazy" alt="全池中轴首镜" src="stills/F0006.jpg" /></p>
+<ul>
+<li><strong>起升</strong>　先用堂门、喷盘中心、鼓亭立杆定轴。照片封面与正片可以各有一台相机，共用树位。首镜源窗顶 y=438，前 12 帧保持，随后缓回，F51 到 y=257。原片保留 3840×2160，交付时将源窗 1646 行贴到输出 [257,1903)。检查上沿杆尖、下沿池角、两侧树根。纯享版若交完整 16∶9，直接审上下全部像素。</li>
+<li><strong>跨区与入馆</strong>　看 <a href="stills/F0138.jpg">F138</a> → <a href="stills/F0308.jpg">F308</a> → <a href="stills/F0383.jpg">F383</a> / <a href="stills/F0384.jpg">F384</a>。原片 F188–195 叠化，末段 F348–383 逐步撤云、撤附加调色。接点位置相差约 5.21 cm、方向差 0.00191°。这些量解释本片，不能套成其他焦距下的阈值。</li>
+<li><strong>树下穿越</strong>　对照 <a href="stills/F0735.jpg">F735</a> 与 <a href="stills/F0825.jpg">F825</a>。让树影在近景先移动，远处穹顶保持稳定。路径先密采样累计弧长，再用速度曲线反查位置。平滑目标点和上向量，入弯前减速，出弯后再加速。穿门查镜头中心与近裁四角。锁定滚转基准，仰直时用上一帧右轴重建正交基，避免突然翻转。</li>
+<li><strong>日落长镜</strong>　纯享版从六朝松起升到全校，再俯冲回涌泉池时，分别设树梢、全景、屋脊、喷盘四个检查点。把相机时间、太阳时间和实速风动分开，太阳可加速，行人不要跟着快进。云影与光照方向一起变化，落到池面后减速停稳，星轨绕固定天球方向积累。夜色开始前先确认亮灯顺序。</li>
+</ul>
+<p>两套地图坐标不能照抄旧相机。分别校准原点、手性、米制比例与高程。位置带平移，方向只变换基向量。先验三处不共线地标，再用未参与拟合的湖岸拐点检查。垂直视场角转焦距用 f = 片门高 / (2 tan(垂直视场角 / 2))，36 mm 宽的 16∶9 片门高为 20.25 mm。水平视场角改用宽。另存移轴和近裁。</p>
+<h2 id="part3">03　UE 重渲先交三组同机位对照</h2>
+<p>纯享版新工程以其实际引擎日志和场景为准。东大已发布影片日景采用 UE，礼堂入夜与体育馆星轨来自 Blender，不能把成片标为全 UE5.9。若新片要求 UE5.9 正式渲染，用成片做视觉标尺，在新工程复现，不把旧成片贴进新镜头。</p>
+<table>
+<thead>
+<tr>
+<th>先看哪里</th>
+<th>如何隔离问题</th>
+<th>通过后再做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>九龙湖远景、草坪与湖岸</td>
+<td>先锁镜头，分别开地表、道路、建筑、远景。草坪接缝随世界固定就查分块 UV、纹理密度、材质槽和重面，随视距变化就查 mip、LOD 和过滤</td>
+<td>在斜视与低空各看一次。遮挡远山和雾不能掩盖断路、错位水岸或重复白模</td>
+</tr>
+<tr>
+<td>图书馆窗、立柱和林荫路</td>
+<td>开关反射查窗后墙，分开看窗框、玻璃和真实内景。对照树根、柱脚的接触阴影与中景树冠投影</td>
+<td>同机位不同时间核人物落脚、枝梢相位及悬空反射。层板拉开时人物跟对楼层</td>
+</tr>
+<tr>
+<td>涨落光线里的铜顶、银壳和水面</td>
+<td>先验法线、材质槽和遮挡。单栋正确、合景有白三角时，从相机向亮斑打射线，查最先命中的旧屋面。星轨旧版也曾因多挂旧主馆遮住银槽</td>
+<td>分别复验正面、西南俯视和运动过镜。池岸石材与水体即使在同一对象也按槽拆开，反射和遮挡一起复查</td>
+</tr>
+</tbody>
+</table>
+<p><strong>同机位试渲</strong>　先选一张有近树、有远楼的画面，固定焦距、曝光、太阳方向和风动时钟。用同一帧分别输出材质检查图和最终光照图。叠看两张图，如果楼的边缘对不上，先排查相机和场景版本。每次换模型或材质都写入新目录，避免渲染器跳过同尺寸旧帧。</p>
+<p>本案例的试渲使用手动曝光、SceneColorHDR、宽高各两倍采样后在线性空间做 2×2 平均。1024×576 的 RGBA16F 是 4,718,592 字节，3840×2160 是 66,355,200 字节。低分辨率先看位置和层级，4K 再看窗格锯齿、叶片闪烁、路面纹理和反射边界。实测每帧耗时与体积后分批，先读回中间帧再扩量。批次结束查缺帧、非预期重复、非有限值和半写文件。</p>
+<h2 id="part4">04　从线性帧到成片颜色</h2>
+<p><img loading="lazy" alt="九龙湖的浅墙、湖面与绿色层次" src="stills/F0308.jpg" /></p>
+<ol>
+<li><strong>先解对</strong>　用已知色块和一帧树梢天空检查 RGB/BGR、半浮或整数、字节序、行距和透明度。曾把小端 RGB48 报成大端，48 帧都能解码却满屏彩噪。先查写入端。只有确认旧接口 A 是背景比例、RGB 已预乘时，才用覆盖率 m=1−A，m 接近零时直接取天空，否则以 RGB/m 还原前景。检查枝叶边缘无灰圈。</li>
+<li><strong>统一观看条件</strong>　锁定手动曝光与白平衡。用阴影石材、受光浅墙、玻璃和高光水面各取一个固定区域。先校墙面中性和天空高光，后校绿叶。日景调色 从 Linear Rec.709 经 AgX 到 sRGB 显示，生成 96³ 查找表，在查找表中插值。该历史显示变换与最终 BT.709 视频写出分开核。新引擎若已做显示变换，勿再套一次。全程记录工作空间、显示变换、视频矩阵和量程。</li>
+<li><strong>保护主体</strong>　旧查表以显示 RGB 的亮度 Y 为中心，按颜色跨度和绿色超出红蓝的量收回饱和度。复做时先局部看树冠，再查铜顶与湖面有无被连带抽灰。草地亮绿块先检查贴图、远楼橙黄色块先查占位材质。留住阳面暖、阴面冷的方向性，禁止逐帧自动归一化造成呼吸。</li>
+<li><strong>合云</strong>　比较开、关云两次相同构图。本片航拍将云约束在四周，4K 中心 2240×1196 区域不变。换镜位根据地标投影重画保护范围。两校区用同一套基础变换，单镜微调在交界前撤回。</li>
+<li><strong>看数值，再回画面</strong>　以下是随包 Web 片实际解出的 8 位 Y′ 码值，去掉黑边与字幕区。P05/P50/P95 为暗部、中位和亮部。仅用于复核此版本，不能把夜景拉成日景的直方图。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>帧</th>
+<th>P05 / P50 / P95</th>
+<th>调整判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 → 308</td>
+<td>28 / 92 / 183 → 56 / 128 / 206</td>
+<td>树荫前景转开阔广场自然变亮，保留层次</td>
+</tr>
+<tr>
+<td>383 → 384</td>
+<td>47 / 141 / 173 → 47 / 141 / 172</td>
+<td>同轴接镜亮度接近，仍查窗格、叶片与速度</td>
+</tr>
+<tr>
+<td>735 → 825</td>
+<td>28 / 58 / 144 → 30 / 142 / 200</td>
+<td>从林荫到屋顶，切勿为提亮树下剪掉云层细节</td>
+</tr>
+<tr>
+<td>3389 → 3390 → 3393</td>
+<td>31 / 77 / 157 → 32 / 77 / 155 → 33 / 78 / 173</td>
+<td>首帧混合很弱，继续查第四帧水岸与侧楼</td>
+</tr>
+<tr>
+<td>3408 → 3478</td>
+<td>17 / 30 / 116 → 40 / 69 / 194</td>
+<td>独立夜景主体不同，检查银板槽缝与门厅暖光</td>
+</tr>
+</tbody>
+</table>
+<p>将<a download href="compare_luma.py">亮度取样脚本</a>与<a download="film.mp4" href="../media/seu-campus-152.mp4">本课影片</a>存放在同一文件夹，安装 Python 3 和 FFmpeg 后运行。脚本只读标准 8 位平面 YUV，取样框为左上 x、y、宽、高。另测一块静态墙和近、远水面，分别看变化方向。不同构图需重选区域。</p>
+<pre><code class="language-bash">python3 -B compare_luma.py film.mp4 6 308 383 384 735 825 3389 3390 3393 3408 3478 --roi 0 140 1920 795
+</code></pre>
+<h2 id="part5">05　让接点经得起逐帧看</h2>
+<p><a href="stills/F3389.jpg">日景末帧</a> → <a href="stills/F3390.jpg">第一混合帧</a> → <a href="stills/F3393.jpg">第四混合帧</a> → <a href="stills/F3408.jpg">入夜</a></p>
+<ul>
+<li>本片快剪局部 F77 是全局 F3389。日景取窗 y=291.76 四舍五入，夜景同取 y=292。固定日景末帧，夜景 F78–81 权重依次 0.12、0.39、0.71、0.94，再完全切入夜景。只在同机位亮灯处混合，建筑之间直切。新片若连续飞行，先做同轨双光照渲染，逐帧配对，避免把移动画面与单张静帧长叠。</li>
+<li>先看门柱和窗框是否重影，再看池岸石材反光。若近水变亮而远水变暗，分查太阳反射、粗糙度、天空与反射层，整体曝光无法同时修准。本片两引擎间仍有树影、侧楼和水色差异。星轨查首尾天空运动及建筑固定边缘，勿连楼一起旋转。</li>
+<li>纯享版从无字净画与独立拟音开始。保留一个环境声底，过门时提前引入下一处水声或风声，切后让上一处声音自然落下。旁白、音乐和拟音分别静听，检查声音和动作的先后。不要从含旁白的 Web 成片强行消人声或裁字幕。需用音乐时按用途确认许可。</li>
+</ul>
+<h2 id="part6">06　验收与重用</h2>
+<ol>
+<li>在原生全幅、交付裁窗和手机缩放三个尺寸看首尾、每个接点、快速横移、玻璃和字层。先静音看方向，再闭眼听节奏，最后合看。拍摄证据、估拟结构与示意点云分开表述。</li>
+<li>核总长、单镜顺序、源片取段、音轨与字幕。原片的四条结构插镜只取各 2.5 秒，后段时间统一顺移 240 帧。24 fps、48 kHz 每帧每声道 2000 采样。新片重排拟音触发点，不继承旧旁白时间线。</li>
+<li>离线分发保留视频、署名、截图和清单。网络播放卡顿先比较本地和公网，分别测首帧、前 30 秒等待次数、总等待与丢帧，回读原始字节再判断画质。本片官网合并片头连续读取后桌面与手机模拟全程无再缓冲，首次起播仍随网络波动。发布前查目标账号近期同题同长笔记，提交后按记录核实，避免重发。</li>
+<li>交一份对照表，每行写清镜号、源摘要、实际引擎、场景父件、机位、改动、同帧前后、接点结果、未验项。另存净画、字幕、分轨与最终母版。发布新作品前，逐项核对素材授权。</li>
+</ol>
+<p><strong>课后复核</strong>　将<a href="check_cut.py" download>核验脚本</a>和<a href="seu-152-plan.tsv" download>镜头表</a>也放入上述文件夹。核对帧数和音轨，再回到播放器审看衔接。另附<a href="film.srt" download>字幕时间表</a>和<a href="SHA256SUMS.txt">文件校验值</a>。</p>
+<pre><code>python3 -B check_cut.py seu-152-plan.tsv --fps 24 --media film.mp4 --size 1920x1080 --audio-hz 48000
+ffmpeg -v error -xerror -i film.mp4 -map 0:v -map 0:a -f null -</code></pre>
+<p>地图素材来自 <a href="https://openfreemap.org/">OpenFreeMap</a>、© <a href="https://openmaptiles.org/">OpenMapTiles</a>、© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。</p>
+<details id="credit"><summary>人物来源与修改说明</summary><h2>人物模型来源与修改</h2>
+<p>Digital Reality Lab · HSRD-100（2025） · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>七个原型用于十二位读者。制作时做了网格减面、法线重算、纹理重采样、姿态变形与动画绑定。人物仅作布景。</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0015/HSR0015-Body-035">RW0001 绿条纹衫步行者</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0042/HSR0042-Body-014">RW0006 整理夹克的人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0112/HSR0112-Body-036">RW0009 灰开衫步行者</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0027/HSR0027-Body-006">RW0003 抱臂等候的人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0081/HSR0081-Body-033">RW0007 侧身指路的人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0161/HSR0161-Body-015">RW0010 手搭外套的行人</a></li>
+<li><a href="https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a/data/HSR0040/HSR0040-Body-039">RW0005 挥手致意的人</a></li>
+</ul></details>
+<footer class="line"><small>视频 1080P · 截图 3840 × 2160 · 仅作本案参考</small><a href="#top">返回播放器 ↑</a></footer></article></main>
+<script>
+const rows=[[0, 384, 6, "池畔起升 · 双校区", "先看完整池角，再看起升时的穹顶留空。"], [384, 672, 514, "九龙湖穿越", "观察云层退出后的窗格、湖岸和远楼。"], [672, 960, 825, "四牌楼穿越", "对准林荫道消失点，检查近树视差。"], [960, 1050, 1016, "礼堂聚点", "让轮廓先被认出，再显现粒子。"], [1050, 1074, 1062, "三条路径", "总览只作提示，暂停可读三种方法。"], [1074, 1118, 1100, "环形点集", "用球馆轮廓帮助理解示意点集。"], [1118, 1188, 1156, "双院轮廓", "俯视时两座内院都要留空。"], [1188, 1332, 1260, "铜顶点云", "保持鼓亭在中轴，观察点的空间深度。"], [1332, 1392, 1362, "穹顶展开", "先看顶部离开，再看肋片展开。"], [1392, 1452, 1422, "环馆剖切", "环向结构分离时保留场地作参照。"], [1452, 1512, 1482, "双院拉层", "楼板间距变化，黄色院口始终上下对应。"], [1512, 1572, 1542, "七拱起伏", "用七道拱顶依次变化表达节律。"], [1572, 1596, 1584, "图纸与规则", "将图上柱位与下一个镜头对照。"], [1596, 1822, 1740, "南门柱列", "旗杆和柱列归位后检查门洞。"], [1822, 1908, 1870, "穿越南门", "三洞接路，门心远处可见礼堂。"], [1908, 2184, 2110, "两翼与铜顶", "复查屋面相交处和穹顶上沿。"], [2184, 2220, 2202, "点云曲面拟合", "曲线拟合差只对应取样截面。"], [2220, 2664, 2430, "屋盖拆解", "观察银板槽缝与屋盖升降时的上边界。"], [2664, 2688, 2676, "导览与配准", "分清楼层资料与航拍定位证据。"], [2688, 3228, 2860, "楼板与内院", "看双院、读者随层运动和八点示意。"], [3228, 3312, 3264, "点迹消散", "让点迹消散给环境声留出空间。"], [3312, 3390, 3328, "南门至礼堂", "F3342 切入礼堂，末帧 F3389 对齐喷盘。"], [3390, 3414, 3408, "日转夜", "看四帧混合后石岸、侧楼与倒影是否跳动。"], [3414, 3444, 3428, "图书馆门厅", "复查玻璃透视、人物运动和字层位置。"], [3444, 3492, 3478, "体育馆星轨", "星空移动，检查屋顶边缘是否稳定。"], [3492, 3648, 3560, "线稿致谢", "检查素材出处、署名与淡出。"]], extras={"138": "四牌楼鸟瞰", "308": "九龙湖浅墙与水面", "383": "开场末帧", "384": "穿越首帧", "600": "东门路面", "735": "林荫投影", "2994": "八点配准", "3389": "日景末帧", "3390": "混合 12%", "3393": "混合 94%", "3444": "星轨首帧", "3491": "星轨末帧"}, $=s=>document.getElementById(s), v=$('movie'), list=$('list');
+const thumb=f=>file(f).replace("stills/","thumbs/").replace(".jpg",".webp"), file=f=>'stills/F'+String(f).padStart(4,'0')+'.jpg', pad=n=>String(n).padStart(2,'0'), tc=f=>[Math.floor(f/1440),Math.floor(f/24)%60,f%24].map(pad).join(':');
+let active=-1, loop=false;
+rows.forEach(([a,b,f,title],i)=>{let el=document.createElement('button');el.innerHTML='<img loading="lazy" alt="" src="'+thumb(f)+'"><span><small>'+pad(i+1)+'　'+tc(a)+'</small><b>'+title+'</b></span>';el.onclick=()=>go(i);list.append(el)});
+for(const [f,title] of Object.entries(extras))$('extras').insertAdjacentHTML('beforeend','<a target="_blank" href="'+file(f)+'"><img alt="" loading="lazy" src="'+thumb(f)+'">F'+f+'　'+title+' ↗</a>');
+function show(i){if(active===i)return;active=i;let [a,b,f,t,tip]=rows[i];$('name').textContent=pad(i+1)+' / '+t;$('note').textContent=tip;$('full').href=file(f);$('full').textContent='4K · F'+f+' ↗';$('now').textContent=tc(a)+' – '+tc(b);Array.from(list.children).forEach((e,k)=>e.classList.toggle('active',k===i));let e=list.children[i],dy=e.getBoundingClientRect().top-list.getBoundingClientRect().top;if(dy<0||dy+e.offsetHeight>list.clientHeight)list.scrollTop+=dy-list.clientHeight/3}
+function go(i){if(i<0||i>=rows.length)return;show(i);v.currentTime=rows[i][0]/24;v.play().catch(()=>{});}
+$('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',String(loop));if(loop)go(active)};
+$('next').onclick=()=>go((active+1)%rows.length);$('prev').onclick=()=>go((active+rows.length-1)%rows.length);
+function update(){if(!v.seeking){const f=Math.min(3647,Math.floor(v.currentTime*24+.0001));if(loop&&f>=rows[active][1])go(active);else if(!loop)show(rows.findIndex(r=>r[0]<=f&&f<r[1]))}requestAnimationFrame(update)}
+show(0);update();v.onended=()=>{if(loop)go(active)};
+</script></html>

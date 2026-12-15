@@ -11,3 +11,5 @@
 [整本研究报告及逐栋索引](https://dashizhihuan2018-source.github.io/seu-digital-twin/research.html) · [25 组建筑拆解](https://dashizhihuan2018-source.github.io/seu-digital-twin/#breakdown)
 
 滑动对照精选六组画面。李文正图书馆南门厅左侧是参考照片，右侧是按照片比例估绘的模型。其余五组均为模型对照，分别展示建筑立面、透窗陈设、道路铺装、植被和水面。可拖动、点按或用方向键调整分界，按 Home 或 End 查看单侧。
+
+[宣传片逐镜实作课](https://dashizhihuan2018-source.github.io/seu-digital-twin/film-course/)　六节教程，26 段选看，38 张 4K 实帧。
