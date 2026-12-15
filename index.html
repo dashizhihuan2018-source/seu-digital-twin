@@ -44,11 +44,11 @@
   }
 </script>
 <link rel="icon" type="image/svg+xml" href="media/hall.svg?v=gold2">
-<link rel="stylesheet" href="site.css?v=11-stream">
+<link rel="stylesheet" href="site.css?v=12-orbit">
 <link rel="stylesheet" href="breakdown.css?v=15-compare">
 <script defer src="breakdown.js?v=17-report"></script>
 <script defer src="catalog.js?v=2"></script>
-<script defer src="site.js?v=8-atlas"></script>
+<script defer src="site.js?v=9-orbit"></script>
 </head>
 <body>
 <div id="top"></div>
@@ -128,7 +128,7 @@
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M7 43L39 34 73 43 41 54Z M7 43V48L41 60 73 48V43 M41 54V60 M18 39Q20 24 34 21L41 27 30 44Z M35 45L42 28 48 44Z M47 26L52 21Q63 26 65 39L52 43Z M34 15V9L41 6 49 9V15L41 18Z M34 9L41 12 49 9 M41 12V18 M41 2V6"/></svg>
         <span><small>01　/　穹顶展开</small><b>大礼堂</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
-       <button type="button" data-clip="media/breakdown/02.mp4?v=nature1" data-note="沿外壳切开主馆，金线标出从高斯实景中逐米提取的 12 道截面。" data-view="gym/" aria-controls="fx-player" aria-pressed="false">
+       <button type="button" data-clip="media/breakdown/02.mp4?v=nature1" data-note="沿外壳切开主馆，金线标出从高斯实景中逐米提取的 12 道截面。" data-view="#view-gym" aria-controls="fx-player" aria-pressed="false">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M8 36Q10 24 40 23T72 36L69 47Q66 54 50 56V43L62 37 M30 56Q14 54 11 47L8 36Q9 41 30 44V56 M30 44L20 37Q22 29 40 29T62 37 M30 48Q39 44 50 48 M30 52Q40 48 50 52 M14 33L17 48 M22 40L24 53 M64 33L61 49 M69 37L67 47 M12 13A28 8 0 1 0 68 13A28 8 0 1 0 12 13 M21 12Q39 5 58 12"/></svg>
         <span><small>02　/　环形剖切</small><b>体育馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
@@ -234,7 +234,7 @@
 <div class="line"><h2>建筑环视</h2><span id="total" aria-live="polite"></span></div>
 <div class="tools"><div role="group" aria-label="选择校区"><button data-site="all" aria-pressed="true">全部</button><button data-site="s" aria-pressed="false">四牌楼</button><button data-site="j" aria-pressed="false">九龙湖</button></div>
 <input type="search" id="q" placeholder="按建筑名称搜索" aria-label="按建筑名称搜索" autocomplete="off"></div>
-<p class="guide">选择一栋建筑，左右拖动或按方向键环视。仅限在线浏览，禁止下载模型及商业使用。</p>
+<p class="guide">点选建筑进入全屏。拖动旋转，滚轮或双指缩放，右键或双指平移。仅供在线浏览，禁止下载、提取及商用。获取模型请联系 Nankong。</p>
 <div id="grid"></div>
 <button id="more" hidden>查看更多建筑　＋</button>
 <noscript>建筑环视需要启用 JavaScript。也可直接进入<a href="gym/">九龙湖体育馆</a>。</noscript>
@@ -262,10 +262,25 @@
 <p>东南大学名称及建筑名称用于识别项目对象。参考资料与第三方素材的相关权利归原权利人。校园建模参考东南大学公开资料、校区导览、鳞图绘卷团队的九龙湖实景及玄境创新原站资料。地图数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）、<a href="https://openmaptiles.org/">OpenMapTiles</a> 和 <a href="https://openfreemap.org/">OpenFreeMap</a>。</p></section>
 <div class="end"><a href="#top" class="brand"><img class="emblem" alt="" src="media/hall.svg?v=gold2" width="42" height="42">东大数字孪生</a><a href="#top">回到顶部 ↑</a></div>
 </div></footer>
-<dialog aria-labelledby="name" id="viewer"><div class="vhead"><div><small id="campus"></small><h2 id="name"></h2></div><button aria-label="关闭环视" id="close">×</button></div>
-<div id="stage" tabindex="0" role="region" aria-label="拖动或使用左右方向键旋转"><canvas width="1104" height="786" aria-label="建筑环视"></canvas><span id="waiting" role="status">载入视图…</span></div>
-<div class="controls"><button aria-label="上一角度" id="prev">←</button><input type="range" id="angle" aria-label="旋转角度" value="0" min="0" max="23"><span id="deg">0°</span><button aria-label="下一角度" id="next">→</button></div>
-<div class="vfoot">© Nankong　·　仅供在线浏览，禁止商用<a href="#contact" data-contact aria-haspopup="dialog">联系 Nankong ↗</a></div>
+<dialog aria-labelledby="name" id="viewer">
+ <div id="stage" tabindex="0" role="region" aria-label="单指拖动旋转，双指平移和缩放。也可按方向键旋转，加减键缩放，Home 复位。">
+  <img id="model-cover" alt="" draggable="false">
+  <span id="waiting" role="status"></span>
+ </div>
+ <div class="vhead">
+  <div><small id="campus"></small><h2 id="name"></h2></div>
+  <button id="screen-mode">全屏</button><button aria-label="关闭环视" id="close">×</button>
+ </div>
+ <div class="orbit-tools" role="group" aria-label="视角控制">
+  <button data-move="out" aria-label="缩小">−</button><button data-move="home">复位</button><button data-move="in" aria-label="放大">＋</button>
+ </div>
+ <div class="vfoot">
+  <span>© Nankong · 仅供在线浏览</span>
+  <span class="mouse-tip">拖动旋转 · 滚轮缩放 · 右键平移</span>
+  <span class="touch-tip">单指旋转 · 双指缩放和平移</span>
+  <a id="gym-details" hidden href="gym/?details">体育馆细部 ↗</a>
+  <button data-contact aria-haspopup="dialog">获取模型 · 联系 Nankong ↗</button>
+ </div>
 </dialog>
 <dialog id="wechat" aria-labelledby="wechatTitle">
 <button aria-label="关闭联系方式" id="dismiss">×</button>
