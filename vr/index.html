@@ -46,7 +46,9 @@ body.clean #rights{display:none}
 #live button[aria-pressed=false]{opacity:.64;text-decoration:line-through}#mode{top:calc(5% + 58px)}body.clean #live{display:none}
 @media(max-width:800px){header{top:3%}#live{top:calc(3% + 66px);right:auto;left:4%;font-size:13px}aside{bottom:calc(5% + 94px)}}
 @media(max-height:510px){#live{left:auto;right:2%;top:4%}#mode,#hint,header small{display:none}aside{flex-direction:row;right:2%;bottom:7%}footer{bottom:7%}footer button{min-width:40px;padding:0 9px}#home{bottom:7%!important}}
-</style>
+#activity{pointer-events:none;opacity:1}#rights{z-index:5}#rights div{max-height:65vh;overflow:auto}
+ @media(max-width:440px){#live{padding:3px;gap:1px;max-width:98vw;left:2%}#live button{padding:0 7px;min-width:32px}#live select{padding-left:1px}#live label{padding-left:5px!important}#rights{bottom:21px}}
+ </style>
 <canvas aria-label="四牌楼大礼堂全景，拖动环视，滚轮缩放，双击隐藏或恢复操作栏"></canvas>
 <div id="shade"></div>
 <header><div id="seal">東<br>南</div><div><strong>大礼堂四季</strong><small>东南大学　四牌楼 · 涌泉池　｜　UE5 三维复原</small></div></header>
@@ -54,8 +56,52 @@ body.clean #rights{display:none}
 <div role="status" id="hint">正在载入全景…</div>
 <nav id="live" aria-label="环境与动态">
 <label for="weather" style="padding-left:10px;font-weight:600">天气</label><select aria-label="天气" id="weather"><option value="auto">随季节</option><option value="0">晴天</option><option value="1">阴天</option><option value="2">下雨</option><option value="3">下雪</option><option value="4">晨雾</option></select>
-<button id="water" aria-pressed="true">喷泉 开</button><button hidden id="people" aria-pressed="true">人物</button><button id="pause" aria-label="暂停动态">Ⅱ</button>
-</nav><details id="rights"><summary>素材署名</summary><div>路面、混凝土、雪及天空来自 <a target="_blank" rel="noopener" href="https://polyhaven.com/">Poly Haven</a>（CC0）。</div></details>
+<button id="water" aria-pressed="true">喷泉 开</button><button id="people" aria-pressed="true">人物</button><button id="pause" aria-label="暂停动态">Ⅱ</button>
+</nav><details id="rights"><summary>素材署名</summary><div>路面、混凝土、雪及天空来自 <a target="_blank" rel="noopener" href="https://polyhaven.com/">Poly Haven</a>（CC0）。<br>东大与 GTA7 东南项目共用的骨骼角色和动画来自 <a href="https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9" target="_blank" rel="noopener">Microsoft Rocketbox</a>。保留原模型、步行片段及高清图集。骑车采用 GTA7 东南的通学单车与骑行动作，另加雨伞和环池路线。<pre style="white-space:pre-wrap">MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></div></details>
 <footer aria-label="切换季节"><button>春</button><button>夏</button><button>秋</button><button>冬</button></footer>
 <aside><button id="reset" title="正对大礼堂" aria-label="正对大礼堂">⌂</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="fs" aria-label="全屏">⛶</button></aside>
 <button id="next">拆解镜头　↓</button>
@@ -302,7 +348,7 @@ function baseFrame(h,aspect){
   gl.uniform4f(loc(q,'cam'),yaw,pitch,h,h/aspect);
   gl.uniform1f(loc(q,'clock'),elapsed);gl.uniform1f(loc(q,'scale'),canvas.width*.5/h);
  }
- if(walking)drawActors(prepare,mode===2);else canvas.dataset.cast='0/0/0';
+ window.livePeople?.(h,aspect,mode===2);
  gl.depthMask(false);prepare(drops);
  function draw(i){
   gl.uniform1i(loc(drops,'kind'),i);gl.bindVertexArray(streams[i].vao);
@@ -314,7 +360,7 @@ function baseFrame(h,aspect){
 }
 requestAnimationFrame(frame);
 const modelRoot='';
-function drawActors(){}
+
 const embeddedMask=/*DEPTH*/null;
 let download;async function show(i){ download?.abort();download=new AbortController();const {signal}=download;
  const rev=++serial;clearTimeout(ann);hint.textContent='正在载入'+buttons[i].textContent+'景…';
@@ -351,7 +397,7 @@ let download;async function show(i){ download?.abort();download=new AbortControl
    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);
    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.BROWSER_DEFAULT_WEBGL);
-   if(sceneMask)gl.deleteTexture(sceneMask);sceneMask=m;gl.activeTexture(gl.TEXTURE0);
+   window.maskImage=mask;if(sceneMask)gl.deleteTexture(sceneMask);sceneMask=m;gl.activeTexture(gl.TEXTURE0);
   }
   if(tex)gl.deleteTexture(tex);tex=next;active=i;
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
@@ -387,4 +433,4 @@ canvas.addEventListener('webglcontextrestored',()=>location.reload());
 const month=+new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Shanghai'}).format(new Date());
 const selectedSeason=names.indexOf(new URLSearchParams(location.search).get('season'));
 show(selectedSeason<0?Math.floor(month/3+3)%4:selectedSeason);
-</script></html>
+</script><script>window.vrAssets=/*AVATARS*/null;</script><script src="activity.js?v=4" defer></script></html>
