@@ -176,6 +176,64 @@ void main(){
    st+=vec2(wave,w)*vec2(.00016,.00034);
  }
  vec3 rgb=textureGrad(globe,st,dx,dy).rgb+wake*vec3(.57,.85,1.);
+ // A second, elevated reflecting surface. Resolve the near lip analytically:
+ // a single texel of the 3K range map can straddle the entire rim in June.
+ vec2 toBowl=vec2(24.51735,16.69881)-station.xy;
+ float horizontal=length(ray.xy);
+ vec2 along=ray.xy/max(.001,horizontal);
+ float lateral=dot(toBowl,vec2(-along.y,along.x));
+ float forward=dot(toBowl,along);
+ if(forward>0. && abs(lateral)<2.66 && ray.z<-.001 && horizontal>.8){
+   float slope=ray.z/horizontal;
+   float top=2.651;
+   float srf=(top-station.z)/slope;
+   vec2 local=along*srf-toBowl;
+   float radius=length(local);
+   float lipDist=forward-sqrt(max(0.,2.345*2.345-lateral*lateral));
+   float lipZ=station.z+slope*lipDist;
+   float px=max(.001,forward*max(length(dx),length(dy))*5.);
+   float inside=(1.-smoothstep(2.265,2.315,radius))*smoothstep(2.661-px*.55,2.666+px*.55,lipZ);
+   if(inside>0.){
+     float t0=time*(.23+.77*flow);
+     float w=sin(local.x*9.+local.y*7.+t0*2.8)+.62*sin(local.y*15.-t0*3.4);
+     float ring=sin(22.*radius-6.2*t0+w*.69);
+     float wave=sin(43.*radius-8.1*t0+2.*w+ring);
+     float ripple=ring*.45+wave*.28+w*.22;
+     float glint=smoothstep(.48,.97,ripple);
+     vec3 surface=mix(vec3(.095,.246,.292),vec3(.566,.757,.799),
+          clamp(.39+.23*ripple-.06*local.y,0.,1.));
+     surface+=vec3(.22,.235,.245)*glint;
+     float froth=(1.-smoothstep(.22,1.2,radius+w*.085))*flow;
+     surface=mix(surface,vec3(.79,.92,.965),froth*(.72+.22*wave));
+     surface+=.145*smoothstep(2.04,2.31,radius)*(.5+.5*ring);
+     // Keep the small metal nozzle visible above the surface.
+     float cap=1.-(1.-smoothstep(.169,.209,abs(lateral)))*smoothstep(2.646,2.66,station.z+slope*forward);
+     rgb=mix(rgb,surface,inside*cap);
+     depth=mix(depth,srf/horizontal,inside);
+   }
+   // Thin falling water, broken into moving rivulets around the curved lip.
+   if(flow>.5 && abs(lateral)<2.615){
+     float rim=2.455;
+     float u=0.,h=0.;
+     for(int n=0;n<3;n++){
+       u=forward-sqrt(max(0.,rim*rim-lateral*lateral));
+       h=clamp(2.64-station.z-slope*u,0.,2.52);
+       rim=2.455+.175*sqrt(.20387*h);
+     }
+     float z=station.z+slope*u;
+     if(z<2.66 && z>.13 && abs(lateral)<rim && u/horizontal<depth+.43){
+       vec2 v=along*u-toBowl;
+       float phi=atan(v.y,v.x);
+       float travel=sqrt(.20387*h);
+       float strand=.5+.5*sin(184.*phi+2.7*sin(29.*phi)+1.4*sin(63.*phi)+.38*sin(6.*h-time*5.));
+       float bands=.5+.5*sin(34.*phi+2.*sin(51.*phi-time*.9)+.82*sin(131.*phi));
+       float flash=.5+.5*sin(65.*(travel-time)+14.*phi+sin(111.*phi)*5.);
+       float veil=(.14+.44*pow(strand,3.)+.19*flash)*(.24+.76*bands);
+       veil*=smoothstep(0.,.055,h)*(1.-.56*smoothstep(.8,2.47,h));
+       rgb=mix(rgb,vec3(.68,.854,.927)+.085*flash,veil);
+     }
+   }
+ }
  float grey=dot(rgb,vec3(.24,.66,.1));
  vec3 muted=mix(rgb,vec3(grey),.39)*vec3(.78,.84,.92)+.032;
  rgb=mix(rgb,muted,cloud);
@@ -365,7 +423,7 @@ const embeddedMask=/*DEPTH*/null;
 let download;async function show(i){ download?.abort();download=new AbortController();const {signal}=download;
  const rev=++serial;clearTimeout(ann);hint.textContent='正在载入'+buttons[i].textContent+'景…';
  try{
-  const mask=new Image();mask.src=embeddedMask?'data:image/webp;base64,'+embeddedMask[i]:names[i]+'-depth.webp?v=ue2';
+  const mask=new Image();mask.src=embeddedMask?'data:image/webp;base64,'+embeddedMask[i]:names[i]+'-depth.webp?v=water6';
   for(const quality of (embedded?['fast','preview','full']:['preview','full'])){
   if(embedded && quality!=='fast'){
    await inView;
