@@ -1,0 +1,22 @@
+#breakdown{background:#091919;color:#f8f6ef;padding:clamp(36px,5vw,78px) 0;scroll-margin-top:0}
+#breakdown .eyebrow,#breakdown small{color:var(--gold)}
+#breakdown h2{font:600 clamp(23px,3.15vw,48px)/1.35 var(--serif);letter-spacing:.015em}
+.fx-head,.fx-foot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fx-head{margin-bottom:clamp(22px,2vw,34px)}
+.fx-head a,.fx-foot{font-size:14px;color:#b5c6be}
+.fx-head a:hover,.fx-foot a:hover{color:var(--gold)}
+.fx-stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(314px,1fr);align-items:start;gap:clamp(18px,2.6vw,38px)}
+#fx-player{display:block;aspect-ratio:16/9;width:100%;height:auto;background:#071011}
+.fx-list{border-bottom:1px solid #ffffff30}
+.fx-list button{display:grid;grid-template-columns:29% 1fr;align-items:center;text-align:left;gap:17px;width:100%;padding:clamp(13px,1.4vw,22px) 0;border-top:1px solid #ffffff30}
+.fx-list button[aria-pressed=true]{border-top-color:var(--gold)}
+.fx-list img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.fx-list b,.fx-list small,.fx-list span{display:block}
+.fx-list b{font:600 clamp(17px,1.38vw,22px)/1.45 var(--serif);margin:4px 0}
+.fx-list button[aria-pressed=true] b,.fx-list button:hover b{color:var(--gold)}
+.fx-list span span{color:#c2cec9;font-size:14px;line-height:1.55}
+.fx-foot{margin-top:20px;font-size:13px}
+#fx-note{max-width:54em}
+@media(max-width:930px){.fx-stage{grid-template-columns:1fr}.fx-list button{grid-template-columns:min(27%,142px) 1fr}.fx-head a{display:none}.fx-list small{font-size:11px}.fx-list span span{font-size:13px}.fx-foot{gap:8px}.fx-list button{gap:12px}}
+@media(max-width:520px){#premiere>div:not(.transport){left:3%;right:3%;justify-content:center;gap:5px}#premiere>div:not(.transport) :is(a,button){padding:7px 8px;font-size:clamp(10px,3vw,12px)}}
+#premiere a[href="#breakdown"]{display:block;border-radius:24px;padding:8px 12px;background:#071713d9;color:#fff;white-space:nowrap}#premiere a[href="#breakdown"]:hover{background:var(--gold);color:var(--ink)}

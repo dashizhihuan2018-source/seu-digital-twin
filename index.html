@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="site.css?v=3">
 <script defer src="catalog.js?v=2"></script>
 <script defer src="site.js?v=3"></script>
+<link rel="stylesheet" href="breakdown.css">
+<script defer src="breakdown.js"></script>
 </head>
 <body>
 <section id="premiere" hidden aria-label="东大数字孪生宣传片">
@@ -18,6 +20,23 @@
 <video id="film" data-release="media/opening-placeholder.mp4" muted playsinline preload="metadata" poster="media/dusk.jpg" controls controlslist="nodownload" aria-label="双校区开场 · 宣传片占位试听"></video>
 <div><button id="sound" type="button">开启声音</button><button id="fullscreen" type="button">全屏播放</button><a href="#top">进入网站 ↓</a></div>
 <p class="premiere-note">本地试听素材占位　·　非完整宣传片　·　© Nankong</p>
+</section>
+<section id="breakdown" aria-labelledby="fx-title">
+  <div class="wrap">
+    <p class="eyebrow">SEU　 /　 MODEL BREAKDOWN</p>
+    <div class="fx-head"><h2 id="fx-title">AI建模技术拆解特效镜头</h2><a href="#top">进入网站 ↓</a></div>
+    <div class="fx-stage">
+      <video id="fx-player" controls playsinline controlslist="nodownload" preload="none" poster="media/breakdown/01.jpg" src="media/breakdown/01.mp4" aria-label="大礼堂 · 穹顶展开"></video>
+      <div class="fx-list" role="group" aria-label="选择拆解镜头">
+        <button type="button" data-clip="media/breakdown/01.mp4" data-note="四牌楼校区　·　按方位将模型铜瓦分为 16 组，观察瓦面与接缝的关系。" aria-controls="fx-player" aria-pressed="true">
+          <img alt="" src="media/breakdown/01.jpg" width="1440" height="810">
+          <span><small>▶　01　 /　00:10</small><b>大礼堂 · 穹顶展开</b><span>采光亭升起，铜瓦向四周展开。</span></span>
+        </button>
+        <!-- fx-next -->
+      </div>
+    </div>
+    <div class="fx-foot"><p id="fx-note" aria-live="polite">四牌楼校区　·　按方位将模型铜瓦分为 16 组，观察瓦面与接缝的关系。</p><a href="#cases">浏览建筑环视 ↘</a></div>
+  </div>
 </section>
 <header id="top">
 <nav class="wrap"><a href="#top" class="brand"><img width="52" height="52" src="media/logo.png" alt="">东大数字孪生</a><div><a href="#cases">建模案例</a><a href="#method">建模方法</a><a href="#rights">版权声明</a><a href="#contact" data-contact aria-haspopup="dialog">联系 Nankong ↗</a></div></nav>
