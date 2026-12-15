@@ -11,7 +11,7 @@
       collapse(); menu.focus();
     }
   });
-  const nav = [...links.querySelectorAll('a:not([data-contact])')];
+  const nav = [...links.querySelectorAll('a[href^="#"]:not([data-contact])')];
   const sections = nav.map(link => one(link.hash));
   let queued = false;
   function highlight() {
