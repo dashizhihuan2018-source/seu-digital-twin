@@ -374,7 +374,7 @@ let download;async function show(i){ download?.abort();download=new AbortControl
   }
   const maxTexture=gl.getParameter(gl.MAX_TEXTURE_SIZE);
   const img=new Image();
-  const url=names[i]+({fast:'-fast.webp',preview:'-preview.jpg',full:'.webp'})[quality]+'?v=ue3';
+  const url=names[i]+({fast:'-fast.webp',preview:'-preview.jpg',full:'.webp'})[quality]+(i===3?'?v=roof5':'?v=ue3');
   if(embedded){
    const response=await fetch(url,{signal});
    if(!response.ok){if(quality==='fast')continue;throw Error('全景资源加载失败')}
