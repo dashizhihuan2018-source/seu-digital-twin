@@ -153,7 +153,17 @@
     }
     video.addEventListener('playing', () => { cancelAnimationFrame(frame); follow(); });
     video.ontimeupdate = progress;
-    video.onerror = () => { if (video.getAttribute('src')) fault.hidden = false; state(); };
+    video.onerror = () => {
+      if (video === main && video.src.endsWith('?stream=81a353f0')) {
+        const resume = !video.paused || panel.classList.contains('playing');
+        seekTo = video.currentTime;
+        video.src = video.dataset.release;
+        if (resume) run();
+        return;
+      }
+      if (video.getAttribute('src')) fault.hidden = false;
+      state();
+    };
     document.addEventListener('fullscreenchange',state);
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && !document.fullscreenElement && !video.webkitDisplayingFullscreen) {
@@ -227,7 +237,7 @@
   }
   main.addEventListener('error', showCover);
   main.addEventListener('pause', showCover);
-  if (!main.hasAttribute('src')) {
+  if (!['', '#top', '#premiere'].includes(location.hash) && !main.hasAttribute('src')) {
     new IntersectionObserver(([entry], observer) => {
       if (entry.intersectionRatio >= .25) { showCover(); feature.load(); observer.disconnect(); }
     },{threshold:.25}).observe(main);
@@ -236,7 +246,14 @@
     // Let the browser start as soon as it can play, independent of poster decoding.
     main.addEventListener('progress', whenBuffered);
     whenBuffered();
-    feature.run();
+    // A manual click, navigation or scroll always takes priority.
+    const begin = () => {
+      if (main.paused && !main.currentTime && !reduced.matches &&
+          main.getBoundingClientRect().bottom > innerHeight*.42 &&
+          !document.querySelector('dialog[open]') && reel.paused) feature.run();
+    };
+    if (main.hasAttribute('src')) begin();
+    else main.addEventListener('loadstart',begin,{once:true});
     // Only the fallback image has a timer. Playback never waits for it.
     setTimeout(() => { if (main.readyState < 2 || main.paused) showCover(); }, 1800);
   } else {

@@ -10,7 +10,7 @@
 <meta name="author" content="Nankong">
 <title>东大数字孪生 · 数字孪生，无限可能。</title>
 <script>
-  // Start one native Range request before stylesheets block the parser.
+  // Select one transport before requesting media.
   // Mount this same element in the cinema, including on the short-film route.
   const premiereVideo = document.createElement('video');
   premiereVideo.id = 'film';
@@ -22,13 +22,31 @@
   premiereVideo.dataset.release = new URLSearchParams(location.search).get('film') === 'short'
     ? premiereVideo.dataset.short : 'media/seu-campus-152.mp4';
   if (['', '#top', '#premiere'].includes(location.hash)) {
-    premiereVideo.src = premiereVideo.dataset.release;
+    const url = premiereVideo.dataset.release;
+    const native = () => { if (!premiereVideo.hasAttribute('src')) premiereVideo.src = url; };
+    if (url === premiereVideo.dataset.short || !('serviceWorker' in navigator) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      native();
+    } else {
+      const sw = navigator.serviceWorker;
+      const worker = new URL('film-range.js',location.href).href;
+      const select = () => {
+        if (sw.controller?.scriptURL !== worker) return;
+        sw.removeEventListener('controllerchange',select);
+        if (!premiereVideo.hasAttribute('src')) premiereVideo.src = url + '?stream=81a353f0';
+      };
+      sw.addEventListener('controllerchange',select);
+      sw.register(worker).then(select,native);
+      select();
+      // Do not hold up first playback if the worker is blocked or still installing.
+      setTimeout(native,1200);
+    }
   }
 </script>
 <link rel="icon" type="image/svg+xml" href="media/hall.svg?v=gold2">
 <link rel="stylesheet" href="site.css?v=11-stream">
 <link rel="stylesheet" href="breakdown.css?v=11-stream">
-<script defer src="breakdown.js?v=11-stream"></script>
+<script defer src="breakdown.js?v=12-range"></script>
 <script defer src="catalog.js?v=2"></script>
 <script defer src="site.js?v=7-stream"></script>
 </head>
