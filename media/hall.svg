@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#fdd000" stroke-width="3.3" stroke-linejoin="miter" stroke-linecap="square">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#e9c574" stroke-width="3.15" stroke-linejoin="miter" stroke-linecap="square">
   <title>东南大学大礼堂</title>
-  <path d="M32 3v6m-11 10v-5l11-5 11 5v5M21 19h22"/>
-  <path d="M7 30c3-5 8-9 15-11m35 11c-3-5-8-9-15-11M18 28c2-4 5-7 9-9m19 9c-2-4-5-7-9-9M32 19v6"/>
-  <path d="M3 35h58M12 35l20-7 20 7M5 35v24m54-24v24M3 60h58M4 51h56"/>
-  <path d="M18 39v12m9-12v12m10-12v12m9-12v12M11 41v4m42-4v4M23 57v3m9-3v3m9-3v3"/>
+  <path d="M40 4v7M27 22v-6l13-5 13 5v6M27 22h26"/>
+  <path d="M7 35Q14 25 27 22M73 35Q66 25 53 22M21 33Q25 26 33 22M59 33Q55 26 47 22"/>
+  <path d="M4 40h72M16 40l24-9 24 9M6 40v34M74 40v34M3 75h74"/>
+  <path d="M22 46v15M34 46v15M46 46v15M58 46v15M4 61h72M14 49v5M66 49v5M28 69v5M40 69v5M52 69v5"/>
 </svg>

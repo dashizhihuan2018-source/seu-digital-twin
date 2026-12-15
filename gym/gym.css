@@ -1,8 +1,8 @@
 :root{--ink:#15372f;--paper:#f8f6ef;--edge:#d6dacf;--dim:#52665e}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 header,.top,.scrub,nav,button,a{display:flex;align-items:center}header,.top{justify-content:space-between}
-header{height:60px;padding:0 4vw;border-bottom:1px solid var(--edge);font-size:14px}
-header b,h1{font-family:"Songti SC","STSong",serif}header b{font-size:20px}a{color:inherit;text-decoration:none;gap:7px}a span{font-size:19px}a:hover{color:#87622e}
+header{background:#0c3026;color:#e9c574;height:60px;padding:0 4vw;border-bottom:1px solid var(--edge);font-size:14px}
+header b,h1{font-family:"Songti SC","STSong",serif}header b{font-size:20px}a{color:inherit;text-decoration:none;gap:7px}a span{font-size:19px}a:hover{color:#87622e}header a:hover{color:#ffe3a4}
 main{width:min(94%,1190px,105vh);margin:0 auto}.top{padding:20px 0 14px;align-items:baseline}h1{font-size:clamp(23px,2.4vw,34px);margin:0;letter-spacing:.04em}.top span{font-size:13px;color:var(--dim)}
 figure{margin:0}#stage{width:100%;aspect-ratio:8/5;position:relative;overflow:hidden;background:#cfdae2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#stage:active{cursor:grabbing}
 #stage img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
