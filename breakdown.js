@@ -255,7 +255,7 @@
     if (main.hasAttribute('src')) begin();
     else main.addEventListener('loadstart',begin,{once:true});
     // Only the fallback image has a timer. Playback never waits for it.
-    setTimeout(() => { if (main.readyState < 2 || main.paused) showCover(); }, 1800);
+    setTimeout(() => { if (main.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || main.paused || (!main.readyState && !main.buffered.length)) showCover(); }, 1800);
   } else {
     showCover();
   }

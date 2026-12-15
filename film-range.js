@@ -3,6 +3,7 @@
 const film = new URL('media/seu-campus-152.mp4', self.registration.scope);
 const size = 89650942;
 const MiB = 1024 * 1024;
+const identity = '"81a353f07ce4324e2e6999fc2343eea796c92d0609da679bc6826483f97caf81"';
 self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
@@ -17,7 +18,7 @@ self.addEventListener('fetch', event => {
   if (start > 0 || end-start < MiB) {
     event.respondWith(fetch(film, {headers:{Range:r.headers.get('Range')},signal:r.signal}).then(res => {
       const headers = new Headers(res.headers);
-      if (!headers.has('ETag')) headers.set('ETag','"81a353f07ce4324e2e6999fc2343eea796c92d0609da679bc6826483f97caf81"');
+      if (!headers.has('ETag')) headers.set('ETag',identity);
       return new Response(res.body,{status:res.status,headers});
     }));
     return;
@@ -31,11 +32,11 @@ async function streamFilm(request,start,end) {
   request.signal.addEventListener('abort',stop,{once:true});
   let next = start;
   let version;
-  const queue = [];
+  let pending, remaining;
   async function read(first,last) {
     const response = await fetch(film, {
       headers: {Range:'bytes=' + first + '-' + last},
-      signal: abort.signal
+      cache: 'no-store', signal: abort.signal
     });
     const tag = response.headers.get('ETag');
     if (response.status !== 206 ||
@@ -47,34 +48,42 @@ async function streamFilm(request,start,end) {
     if (tag) version = tag;
     return response;
   }
-  // Give the first half MiB a head start. Then keep at most two adjacent
-  // reads ahead of the consumer, and stop when a seek cancels this stream.
-  function fill() {
-    while (next <= end && queue.length < 2) {
-      const first = next;
-      next = Math.min(end+1, first < 2*MiB ? 2*MiB : first+4*MiB);
-      queue.push(read(first,next-1).catch(()=>null));
-    }
+  // Leave most of the link to the current reader. Overlap only its tail
+  // with the next request so a slow connection does not starve frame one.
+  function nextBlock() {
+    const first = next;
+    next = Math.min(end + 1, first === 0 ? MiB/2 : first < 2*MiB ? 2*MiB : first+4*MiB);
+    return read(first,next-1).then(res => ({
+      reader:res.body.getReader(), length:next-first
+    }));
   }
-  next = Math.min(start + MiB/2,end+1);
   let current;
   try {
-    current = (await read(start,next-1)).body.getReader();
+    const block = await nextBlock();
+    current = block.reader;
+    remaining = block.length;
   } catch {
     stop();
     return fetch(request);
   }
-  fill();
   const body = new ReadableStream({
     async pull(controller) {
       try {
         const chunk = await current.read();
-        if (!chunk.done) { controller.enqueue(chunk.value); return; }
-        if (!queue.length) { controller.close(); return; }
-        const response = await queue.shift();
-        if (!response) throw new Error('Incomplete film range');
-        current = response.body.getReader();
-        fill();
+        if (!chunk.done) {
+          remaining -= chunk.value.byteLength;
+          if (!pending && next <= end && remaining <= (next < 2*MiB ? 128 : 512)*1024)
+            pending = nextBlock().catch(() => null);
+          controller.enqueue(chunk.value);
+          return;
+        }
+        if (remaining !== 0) throw new Error('Truncated range');
+        if (!pending) { controller.close(); return; }
+        const block = await pending;
+        if (!block) throw new Error('Incomplete film range');
+        pending = null;
+        current = block.reader;
+        remaining = block.length;
         return this.pull(controller);
       } catch (error) {
         stop();
@@ -85,7 +94,7 @@ async function streamFilm(request,start,end) {
   });
   return new Response(body,{status:206,headers:{
     'Content-Type':'video/mp4','Accept-Ranges':'bytes',
-    'ETag':version || '"81a353f07ce4324e2e6999fc2343eea796c92d0609da679bc6826483f97caf81"',
+    'ETag':version || identity,
     'Content-Length':String(end-start+1),
     'Content-Range':'bytes '+start+'-'+end+'/'+size
   }});
