@@ -20,7 +20,7 @@
       if (i === Math.max(0,index)) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
-    document.body.classList.toggle('at-film', scrollY < innerHeight - links.parentElement.offsetHeight);
+    document.body.classList.toggle('at-film', one('#breakdown').getBoundingClientRect().top > one('.mast').offsetHeight + 1);
     queued = false;
   }
   addEventListener('scroll', () => {
@@ -142,6 +142,17 @@
     video.onwaiting = () => { if (!video.paused) panel.classList.add('loading'); };
     video.onplaying = () => { panel.classList.remove('loading'); panel.classList.add('started'); state(); };
     video.onpause = video.onvolumechange = video.onended = state;
+    // Keep the little hall moving smoothly even on the ten-second shots.
+    let frame;
+    function follow() {
+      if (video.paused || video.ended) return;
+      if (seekTo === null && video.duration) {
+        bar.value = video.currentTime;
+        bar.style.setProperty('--progress', (100 * video.currentTime / video.duration)+'%');
+      }
+      frame = requestAnimationFrame(follow);
+    }
+    video.addEventListener('playing', () => { cancelAnimationFrame(frame); follow(); });
     video.ontimeupdate = progress;
     video.onerror = () => { if (video.getAttribute('src')) fault.hidden = false; state(); };
     document.addEventListener('fullscreenchange',state);

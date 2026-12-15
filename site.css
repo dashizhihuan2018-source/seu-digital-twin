@@ -28,7 +28,7 @@ h2{font-size:clamp(36px,4.2vw,82px)}
 nav,.brand,#links,.end,.line,.tools,.vhead,.vfoot,.controls,.dusk .wrap,#contact-info,.enter,#replay{display:flex;align-items:center;justify-content:space-between;gap:18px}
 nav{height:100%}
 .brand{gap:11px;font-size:19px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-.emblem{width:39px;height:39px;color:var(--green)}
+.emblem{width:42px;height:42px}
 #menu{display:none}
 #links{gap:0;height:100%;border-right:1px solid var(--rule)}
 #links a{height:100%;display:grid;place-items:center;border-left:1px solid var(--rule);font-weight:500;font-size:14px;padding:0 clamp(18px,2vw,40px);transition:background .2s}
@@ -74,7 +74,7 @@ footer .kicker,footer a:hover{color:#b7da91}
 #rights p{margin-top:12px}
 #rights a{text-decoration:underline}
 .end{padding:24px 0;font-size:14px}
-.end .emblem{color:white}
+.end .emblem,.at-film .mast .emblem{filter:brightness(0) invert(1) drop-shadow(0 1px 3px #06180655)}
 dialog{color:var(--ink);background:white;width:min(1020px,94vw);border:0;padding:16px 24px;max-height:96dvh}
 dialog::backdrop{background:#102114c9;backdrop-filter:blur(8px)}
 .vhead{padding-bottom:12px}
@@ -106,7 +106,7 @@ dialog::backdrop{background:#102114c9;backdrop-filter:blur(8px)}
  #menu[aria-expanded=true]+#links{display:block}
  #links a{height:52px;justify-content:start;padding-inline:var(--gutter);border:0;border-top:1px solid var(--rule)}
  #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .brand{font-size:17px}.emblem{width:35px;height:35px}
+ .brand{font-size:17px}.emblem{width:36px;height:36px}
 }
 @media(max-width:680px){
  #grid,.pair{grid-template-columns:1fr;gap:30px;margin-top:26px}
