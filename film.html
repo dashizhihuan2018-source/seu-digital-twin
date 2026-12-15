@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从点云到穹顶，东大数字孪生宣传片怎么拍 · Nankong</title>
+<meta name="author" content="Nankong">
+<meta name="description" content="从四牌楼南门的柱列到九龙湖体育馆的屋面，跟随剪辑过程了解校园数字孪生的建模与渲染。">
+<link rel="icon" href="media/logo.png">
+<style>
+*{box-sizing:border-box}body,figure,h1,h2,p{margin:0}body{background:#f8f6ef;color:#102d24;font:17px/1.95 system-ui,"PingFang SC",sans-serif}nav,footer,.nav{background:#102d24;color:#f8f6ef}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}nav,footer,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(5vw,calc((100vw - 1100px)/2));font-size:15px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;font:600 20px serif}.brand img{width:42px;height:42px}
+article{max-width:1100px;width:90%;margin:clamp(34px,6vw,78px) auto}
+article>p,h2,.wide{width:min(100%,740px);margin:1.1em auto}article>p{color:#304940}
+h1,h2,.lead{font-family:"Songti SC",STSong,serif;text-wrap:balance}h1{font-size:clamp(24px,6.4vw,54px);line-height:1.3;margin:14px auto 36px;text-align:center;max-width:18em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.4;margin:1.7em auto .45em}
+.kicker,figcaption{font-size:13px;color:#7e612d;letter-spacing:.08em}.kicker{text-align:center}.lead{font-size:clamp(19px,2vw,23px);color:#14362a}
+figure img{display:block;width:100%;height:auto}figcaption{padding-top:10px}.plates{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:40px auto}.wide{margin:36px auto}
+.nav{background:#e8ebdf;color:#102d24;padding-block:28px}
+@media(max-width:650px){.plates{grid-template-columns:1fr}.brand{font-size:17px}.brand img{width:34px;height:34px}article{width:88%}body{font-size:16px}nav,footer,.nav{font-size:13px}h1{margin-bottom:22px}}
+</style></head><body>
+<nav><a class="brand" href="./#top"><img alt="" src="media/logo.png">东大数字孪生</a><a href="./#breakdown">观看拆解镜头 ↗</a></nav>
+<main><article>
+<p class="kicker">Nankong　 /　 宣传片制作手记</p>
+<h1>从点云到穹顶<br>东大数字孪生宣传片怎么拍</h1>
+<figure><img src="media/cover.jpg" width="1672" height="941" alt="毛笔题字的东大数字孪生宣传片封面，四牌楼大礼堂和喷泉"><figcaption>根据双校区开场画面设计的宣传片封面</figcaption></figure>
+<p class="lead">四牌楼南门的柱子先从点阵中显出轮廓，镜头转过一个角度，观众才看清前后两排柱子如何围出门洞。为了让这个动作走完，我们把柱列特效延长了 70 帧，接下来的门景相应缩短。整幕时长没变，观众却多了将近三秒看清建筑的结构。</p><h2>让建筑自己讲解</h2>
+<p>大礼堂的点从屋面模型上采样，体育馆和李文正图书馆则使用已有的三维点集。镜头移动时，远近的点按各自的深度投影。沿着穹顶扫过的亮线帮助观众辨认曲面，属于视觉特效。模型采样和示意点集都不能当作现场测量成果。</p>
+<p>在这版剪辑里，四张技术图卡总共只占 4.5 秒。图卡点出方法，接下来的镜头展开过程。观众可以跟着屋盖逐层拆开，也能看见图书馆的五层楼板如何围合出两座内院。</p>
+<div class="plates"><figure><img width="1440" height="810" src="media/breakdown/01.jpg" alt="大礼堂的穹顶拆分演示"><figcaption>四牌楼　/　大礼堂穹顶</figcaption></figure>
+<figure><img width="1440" height="810" src="media/breakdown/03.jpg" alt="李文正图书馆的楼板与内院"><figcaption>九龙湖　/　李文正图书馆</figcaption></figure></div>
+<h2>把构图选择留到终剪</h2>
+<p>我们保留完整的 16∶9 原画，直到终剪才加上下黑边。镜头向上看时，取景框可以跟着穹顶抬升。回到水面时，还能保住池沿和倒影。若在渲染时就裁掉画面，这些细节很难再找回来。</p>
+<p>日夜交替处要再查一次。把最后几帧日景和最初几帧夜景放在一起，沿着屋脊、池沿和倒影逐一比对，才能分清哪里是灯亮了，哪里是场景发生了错位。</p>
+<h2>一次返修，分两步查</h2>
+<p>体育馆星轨镜头曾出现错色。修正像素数据的字节顺序后，颜色恢复了，屋面的一道银色凹槽却依然被挡住。复查夜景模型时，我们发现旧版外壳还留在场景里。这个镜头让我们把两项检查分开做，一项核对颜色，另一项核对镜头里实际出现的建筑版本。</p>
+<figure class="wide"><img width="1440" height="810" src="media/breakdown/02.jpg" alt="体育馆的环形剖切演示"><figcaption>九龙湖　/　体育馆环形剖切</figcaption></figure>
+<p>声音也有自己的时间线。我们按 22 句旁白的实际停顿切出 48 条字幕，每次移动剪点，都回看对应的画面、文字和声音。影片该有多长，取决于观众需要多久看清一个动作、听完一句话。</p>
+</article></main>
+<div class="nav"><a href="./?film=short#premiere">▶ 双校区短片 · 76.5 秒</a><a href="./#cases">浏览建筑环视 ↗</a></div>
+<footer><span>© Nankong　·　仅供在线浏览，禁止商用</span><a href="./#contact">联系 Nankong ↗</a></footer></body></html>
