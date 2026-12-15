@@ -6,4 +6,4 @@
 
 公开站提供宣传片和建筑环视图像，模型文件不对外提供。如有合作意向，请通过官网联系 Nankong。
 
-[整本研究报告及逐栋索引](https://dashizhihuan2018-source.github.io/seu-digital-twin/research.html) · [六组建筑拆解](https://dashizhihuan2018-source.github.io/seu-digital-twin/#breakdown)
+[整本研究报告及逐栋索引](https://dashizhihuan2018-source.github.io/seu-digital-twin/research.html) · [25 组建筑拆解](https://dashizhihuan2018-source.github.io/seu-digital-twin/#breakdown)

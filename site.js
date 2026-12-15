@@ -48,6 +48,7 @@ function openView(e){
  route();
 }
 $('#orbit').addEventListener('click',openView);
+$('#orbit-more')?.addEventListener('click',openView);
 function route(){
  const item=buildings.find(([id])=>id!=='gym'&&location.hash==='#view-'+id);
  if(!item){if(viewer.open){viewer.close();document.body.style.overflow='';active=null;tick++;cache.clear();returnTo?.focus({preventScroll:true});returnTo=null}return}

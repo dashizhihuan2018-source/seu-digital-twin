@@ -195,19 +195,38 @@
   const feature = bind(main,reel);
   const clips = bind(reel,main);
   const choices = [...fx.querySelectorAll('button[data-clip]')];
-  const pages = [38,39,40,41,56,57];
+  const pages = [38, 39, 40, 41, 56, 57, 211, 360, 218, 386, 215, 381, 135, 379, 384, 223, 219, 209, 134, 117, 378, 216, 224, 208, 116];
   function selectCase(button,index,play) {
+    const start = Math.min(Math.floor(index/6)*6,18);
+    one('#shot').value = String(index+1).padStart(2,'0');
+    choices.forEach((el,i) => {
+      el.hidden = i < start || (start !== 18 && i >= start+6);
+      const thumb = el.querySelector('.still');
+      if (!el.hidden && thumb) thumb.style.backgroundImage = 'url("'+thumb.dataset.image+'")';
+    });
+    const secondary = one('#orbit-more');
+    secondary.hidden = !button.dataset.more;
+    if (!secondary.hidden) {
+      secondary.href = button.dataset.more;
+      secondary.textContent = '环视'+button.dataset.label+' ↗';
+    }
     choices.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
     one('#current').textContent = String(index+1).padStart(2,'0');
     one('#fx-note').textContent = button.dataset.note;
     const title = button.querySelector('b').textContent;
     one('#orbit').href = button.dataset.view;
-    one('#orbit').textContent = '环视'+title+' ↗';
-    one('#read-case').href = 'media/research-v7.pdf#page='+pages[index];
+    one('#orbit').textContent = '环视'+(index===11?'西座':title)+' ↗';
+    one('#read-case').href = 'media/research-v7.pdf?v=71#page='+pages[index];
     one('#read-case').textContent = '读报告 · 第 '+pages[index]+' 页 ↗';
     const url = button.dataset.clip;
-    const image = url.replace('.mp4','.jpg');
-    if (play) clips.change(url,image,title);
+    const image = url.split('?')[0].replace('.mp4','.jpg');
+    if (play) {
+      clips.change(url,image,title);
+      const link = new URL(location.href);
+      link.searchParams.set('clip',String(index+1).padStart(2,'0'));
+      link.hash='breakdown';
+      history.replaceState(history.state,'',link);
+    }
     else {
       reel.dataset.release = url;
       reel.dataset.poster = image;
@@ -215,11 +234,19 @@
     }
   }
   const initial = new URLSearchParams(location.search).get('clip');
-  if (location.hash === '#breakdown' && /^0[1-6]$/.test(initial))
+  if (location.hash === '#breakdown' && /^(0[1-9]|1[0-9]|2[0-5])$/.test(initial))
     selectCase(choices[Number(initial)-1], Number(initial)-1, false);
+  function playIndex(index){
+    selectCase(choices[index],index,true);
+    const box = reel.getBoundingClientRect();
+    if (box.bottom>innerHeight || box.top<0) reel.scrollIntoView({block:'center'});
+  }
+  one('#shot').addEventListener('change',event=>playIndex(Number(event.target.value)-1));
+  one('#back-shot').onclick=()=>playIndex((Number(one('#shot').value)+choices.length-2)%choices.length);
+  one('#next-shot').onclick=()=>playIndex(Number(one('#shot').value)%choices.length);
   choices.forEach((button,index) => button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') clips.toggle();
-    else selectCase(button,index,true);
+    else playIndex(index);
     if (reel.getBoundingClientRect().top < links.parentElement.offsetHeight)
       reel.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
   }));

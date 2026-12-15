@@ -45,10 +45,10 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="media/hall.svg?v=gold2">
 <link rel="stylesheet" href="site.css?v=11-stream">
-<link rel="stylesheet" href="breakdown.css?v=12-study">
-<script defer src="breakdown.js?v=14-study"></script>
+<link rel="stylesheet" href="breakdown.css?v=14-nature">
+<script defer src="breakdown.js?v=16-nature"></script>
 <script defer src="catalog.js?v=2"></script>
-<script defer src="site.js?v=7-stream"></script>
+<script defer src="site.js?v=8-atlas"></script>
 </head>
 <body>
 <div id="top"></div>
@@ -94,11 +94,11 @@
  <div class="wrap">
    <div class="sec-head"><div><p class="kicker">MODEL BREAKDOWN</p>
    <h2 id="fx-title">AI建模技术<span>拆解特效镜头</span></h2></div>
-   <div class="counter mono" aria-hidden="true"><span id="current">01</span> / 06</div></div>
-   <div class="fx-stage">
+   <div class="counter mono" aria-hidden="true"><span id="current">01</span> / 25</div></div>
+   <div class="picker"><label for="shot">选看拆解</label><select id="shot" aria-controls="fx-player"><option value="01">01　大礼堂</option><option value="02">02　体育馆</option><option value="03">03　李文正图书馆</option><option value="04">04　游泳馆</option><option value="05">05　四牌楼南门</option><option value="06">06　梅庵</option><option value="07">07　中大院</option><option value="08">08　至善亭</option><option value="09">09　孟芳图书馆</option><option value="10">10　纪忠楼</option><option value="11">11　老体育馆</option><option value="12">12　九龙湖南门</option><option value="13">13　前工院</option><option value="14">14　焦廷标馆</option><option value="15">15　行政办公楼</option><option value="16">16　逸夫科技馆</option><option value="17">17　数字校史馆</option><option value="18">18　四牌楼图书馆</option><option value="19">19　道桥实验室</option><option value="20">20　吴健雄纪念馆</option><option value="21">21　大学生活动中心</option><option value="22">22　健雄院</option><option value="23">23　金陵院</option><option value="24">24　南高院</option><option value="25">25　逸夫建筑馆</option></select><div class="stepper"><button type="button" id="back-shot" aria-label="上一条拆解">← 上一条</button><button type="button" id="next-shot" aria-label="下一条拆解">下一条 →</button></div><a href="research.html#cases">图文索引 ↗</a></div><div class="fx-stage">
      <div class="cinema" id="fx-screen">
       <div class="frame">
-       <video id="fx-player" data-release="media/breakdown/01.mp4" playsinline preload="none" data-poster="media/breakdown/01.jpg" controlslist="nodownload" aria-label="大礼堂 · 穹顶展开"></video>
+       <video id="fx-player" data-release="media/breakdown/01.mp4?v=nature1" playsinline preload="none" data-poster="media/breakdown/01.jpg" controlslist="nodownload" aria-label="大礼堂 · 穹顶展开"></video>
        <button class="big-play" aria-label="播放拆解镜头"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg><svg class="ic again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg></button>
       </div>
       <div class="transport">
@@ -112,33 +112,109 @@
  </div>
      </div>
      <div class="fx-list" role="group" aria-label="选择拆解镜头">
-       <button type="button" data-clip="media/breakdown/01.mp4" data-note="采光亭沿中轴抬升，16 组铜瓦向外展开，露出穹顶的弧形接缝。" data-view="#view-s099" aria-controls="fx-player" aria-pressed="true">
+       <button type="button" data-clip="media/breakdown/01.mp4?v=nature1" data-note="采光亭沿中轴抬升，16 组铜瓦向外展开，露出穹顶的弧形接缝。" data-view="#view-s099" aria-controls="fx-player" aria-pressed="true">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M7 43L39 34 73 43 41 54Z M7 43V48L41 60 73 48V43 M41 54V60 M18 39Q20 24 34 21L41 27 30 44Z M35 45L42 28 48 44Z M47 26L52 21Q63 26 65 39L52 43Z M34 15V9L41 6 49 9V15L41 18Z M34 9L41 12 49 9 M41 12V18 M41 2V6"/></svg>
         <span><small>01　/　穹顶展开</small><b>大礼堂</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
-       <button type="button" data-clip="media/breakdown/02.mp4" data-note="沿外壳切开主馆，金线标出从高斯实景中逐米提取的 12 道截面。" data-view="gym/" aria-controls="fx-player" aria-pressed="false">
+       <button type="button" data-clip="media/breakdown/02.mp4?v=nature1" data-note="沿外壳切开主馆，金线标出从高斯实景中逐米提取的 12 道截面。" data-view="gym/" aria-controls="fx-player" aria-pressed="false">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M8 36Q10 24 40 23T72 36L69 47Q66 54 50 56V43L62 37 M30 56Q14 54 11 47L8 36Q9 41 30 44V56 M30 44L20 37Q22 29 40 29T62 37 M30 48Q39 44 50 48 M30 52Q40 48 50 52 M14 33L17 48 M22 40L24 53 M64 33L61 49 M69 37L67 47 M12 13A28 8 0 1 0 68 13A28 8 0 1 0 12 13 M21 12Q39 5 58 12"/></svg>
         <span><small>02　/　环形剖切</small><b>体育馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
-       <button type="button" data-clip="media/breakdown/03.mp4" data-note="从南立面转向俯视，五层楼板上的开口逐一对齐，显出两座内院。" data-view="#view-j154" aria-controls="fx-player" aria-pressed="false">
+       <button type="button" data-clip="media/breakdown/03.mp4?v=nature1" data-note="从南立面转向俯视，五层楼板上的开口逐一对齐，显出两座内院。" data-view="#view-j154" aria-controls="fx-player" aria-pressed="false">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M5 21L34 7 75 18 45 34Z M5 21V25L45 38 75 22V18 M45 34V38 M18 20L31 14 41 17 28 23Z M39 25L51 19 61 22 49 28Z M12 30L5 34 45 47 75 31 68 29 M5 34V37L45 51 75 35V31 M12 42L5 46 45 59 75 43 68 41 M5 46V49L45 63 75 47V43"/></svg>
         <span><small>03　/　双院透视</small><b>李文正图书馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
-       <button type="button" data-clip="media/breakdown/04.mp4" data-note="七跨曲面屋盖自西向东依次升起，露出池厅、泳道与西侧用房。" data-view="#view-j161" aria-controls="fx-player" aria-pressed="false">
+       <button type="button" data-clip="media/breakdown/04.mp4?v=nature1" data-note="七跨曲面屋盖自西向东依次升起，露出池厅、泳道与西侧用房。" data-view="#view-j161" aria-controls="fx-player" aria-pressed="false">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M5 39L31 25 76 37 48 53Z M5 39V44L48 59 76 42V37 M48 53V59 M17 39L32 31 62 39 47 47Z M23 41L38 33 M30 43L44 35 M37 45L51 37 M5 27Q6 16 15 23Q16 12 25 19Q26 8 35 15Q36 4 45 11L72 20Q66 14 62 24Q55 18 52 28Q45 22 42 32Q35 26 32 36Z M15 23L42 32 M25 19L52 28 M35 15L62 24"/></svg>
         <span><small>04　/　七拱起伏</small><b>游泳馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
-       <button type="button" data-clip="media/breakdown/05.mp4" data-note="梁檐向上抬起，前后两列门柱拉开，四处共座留在原位。北侧石面按模型估绘。" data-view="#view-s106" aria-controls="fx-player" aria-pressed="false">
+       <button type="button" data-clip="media/breakdown/05.mp4?v=nature1" data-note="梁檐向上抬起，前后两列门柱拉开，四处共座留在原位。北侧石面按模型估绘。" data-view="#view-s106" aria-controls="fx-player" aria-pressed="false">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M5 12H70L76 8H11Z M5 12V23H70V12M70 23L76 19V8 M21 15H55V20H21Z M9 29H15V53H9Z M26 29H32V53H26Z M44 29H50V53H44Z M61 29H67V53H61Z M15 29L20 25V49L15 53M32 29L37 25V49L32 53M50 29L55 25V49L50 53M67 29L72 25V49L67 53 M6 57H17L22 53 M23 57H34L39 53 M41 57H52L57 53 M58 57H69L74 53"/></svg>
         <span><small>05　/　双柱共座</small><b>四牌楼南门</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
-       <button type="button" data-clip="media/breakdown/06.mp4" data-note="沿垂直于墙面的方向展开窗棂、玻璃、窗套和背板，合拢后回看正厅和两翼。" data-view="#view-s109" aria-controls="fx-player" aria-pressed="false">
+       <button type="button" data-clip="media/breakdown/06.mp4?v=nature1" data-note="沿垂直于墙面的方向展开窗棂、玻璃、窗套和背板，合拢后回看正厅和两翼。" data-view="#view-s109" aria-controls="fx-player" aria-pressed="false">
         <svg class="sketch" viewBox="0 0 80 66" aria-hidden="true"><path d="M51 12L74 6V46L51 52Z M41 21L47 15L56 13L62 17V37L56 45L47 47L41 42Z M45 23L49 19L55 17L58 20V36L54 41L49 42L45 39Z M24 26L30 19L38 17L43 21V42L38 49L30 51L24 46Z M8 41L22 37 M15 24V55 M3 41L7 40M16 58L74 43"/></svg>
         <span><small>06　/　八角窗分层</small><b>梅庵</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
        </button>
+<button type="button" data-clip="media/breakdown/07.mp4?v=nature1" data-view="#view-s103" data-note="山花和浅浮雕先后移开，爱奥尼柱列向前一步。越过柱间的空隙，门套与门廊的前后关系清晰可见。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/07.jpg"></span>
+ <span><small>07　/　山花与柱列</small><b>中大院</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/08.mp4?v=nature1" data-view="#view-j129" data-note="两层顶冠抬起，四组台阶向四方退开。沿石台转过一角，南北门洞上方的铜盘从亭身分离。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/08.jpg"></span>
+ <span><small>08　/　四向石阶</small><b>至善亭</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/09.mp4?v=nature1" data-view="#view-s107" data-note="红瓦覆盖的东西两翼向外分开，后书库向后退。俯看两条短廊，便能看清主楼与书库如何相连。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/09.jpg"></span>
+ <span><small>09　/　双廊连书库</small><b>孟芳图书馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/10.mp4?v=nature1" data-view="#view-j155" data-note="南北楼退开，东西两侧的围合随之松开。主院地坪留在中央，标出建筑围合出的空间。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/10.jpg"></span>
+ <span><small>10　/　院落开合</small><b>纪忠楼</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/11.mp4?v=nature1" data-view="#view-s104" data-note="沿金属屋面向上看，立缝和屋脊盖板层层分离。两端的山花窗向外移出，显露长屋面与端部的关系。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/11.jpg"></span>
+ <span><small>11　/　屋脊与山花</small><b>老体育馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/12.mp4?v=nature1" data-view="#view-j150" data-note="从校名墙看向双塔。塔冠、挑檐与放射状托臂逐层抬起，校徽从塔身上向前移出。" aria-controls="fx-player" aria-pressed="false" data-more="#view-j152" data-label="东座" hidden>
+ <span class="still" data-image="media/breakdown/12.jpg"></span>
+ <span><small>12　/　双塔叠檐</small><b>九龙湖南门</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/13.mp4?v=nature1" data-view="#view-s024" data-note="从西侧长廊转向院内。南北翼分开，楼梯屏墙升起，长廊与两翼交接的位置随之显现。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/13.jpg"></span>
+ <span><small>13　/　回廊展开</small><b>前工院</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/14.mp4?v=nature1" data-view="#view-j148" data-note="沿舱形剧场向上看，模型中的 341 块光伏板分成七组依次抬起，露出底架和屋面。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/14.jpg"></span>
+ <span><small>14　/　光伏阵列</small><b>焦廷标馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/15.mp4?v=nature1" data-view="#view-j153" data-note="三片蓝色屋盖随办公楼的三翼分开。入口与主楼之间，一段玻璃连廊留在视线中央。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/15.jpg"></span>
+ <span><small>15　/　蓝顶三翼</small><b>行政办公楼</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/16.mp4?v=nature1" data-view="#view-s112" data-note="两塔之间，门廊顶梁先升起，窗梃与玻璃向外错开。红褐色钢桁架从幕墙下方移到前景。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/16.jpg"></span>
+ <span><small>16　/　桁架与幕墙</small><b>逸夫科技馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/17.mp4?v=nature1" data-view="#view-s108" data-note="朱红色木窗与玻璃依次离开砖墙。构件复位时，工艺实习场旧匾与校史馆题字再次出现在同一面墙上。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/17.jpg"></span>
+ <span><small>17　/　红窗与砖墙</small><b>数字校史馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/18.mp4?v=nature1" data-view="#view-s098" data-note="侧面机组、格栅和贯穿多层的竖肋依次移出。沿着窗墙看，铝框和玻璃各自形成一层。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/18.jpg"></span>
+ <span><small>18　/　窗墙剥离</small><b>四牌楼图书馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/19.mp4?v=nature1" data-view="#view-s023" data-note="从北侧门廊的一块钛锌折板开始。过梁、外柱和门框分开后，镜头拉远，带出实验室的长屋面。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/19.jpg"></span>
+ <span><small>19　/　入口折板</small><b>道桥实验室</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/20.mp4?v=nature1" data-view="#view-s006" data-note="循着馆名所在的弧墙看向中庭。采光顶与顶梁分开，点式幕墙和入口导墙沿不同距离退向前景。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/20.jpg"></span>
+ <span><small>20　/　双弧与光顶</small><b>吴健雄纪念馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/21.mp4?v=nature1" data-view="#view-j147" data-note="椭圆屋盖离开围护层，北侧长楼的两面玻璃格网向外展开。过厅与雨棚把散开的体量重新串起。" aria-controls="fx-player" aria-pressed="false" data-more="#view-j149" data-label="西侧椭圆体" hidden>
+ <span class="still" data-image="media/breakdown/21.jpg"></span>
+ <span><small>21　/　椭圆与格网</small><b>大学生活动中心</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/22.mp4?v=nature1" data-view="#view-s105" data-note="南北两排共十扇老虎窗，沿屋脊依次抬起。中央长屋面与两翼分开，红瓦屋顶的节奏一目了然。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/22.jpg"></span>
+ <span><small>22　/　十扇老虎窗</small><b>健雄院</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/23.mp4?v=nature1" data-view="#view-s113" data-note="镜头从东门匾额转向院楼上方，东翼低坡顶与西翼四坡顶一同升起，显出两种屋面的不同轮廓。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/23.jpg"></span>
+ <span><small>23　/　东门与两翼</small><b>金陵院</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/24.mp4?v=nature1" data-view="#view-s097" data-note="瓦面离开青砖墙顶，窗框、玻璃和近地格栅逐层前移。顺着门檐看过去，一整排窗洞重新合拢。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/24.jpg"></span>
+ <span><small>24　/　青砖之上</small><b>南高院</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
+<button type="button" data-clip="media/breakdown/25.mp4?v=nature1" data-view="#view-s005" data-note="沿南面六个开间向上看，四角坡顶的青铜瓦向上抬起，玻璃和青铜框向前分离，显出立面的竖向分格。" aria-controls="fx-player" aria-pressed="false" hidden>
+ <span class="still" data-image="media/breakdown/25.jpg"></span>
+ <span><small>25　/　六开间立面</small><b>逸夫建筑馆</b></span><span class="item-icon"><svg class="ic right" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4L22 12 14 20"/></svg><svg class="ic pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4V20M17 4V20"/></svg></span>
+       </button>
      </div>
    </div>
-   <div class="fx-foot"><p id="fx-note" aria-live="polite">采光亭沿中轴抬升，16 组铜瓦向外展开，露出穹顶的弧形接缝。</p><a id="read-case" href="media/research-v7.pdf#page=38" target="_blank" rel="noopener">读报告 · 第 38 页 ↗</a><a href="#view-s099" id="orbit">环视大礼堂 ↗</a></div>
+   <div class="fx-foot"><p id="fx-note" aria-live="polite">采光亭沿中轴抬升，16 组铜瓦向外展开，露出穹顶的弧形接缝。</p><a id="read-case" href="media/research-v7.pdf?v=71#page=38" target="_blank" rel="noopener">读报告 · 第 38 页 ↗</a><a href="#view-s099" id="orbit">环视大礼堂 ↗</a><a id="orbit-more" hidden></a></div>
  </div>
 </section>
 <section class="wrap" id="cases">
