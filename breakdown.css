@@ -48,7 +48,7 @@
 .counter{font-size:17px;color:#c1bda6;white-space:nowrap}
 .counter span{color:var(--gold);font-size:32px;letter-spacing:-.06em}
 .fx-stage{display:grid;grid-template-columns:minmax(0,2.16fr) minmax(315px,1fr);gap:clamp(26px,3.6vw,74px)}
-.fx-list{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.fx-list{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--rule)}
 .fx-list button{color:var(--gold);display:flex;align-items:center;text-align:left;gap:clamp(16px,1.6vw,40px);border-top:1px solid var(--rule);transition:background-color .3s,color .3s}
 .fx-list button:hover{background:#e9c57409}
 .fx-list button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:linear-gradient(90deg,#e9c57420,transparent);box-shadow:inset 3px 0 var(--gold)}
@@ -204,3 +204,9 @@
 @media(min-width:941px) and (max-width:1150px){
  .mast #links a,.at-film .mast #links a{padding-inline:clamp(9px,1.25vw,14px);font-size:13px}
 }
+
+.study-entry{display:inline-flex;gap:1em;align-items:center;color:var(--forest);font-weight:600;border-bottom:1px solid currentColor;margin:0 0 2em;padding-bottom:5px}
+.study-entry span{font-weight:400;font-size:14px}
+.fx-foot p{flex:1}
+@media(min-width:901px){.fx-list b{font-size:clamp(18px,1.6vw,32px)}.fx-list small{margin-bottom:2px}.fx-list .sketch{width:20%;max-height:5vw}.fx-list button{min-height:53px}}
+@media(max-width:780px){.fx-foot{flex-flow:row wrap;align-items:center;gap:12px}.fx-foot p{flex-basis:100%}}

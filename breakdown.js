@@ -195,17 +195,31 @@
   const feature = bind(main,reel);
   const clips = bind(reel,main);
   const choices = [...fx.querySelectorAll('button[data-clip]')];
+  const pages = [38,39,40,41,56,57];
+  function selectCase(button,index,play) {
+    choices.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
+    one('#current').textContent = String(index+1).padStart(2,'0');
+    one('#fx-note').textContent = button.dataset.note;
+    const title = button.querySelector('b').textContent;
+    one('#orbit').href = button.dataset.view;
+    one('#orbit').textContent = '环视'+title+' ↗';
+    one('#read-case').href = 'media/research-v7.pdf#page='+pages[index];
+    one('#read-case').textContent = '读报告 · 第 '+pages[index]+' 页 ↗';
+    const url = button.dataset.clip;
+    const image = url.replace('.mp4','.jpg');
+    if (play) clips.change(url,image,title);
+    else {
+      reel.dataset.release = url;
+      reel.dataset.poster = image;
+      reel.setAttribute('aria-label',title);
+    }
+  }
+  const initial = new URLSearchParams(location.search).get('clip');
+  if (location.hash === '#breakdown' && /^0[1-6]$/.test(initial))
+    selectCase(choices[Number(initial)-1], Number(initial)-1, false);
   choices.forEach((button,index) => button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') clips.toggle();
-    else {
-      choices.forEach(item => item.setAttribute('aria-pressed',String(item===button)));
-      one('#current').textContent = String(index+1).padStart(2,'0');
-      one('#fx-note').textContent = button.dataset.note;
-      const title = button.querySelector('b').textContent;
-      one('#orbit').href = button.dataset.view;
-      one('#orbit').textContent = '环视'+title+' ↗';
-      clips.change(button.dataset.clip,button.dataset.clip.replace('.mp4','.jpg'),title);
-    }
+    else selectCase(button,index,true);
     if (reel.getBoundingClientRect().top < links.parentElement.offsetHeight)
       reel.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
   }));
