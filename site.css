@@ -74,7 +74,6 @@ footer .kicker,footer a:hover{color:#b7da91}
 #rights p{margin-top:12px}
 #rights a{text-decoration:underline}
 .end{padding:24px 0;font-size:14px}
-.end .emblem,.at-film .mast .emblem{filter:brightness(0) invert(1) drop-shadow(0 1px 3px #06180655)}
 dialog{color:var(--ink);background:white;width:min(1020px,94vw);border:0;padding:16px 24px;max-height:96dvh}
 dialog::backdrop{background:#102114c9;backdrop-filter:blur(8px)}
 .vhead{padding-bottom:12px}
