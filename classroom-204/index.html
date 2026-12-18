@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>204 智慧教室 · 五件教学设备｜东大数字孪生</title>
+<meta name="description" content="从组合场景走近讲台、教学屏、音箱、录播摄像头与吊灯，查看东南大学九龙湖校区新文科楼的五件教学设备模型。">
+<meta property="og:image" content="https://dashizhihuan2018-source.github.io/seu-digital-twin/classroom-204/204.jpg">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fcfbf6;--ink:#12372c;--leaf:#406d39;--line:#c9d5c8;--gold:#e9c574;--green:#0c3026}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(91%,1450px);margin:auto}
+header,footer,.caption,.intro,.views{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:18px 0;font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+a:first-child{font-weight:650}
+button{cursor:pointer;border:0;color:inherit;background:none;font:inherit;padding:0}
+:focus-visible{outline:3px solid #b48725;outline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(36px,4.2vw,76px)/1.15 "Songti SC",STSong,serif;letter-spacing:-.025em}
+h1 b{font:500 1.08em/1 Georgia,serif;letter-spacing:-.05em;margin-right:.23em}
+.intro{padding:clamp(22px,3vw,52px) 0;align-items:end}
+.intro p{color:var(--leaf);font-size:14px;text-align:right}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,3vw,58px);align-items:start}
+.scene{position:relative;isolation:isolate}
+img{display:block;width:100%}
+.scene img{height:auto}
+.pin{position:absolute;left:var(--x);top:var(--y);width:42px;height:42px;transform:translate(-50%,-50%);display:grid;place-items:center}
+.pin span{height:26px;width:26px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font:600 13px/1 Menlo,monospace;box-shadow:0 1px 9px #18281859}
+.pin[aria-pressed=true] span,.pin:hover span{color:var(--gold);background:var(--green);outline:2px solid var(--gold);outline-offset:2px}
+.caption{margin-top:10px;color:var(--leaf);font-size:13px}
+nav{display:flex;gap:7px;margin:23px 0;flex-wrap:wrap}
+nav button{padding:7px 13px;border:1px solid var(--line);border-radius:4px;font-size:15px}
+nav button[aria-pressed=true],nav button:hover{background:var(--green);color:var(--paper);border-color:var(--green)}
+.description{font-size:16px;max-width:37em}
+.detail{background:radial-gradient(ellipse at 50% 42%,#3d6557,var(--green));overflow:hidden}
+.detail img{aspect-ratio:1.15;object-fit:contain}
+.views{align-items:start;padding-top:16px;flex-wrap:wrap}
+h2{font-size:23px;line-height:1.3}
+#angles{display:flex;gap:15px;font-size:14px}
+#angles button{padding-bottom:4px;border-bottom:2px solid transparent}
+#angles button[aria-pressed=true]{border-color:var(--leaf);font-weight:bold}
+#angles button:hover{color:var(--leaf)}
+.note{border-top:1px solid var(--line);margin:36px 0 20px;padding-top:20px;font-size:14px;color:var(--leaf)}
+footer{font-size:13px;flex-wrap:wrap;padding-bottom:27px}
+@media(max-width:850px){.grid{display:flex;flex-direction:column;gap:18px}.grid>*{width:100%}.intro{flex-direction:column;align-items:start;gap:6px}.intro p{text-align:left}.detail img{height:min(72vw,410px);aspect-ratio:auto}.pin span{width:21px;height:21px;font-size:11px}nav{margin:14px 0;gap:4px}nav button{flex:auto;padding:7px 3px;font-size:14px}.description{font-size:14px}.caption{font-size:12px}.views{padding-top:10px}header{font-size:14px}h2{font-size:21px}.note{margin-top:24px}}
+</style></head>
+<body>
+<header><a href="../#cases">← 东大数字孪生</a><a href="../#contact-info">合作联系 ↗</a></header>
+<main>
+<div class="intro"><h1><b>204</b>智慧教室</h1><p>九龙湖校区　/　新文科楼　/　教学设备图册</p></div>
+<div class="grid">
+<div>
+<figure>
+<div class="scene"><img src="204.jpg" width="1600" height="820" alt="组合渲染，左下是白色讲台，右侧为教学屏，左墙音箱下悬挂摄像头，天花下方为长条吊灯"></div>
+<figcaption class="caption"><span>五件设备组合渲染</span><span>点选编号查看细部</span></figcaption>
+</figure>
+<nav aria-label="选择设备"></nav>
+<p class="description" aria-live="polite"></p>
+</div>
+<div>
+<figure class="detail"><img src="SE03.webp" alt="白色多媒体讲台正面" id="view"></figure>
+<div class="views"><h2>白色讲台</h2><div id="angles" role="group" aria-label="切换视角"></div></div>
+</div>
+</div>
+<p class="note">建模参考东南大学教师工作部与外国语学院公开活动照片，校名参照学校视觉识别系统。尺寸、局部构造及设备布置为估绘，画面仅展示本组设备。第三方标识权利归原权利人。</p>
+</main>
+<footer><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="../#rights">仅供在线浏览，禁止商用 · 版权声明 ↗</a></footer>
+<script>
+const data=[
+ ['讲台','白色讲台','SE03',23,83,'面向学生的圆角白色挡板上，校名四字微微凸起。切换到背面，可以看到教师使用的斜屏、中控面板和柜门下方的散热百叶。',[['正面',''],['校名','-name'],['背面','-rear'],['中控','-control']]],
+ ['教学屏','宽幅教学屏','SE05',70,47,'浅色边框围合整块屏面。角部近景保留内侧深色压条、横竖边框的接缝和角件，让屏面与木饰面墙之间的层次更清楚。',[['全貌',''],['边角','-corner']]],
+ ['音箱','壁挂音箱','SE06',13.7,27,'窄身音箱分设在教学墙两侧。近看正面能分辨交错的网孔、固定螺钉和圆角端盖。网孔采用纹理表现。',[['全貌',''],['网罩','-mesh']]],
+ ['摄像头','录播摄像头','SE07',13.7,46,'左侧音箱下方，壁装托板悬挂着黑白相间的摄像头。两侧叉臂夹住球形机身，镜筒用多层压环和蓝色反光表现透镜深度。',[['全貌',''],['透镜','-lens']]],
+ ['吊灯','双杆直线吊灯','SE08',44,10,'两根细杆把长条灯体吊在天花下方。顺着吊杆向上看，能看到顶盘与锁母，向下则是灯壳端盖和两条扩散罩。',[['全貌',''],['吊件','-hanger']]]
+]
+const $=s=>document.querySelector(s)
+function button(parent,label,fn){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;$(parent).append(b);return b
+}
+function show(i){
+ const [short,title,id,x,y,description,views]=data[i]
+ $('h2').textContent=title;$('.description').textContent=description
+ document.querySelectorAll('[data-item]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.item)===i))
+ $('#angles').replaceChildren()
+ for(const [name,suffix] of views){
+  const b=button('#angles',name,()=>{
+   $('#view').src=id+suffix+'.webp';$('#view').alt=title+' · '+name
+   for(const t of $('#angles').children)t.setAttribute('aria-pressed',t===b)
+  })
+ }
+ $('#angles').firstChild.click()
+}
+data.forEach(([short,title,id,x,y],i)=>{
+ const p=button('.scene','',()=>show(i));p.className='pin';p.dataset.item=i;p.setAttribute('aria-label',title)
+ p.style.setProperty('--x',x+'%');p.style.setProperty('--y',y+'%')
+ p.append(document.createElement('span'));p.firstChild.textContent=i+1
+ const b=button('nav',short,()=>show(i));b.dataset.item=i
+})
+show(0)
+</script>
+</body></html>

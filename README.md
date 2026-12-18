@@ -13,3 +13,5 @@
 滑动对照精选六组画面。李文正图书馆南门厅左侧是参考照片，右侧是按照片比例估绘的模型。其余五组均为模型对照，分别展示建筑立面、透窗陈设、道路铺装、植被和水面。可拖动、点按或用方向键调整分界，按 Home 或 End 查看单侧。
 
 [宣传片逐镜实作课](https://dashizhihuan2018-source.github.io/seu-digital-twin/film-course/)　六节教程，26 段选看，38 张 4K 实帧。
+
+[204 智慧教室 · 教学设备图册](https://dashizhihuan2018-source.github.io/seu-digital-twin/classroom-204/)　从组合渲染点选讲台、教学屏、音箱、摄像头和吊灯，查看单件与近景。尺寸和局部构造为估绘。
