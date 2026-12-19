@@ -1,0 +1,1276 @@
+{
+  "unit": "m",
+  "up": "+Y",
+  "sizeOrder": "width depth height",
+  "byRoom": {
+    "科技展览厅": [
+      "PH01",
+      "PH03",
+      "PH09",
+      "PH11",
+      "PH15",
+      "HS-E01",
+      "HS-E02",
+      "HS-E03",
+      "EX01",
+      "EX02",
+      "EX03"
+    ],
+    "阶梯教室": [
+      "PH01",
+      "PH02",
+      "HS-T01",
+      "HS-T02",
+      "HS-T03"
+    ],
+    "弧形共享大厅": [
+      "PH04",
+      "PH05",
+      "PH08",
+      "PH10",
+      "PH13",
+      "PH14",
+      "PH16",
+      "HS-H01",
+      "HS-H02",
+      "HS-H03",
+      "HS-E02"
+    ],
+    "长厅": [
+      "PH02",
+      "PH05",
+      "PH07",
+      "PH08",
+      "PH09",
+      "PH11",
+      "PH14",
+      "PH16",
+      "HS-H01",
+      "HS-H02",
+      "HS-E01",
+      "HS-E03"
+    ],
+    "湖滨餐厅": [
+      "PH04",
+      "PH06",
+      "PH07",
+      "PH10",
+      "PH12",
+      "HS-D01",
+      "HS-D02",
+      "HS-D03"
+    ],
+    "204 智慧教室": [
+      "SE01",
+      "SE02",
+      "SE03",
+      "SE04",
+      "SE05",
+      "SE06",
+      "SE07",
+      "SE08"
+    ],
+    "309 报告厅": [
+      "SE09",
+      "SE10",
+      "SE11",
+      "SE12",
+      "SE13",
+      "SE14",
+      "SE15"
+    ],
+    "301 报告厅": [
+      "SE16"
+    ]
+  },
+  "models": [
+    {
+      "id": "PH01",
+      "name": "三脚便携投影幕",
+      "rooms": [
+        "阶梯教室",
+        "科技展览厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.093566656112671,
+        0.9158008098602295,
+        1.799464225769043
+      ],
+      "triangles": 8727,
+      "sha256": "4023d64cce2778de417f184b8dd2b0d9ac19e32302b32d3927d877c9af1e4fb6",
+      "bytes": 12042388,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH01.glb",
+      "preview": "previews/PH01.webp",
+      "author": "PeterM",
+      "url": "https://polyhaven.com/a/projector_screen",
+      "description": "便携小幕，非固定主银幕",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH02",
+      "name": "圆形指针挂钟",
+      "rooms": [
+        "阶梯教室",
+        "长厅"
+      ],
+      "mount": "壁挂",
+      "size_m": [
+        0.3204909861087799,
+        0.04722309485077858,
+        0.3204909861087799
+      ],
+      "triangles": 3658,
+      "sha256": "3849b89ba918522ac0999f3a3d5d93c60a408d4b34ea7ceebffaa5702625d567",
+      "bytes": 4901652,
+      "origin": "背面中心，墙面向 +Z",
+      "license": "CC0-1.0",
+      "file": "models/PH02.glb",
+      "preview": "previews/PH02.webp",
+      "author": "PierreB3D",
+      "url": "https://polyhaven.com/a/wall_clock",
+      "description": "静态指针",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH03",
+      "name": "夹式弹簧工作灯",
+      "rooms": [
+        "科技展览厅"
+      ],
+      "mount": "夹桌",
+      "size_m": [
+        0.20172932744026184,
+        0.6138725876808167,
+        0.8926106691360474
+      ],
+      "triangles": 24102,
+      "sha256": "b4ac9de15bc3c1fccf6d098d014cdf1a84cd4d904bc235e57ccbf44f6d8a9d71",
+      "bytes": 8471500,
+      "origin": "源夹具基点，近台面，需复核夹口",
+      "license": "CC0-1.0",
+      "file": "models/PH03.glb",
+      "preview": "previews/PH03.webp",
+      "author": "Yann Kervran、Kuutti Siitonen",
+      "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "description": "支臂静态，夹口须对齐台边并复核板厚",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH04",
+      "name": "玻璃球吊灯",
+      "rooms": [
+        "湖滨餐厅",
+        "弧形共享大厅"
+      ],
+      "mount": "吊装",
+      "size_m": [
+        0.4316493272781372,
+        0.4316607713699341,
+        0.9515514969825745
+      ],
+      "triangles": 5602,
+      "sha256": "a9e6173987fecab6a9a80c12aca2545f029618fe4d2186ebec33e5dbe65bdcd7",
+      "bytes": 1071200,
+      "origin": "顶盘上表面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH04.glb",
+      "preview": "previews/PH04.webp",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+      "description": "静态灯具，照明另设",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH05",
+      "name": "折叠式轮椅",
+      "rooms": [
+        "弧形共享大厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.8240909576416016,
+        1.0908669233322144,
+        1.103501558303833
+      ],
+      "triangles": 40252,
+      "sha256": "6b0f2aaae77b05d603bc9fa0a8a47a9cca0d99104ef67d7bc0a70dc5d67e7f4f",
+      "bytes": 2935788,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH05.glb",
+      "preview": "previews/PH05.webp",
+      "author": "Garreth Dean",
+      "url": "https://polyhaven.com/a/wheelchair_01",
+      "description": "无障碍服务候选，静态展开",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH06",
+      "name": "商用咖啡设备车",
+      "rooms": [
+        "湖滨餐厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        2.1676368713378906,
+        1.0732901096343994,
+        1.7176724672317505
+      ],
+      "triangles": 27659,
+      "sha256": "33fa9193ed1bd9a58f5e6e852b9d04d20643677a574119423a67a255d2a9e557",
+      "bytes": 3831536,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH06.glb",
+      "preview": "previews/PH06.webp",
+      "author": "Joe Seabuhr",
+      "url": "https://polyhaven.com/a/CoffeeCart_01",
+      "description": "含咖啡机、玻璃壶、电线及左后侧插座。外包含线缆，插座背面须靠墙",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH07",
+      "name": "折叠式黑板架",
+      "rooms": [
+        "湖滨餐厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.9195267558097839,
+        0.758704662322998,
+        1.5090323686599731
+      ],
+      "triangles": 2372,
+      "sha256": "893b13c6e4f5ab363626c2488415f85c2c748fe3c6ed10918f04a1da8b0a3b58",
+      "bytes": 9520744,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH07.glb",
+      "preview": "previews/PH07.webp",
+      "author": "ParzivalCG",
+      "url": "https://polyhaven.com/a/standing_chalkboard_01",
+      "description": "用于菜单或临时活动信息",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH08",
+      "name": "橡木皮垫单人椅",
+      "rooms": [
+        "弧形共享大厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.8203444480895996,
+        0.98656165599823,
+        1.0228520631790161
+      ],
+      "triangles": 8916,
+      "sha256": "1e2a9daf103987e3cd54625f1bf3784107ea6cc9d2561f79d8401c1444d7df4c",
+      "bytes": 9220088,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH08.glb",
+      "preview": "previews/PH08.webp",
+      "author": "Vibrant Nordic",
+      "url": "https://polyhaven.com/a/modern_arm_chair_01",
+      "description": "休息区",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH09",
+      "name": "钢木组合抽屉柜",
+      "rooms": [
+        "科技展览厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.1410778760910034,
+        0.48808470368385315,
+        1.881253957748413
+      ],
+      "triangles": 26406,
+      "sha256": "d2c3c4b5d883e6c6c2793b1e0b6cb64993ce47c7166f91089c59e13ff33364a0",
+      "bytes": 2065900,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH09.glb",
+      "preview": "previews/PH09.webp",
+      "author": "Ulan Cabanilla",
+      "url": "https://polyhaven.com/a/drawer_cabinet",
+      "description": "接待区收纳",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH10",
+      "name": "弧角格栅收纳柜",
+      "rooms": [
+        "弧形共享大厅",
+        "湖滨餐厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        2.440000534057617,
+        0.5199999809265137,
+        0.6801425218582153
+      ],
+      "triangles": 24976,
+      "sha256": "7d120b12529d213795a55abda749645466a7e6f6678593ffcbbe32f5d35f41ed",
+      "bytes": 8216168,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH10.glb",
+      "preview": "previews/PH10.webp",
+      "author": "Patrik Pangerl",
+      "url": "https://polyhaven.com/a/modern_wooden_cabinet",
+      "description": "餐边或接待收纳",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH11",
+      "name": "九格陈列架",
+      "rooms": [
+        "科技展览厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.0777610540390015,
+        0.3715098202228546,
+        1.5561838150024414
+      ],
+      "triangles": 3174,
+      "sha256": "8d0daecfd0c0a14ef12d7b13c7ab1a2a043960e064042e13a41add71890af6d2",
+      "bytes": 1408328,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH11.glb",
+      "preview": "previews/PH11.webp",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/wooden_display_shelves_01",
+      "description": "样品陈列",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH12",
+      "name": "高背拉扣餐椅",
+      "rooms": [
+        "湖滨餐厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.4335707724094391,
+        0.5764201283454895,
+        0.9733777046203613
+      ],
+      "triangles": 22013,
+      "sha256": "341c974c52650f3757f8c5d3f03aca56d2d58c16f9f136238370cabdaab55615",
+      "bytes": 1917960,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH12.glb",
+      "preview": "previews/PH12.webp",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/dining_chair_02",
+      "description": "软包餐椅备选",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH13",
+      "name": "木壳皮面休闲椅",
+      "rooms": [
+        "弧形共享大厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.0086143016815186,
+        1.1903107166290283,
+        1.1690846681594849
+      ],
+      "triangles": 6148,
+      "sha256": "7d4f83713289ab2b8b2273152fb87fd4cea474c733ff972f9c4e794f19375080",
+      "bytes": 7740288,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH13.glb",
+      "preview": "previews/PH13.webp",
+      "author": "Kuutti Siitonen",
+      "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+      "description": "洽谈休息",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH14",
+      "name": "拼木方茶几",
+      "rooms": [
+        "弧形共享大厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.1991113424301147,
+        1.1996567249298096,
+        0.3692496716976166
+      ],
+      "triangles": 13645,
+      "sha256": "810675ae6dc5cc1f4a3a358fd508a8975a78906c9f37587d79be62e7c741b82a",
+      "bytes": 9458040,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH14.glb",
+      "preview": "previews/PH14.webp",
+      "author": "Amin",
+      "url": "https://polyhaven.com/a/modern_coffee_table_02",
+      "description": "搭配休闲椅或沙发",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH15",
+      "name": "双侧抽屉钢制办公桌",
+      "rooms": [
+        "科技展览厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        2.000000476837158,
+        0.9472135305404663,
+        0.7875000238418579
+      ],
+      "triangles": 6898,
+      "sha256": "30c26f476f986b27ac9fe117a0130f84248aefb3de5b9da1ed8b88890a28707e",
+      "bytes": 5240492,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH15.glb",
+      "preview": "previews/PH15.webp",
+      "author": "Ulan Cabanilla",
+      "url": "https://polyhaven.com/a/metal_office_desk",
+      "description": "后台值守，旧化风格备选",
+      "status": "空间选型"
+    },
+    {
+      "id": "PH16",
+      "name": "陶盆观叶绿植",
+      "rooms": [
+        "弧形共享大厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.7011570334434509,
+        0.6573865413665771,
+        0.8411787748336792
+      ],
+      "triangles": 69806,
+      "sha256": "d2e72f8d7b8372d97398a06347bb7098f3fdccf186be6b8388e37c07b04f6355",
+      "bytes": 4874760,
+      "origin": "外包底面中心",
+      "license": "CC0-1.0",
+      "file": "models/PH16.glb",
+      "preview": "previews/PH16.webp",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "description": "近景绿化",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-D01",
+      "name": "弧背软包餐椅",
+      "rooms": [
+        "湖滨餐厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.46,
+        0.45507,
+        0.830997
+      ],
+      "triangles": 16804,
+      "sha256": "e6dbf28afb94223ec12705cbabc5b6e944c67a686d51c769f02345ee7fed7cb2",
+      "bytes": 1484952,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-D01.glb",
+      "preview": "previews/HS-D01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-D01",
+      "description": "弯木背板、包边座垫、锥腿和铜脚套",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-D02",
+      "name": "双柱四人餐桌",
+      "rooms": [
+        "湖滨餐厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.4,
+        0.78,
+        0.7495
+      ],
+      "triangles": 21316,
+      "sha256": "a769d6c92ce7bce27ee51f75eb35387be48efd0c6b5828d257a6c785131d2369",
+      "bytes": 1927416,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-D02.glb",
+      "preview": "previews/HS-D02.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-D02",
+      "description": "圆角面板、夹层封边、双底脚及螺栓",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-D03",
+      "name": "三门三抽餐边柜",
+      "rooms": [
+        "湖滨餐厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.48,
+        0.514,
+        0.8825
+      ],
+      "triangles": 27908,
+      "sha256": "fb39c92cceff132c6bcd6d67877e0117b95cfa4caddce2101d618fe1aaedefa3",
+      "bytes": 2568920,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-D03.glb",
+      "preview": "previews/HS-D03.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-D03",
+      "description": "石面、导轨、门框、拉手及脚套",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-T01",
+      "name": "阶梯教室固定软座",
+      "rooms": [
+        "阶梯教室"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.62,
+        0.574101,
+        0.951512
+      ],
+      "triangles": 19560,
+      "sha256": "5c8baaa579f6a386f6b015a59b22d5fd400af20761eca75fa5ae672fcb5dd32e",
+      "bytes": 1990164,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-T01.glb",
+      "preview": "previews/HS-T01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-T01",
+      "description": "落地锚板、轴盖、木扶手和双软垫",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-T02",
+      "name": "斜面演讲台",
+      "rooms": [
+        "阶梯教室"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.777,
+        0.511889,
+        1.361028
+      ],
+      "triangles": 17976,
+      "sha256": "7c14bab0c1846104f2228879faa36eef4438a457e7c37df8e8984baef2cff787",
+      "bytes": 1593420,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-T02.glb",
+      "preview": "previews/HS-T02.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-T02",
+      "description": "格栅、挡书条、鹅颈话筒和底座",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-T03",
+      "name": "双位排桌",
+      "rooms": [
+        "阶梯教室"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.31,
+        0.427,
+        0.75
+      ],
+      "triangles": 16844,
+      "sha256": "75a2773fabee563033bb5127503a9b5149515a4c414e7099817effba616250c4",
+      "bytes": 1614848,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-T03.glb",
+      "preview": "previews/HS-T03.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-T03",
+      "description": "底板锚栓、书网、挡板及穿线盖",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-H01",
+      "name": "双人休闲沙发",
+      "rooms": [
+        "弧形共享大厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.531,
+        0.791523,
+        0.813759
+      ],
+      "triangles": 19656,
+      "sha256": "846995d96cb675ddcdca05835701e8154fe1bdeba4ea73481b5feabb64d6c9c0",
+      "bytes": 1985424,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-H01.glb",
+      "preview": "previews/HS-H01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-H01",
+      "description": "分体坐背垫、滚边、木扶手和锥腿",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-H02",
+      "name": "三足石面茶几",
+      "rooms": [
+        "弧形共享大厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.732,
+        0.732,
+        0.423
+      ],
+      "triangles": 15856,
+      "sha256": "be4602db362cc5c8c8961eabc07bdcdf711ec828bac63f1deb2448c66cfa3043",
+      "bytes": 1450032,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-H02.glb",
+      "preview": "previews/HS-H02.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-H02",
+      "description": "金属拉杆、中毂、石面和铜圈",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-H03",
+      "name": "三段弧形软凳",
+      "rooms": [
+        "弧形共享大厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        2.235079,
+        0.755291,
+        0.457
+      ],
+      "triangles": 33456,
+      "sha256": "b0e0e998c3f157f01bccf31a47ebb81e5eff176ba851afc9a0df71ebce15c976",
+      "bytes": 2478836,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-H03.glb",
+      "preview": "previews/HS-H03.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-H03",
+      "description": "弧形木托、分段滚边坐垫和脚套",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-E01",
+      "name": "九条板观展长凳",
+      "rooms": [
+        "科技展览厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.736,
+        0.487,
+        0.463
+      ],
+      "triangles": 21092,
+      "sha256": "6fd62dcce9e3c85f49fb6bd6b3f5b3f30436e89d8d3dacfab681b157aa2f9789",
+      "bytes": 1415608,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-E01.glb",
+      "preview": "previews/HS-E01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-E01",
+      "description": "独立木条、压钉、方钢横梁及脚垫",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-E02",
+      "name": "高低接待台",
+      "rooms": [
+        "科技展览厅",
+        "弧形共享大厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        2.039,
+        0.7275,
+        1.0625
+      ],
+      "triangles": 27256,
+      "sha256": "1a574c08e79ab893a368e3b587f1b22afd2747c5b5b957949ed0dbb6b378d5c1",
+      "bytes": 2082844,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-E02.glb",
+      "preview": "previews/HS-E02.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-E02",
+      "description": "木格栅、分层台面、走线盖和踢脚",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-E03",
+      "name": "四层折页资料架",
+      "rooms": [
+        "科技展览厅",
+        "长厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.692,
+        0.449,
+        1.40993
+      ],
+      "triangles": 18992,
+      "sha256": "7030128eaccdb1d41ffa66b4575525026d07a284f5e7b7e901df28d2b0fe62ab",
+      "bytes": 1770960,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-E03.glb",
+      "preview": "previews/HS-E03.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-E03",
+      "description": "斜撑、分隔片、底托及双挡杆",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-C01",
+      "name": "单柱咖啡圆桌",
+      "rooms": [],
+      "mount": "落地",
+      "size_m": [
+        0.686,
+        0.686,
+        0.754
+      ],
+      "triangles": 38552,
+      "sha256": "48428ad959023f1f5fc8b54f94324ceffd9e307d6b9c371ccc2a590a841d1334",
+      "bytes": 2268984,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-C01.glb",
+      "preview": "previews/HS-C01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-C01",
+      "description": "石面、铜环、竖肋及喇叭座",
+      "status": "空间选型"
+    },
+    {
+      "id": "HS-B01",
+      "name": "四层斜板图书陈列架",
+      "rooms": [],
+      "mount": "落地",
+      "size_m": [
+        1.013,
+        0.39,
+        1.476
+      ],
+      "triangles": 7480,
+      "sha256": "0fbb2606ab7770a019e443e69dd0106e263c21fc4df09c41c2487a21bca621d4",
+      "bytes": 934900,
+      "origin": "底部包围盒中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/HS-B01.glb",
+      "preview": "previews/HS-B01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-B01",
+      "description": "斜背板、分隔片、止口和空白价签槽",
+      "status": "空间选型"
+    },
+    {
+      "id": "EX01",
+      "name": "双开门平展柜",
+      "rooms": [
+        "科技展览厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.56,
+        0.7895,
+        1.18
+      ],
+      "triangles": 50760,
+      "sha256": "f2b27d2501b2f78afa937e3c2fc1fc31775ae112fd74abddf8f986f313f27236",
+      "bytes": 2078052,
+      "origin": "底座中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/EX01.glb",
+      "preview": "previews/EX01.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#EX01",
+      "description": "展陈",
+      "status": "空间选型"
+    },
+    {
+      "id": "EX02",
+      "name": "三层独立展柜",
+      "rooms": [
+        "科技展览厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.72,
+        0.7295,
+        1.85
+      ],
+      "triangles": 68816,
+      "sha256": "d94b21ae52447067b60fb911529094acf35e45362bc5c219ee7955664c5cffbc",
+      "bytes": 2801720,
+      "origin": "底座中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/EX02.glb",
+      "preview": "previews/EX02.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#EX02",
+      "description": "展陈",
+      "status": "空间选型"
+    },
+    {
+      "id": "EX03",
+      "name": "A3 斜面展签架",
+      "rooms": [
+        "科技展览厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.478,
+        0.32,
+        1.0526099999999998
+      ],
+      "triangles": 24944,
+      "sha256": "fe73024284c69f09f0e7e82a96198734ab86314f38d910bc480ba818607cb937",
+      "bytes": 1010092,
+      "origin": "底座中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/EX03.glb",
+      "preview": "previews/EX03.webp",
+      "author": "Nankong",
+      "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#EX03",
+      "description": "展陈",
+      "status": "空间选型"
+    },
+    {
+      "id": "SE01",
+      "name": "紫红提孔教学椅",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.4580000340938568,
+        0.48875507712364197,
+        0.8453940749168396
+      ],
+      "triangles": 43348,
+      "sha256": "37999363a141d237f8c9c1630e455764836a27d2ccf744911d97fa14a9a7b919",
+      "bytes": 1196060,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE01.glb",
+      "preview": "previews/SE01.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。紫红弧背、横向手孔、浅灰脚架。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE02",
+      "name": "浅木双人课桌",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.28000009059906,
+        0.4690000116825104,
+        0.7540000081062317
+      ],
+      "triangles": 49824,
+      "sha256": "3aa4d1c807c69780f7c41681dcd06c4321ba82bb17ffa5e2e9856e07dfab3037",
+      "bytes": 2158424,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE02.glb",
+      "preview": "previews/SE02.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。浅色圆角板、浅灰桌架、下挂书网。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE03",
+      "name": "白色多媒体讲台",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.3860000371932983,
+        0.6940000057220459,
+        1.2847907543182373
+      ],
+      "triangles": 57584,
+      "sha256": "0ffd444dcc9dbea4c2792d2d091f4d0b8d3c61f2da3722728ebe76b2b6b93f45",
+      "bytes": 4258080,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE03.glb",
+      "preview": "previews/SE03.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。白色前挡板、校名、斜屏、侧台。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE04",
+      "name": "双层推拉绿板",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "壁挂",
+      "size_m": [
+        3.604000099003315,
+        0.23749999701976776,
+        2.2830000296235085
+      ],
+      "triangles": 30816,
+      "sha256": "25838b4ec081ae7aa77eb9ef079a8155238d58ff812f15334cdf2a4d8ec44b35",
+      "bytes": 2438692,
+      "origin": "背面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE04.glb",
+      "preview": "previews/SE04.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。上下两层绿板、浅色框、下沿托槽。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE05",
+      "name": "宽幅教学投影幕",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "壁挂",
+      "size_m": [
+        3.4110000133514404,
+        0.15850003156811,
+        2.122999906539917
+      ],
+      "triangles": 5188,
+      "sha256": "bf3d16743e65d22f11e2c12ef2896c9b7cc8de11bd569b75cbbda5a879c1a16a",
+      "bytes": 369392,
+      "origin": "背面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE05.glb",
+      "preview": "previews/SE05.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。右侧宽幅屏面与边框。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE06",
+      "name": "白色壁挂音箱",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "壁挂",
+      "size_m": [
+        0.15399999916553497,
+        0.23899999912828207,
+        0.5360000133514404
+      ],
+      "triangles": 7568,
+      "sha256": "b0192a6ffda0efc3d1c7232a012ad4324a1f48f8f8aedfa7efda83f2ccc2e5d0",
+      "bytes": 501832,
+      "origin": "背面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE06.glb",
+      "preview": "previews/SE06.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。两侧窄白音箱外形。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE07",
+      "name": "壁装录播摄像机",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "壁挂",
+      "size_m": [
+        0.18799999356269836,
+        0.24900000169873238,
+        0.22349999845027924
+      ],
+      "triangles": 19160,
+      "sha256": "d6b8c3f546d4990e380647e3ecf0b401c145ae33a6d23420530e763d2b0b0d9c",
+      "bytes": 1418028,
+      "origin": "背面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE07.glb",
+      "preview": "previews/SE07.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。左侧支架下的黑白镜头组件。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE08",
+      "name": "双杆直线吊灯",
+      "rooms": [
+        "204 智慧教室"
+      ],
+      "mount": "吊装",
+      "size_m": [
+        1.2300000190734863,
+        0.13699999451637268,
+        0.40700000524520874
+      ],
+      "triangles": 14984,
+      "sha256": "4061158523ab0d4abf4c9349adcdf7de5caead4ec12697662d10ca269f15c855",
+      "bytes": 979484,
+      "origin": "吊杆顶面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE08.glb",
+      "preview": "previews/SE08.webp",
+      "author": "Nankong",
+      "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
+      "description": "按公开活动照片估绘。长条灯壳、双吊杆。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE09",
+      "name": "灰挡板移动培训桌",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        1.5500000715255737,
+        0.5040000081062317,
+        0.7595000267028809
+      ],
+      "triangles": 34884,
+      "sha256": "4d00e9761e6da7af35f13325a4bd9c3c440338bdf29b82f484c41d114411c4f4",
+      "bytes": 1837588,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE09.glb",
+      "preview": "previews/SE09.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。浅木桌面、双段灰挡板、T 脚及小轮。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE10",
+      "name": "白框交叉腿扶手椅",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.5460000038146973,
+        0.4885450005531311,
+        0.8500000238418579
+      ],
+      "triangles": 34596,
+      "sha256": "54f12cf04994db01f0bc3a16646d9a873adbb0e3d715ca2d740a85f02b4b75cb",
+      "bytes": 1371188,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE10.glb",
+      "preview": "previews/SE10.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。白背、短扶手、深色坐垫及交叉脚。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE11",
+      "name": "深木主席桌单元",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        2.240000009536743,
+        0.7350000143051147,
+        0.78329998254776
+      ],
+      "triangles": 9444,
+      "sha256": "dcd374a0d85a3b87898bda7f2af4f3abc787d20c7f0283a17d35df6859fd53ae",
+      "bytes": 553324,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE11.glb",
+      "preview": "previews/SE11.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。深色长台、前挡板和框线。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE12",
+      "name": "木框黑皮会议椅",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.574999988079071,
+        0.5151992738246918,
+        1.1573660373687744
+      ],
+      "triangles": 26708,
+      "sha256": "210ed5b2ffec1b6b288bc9cf372ab42640b588178289b9413ca8fb620360b0a4",
+      "bytes": 1568256,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE12.glb",
+      "preview": "previews/SE12.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。棕木边框和黑色软包靠背。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE13",
+      "name": "扁杆会议话筒",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "桌面",
+      "size_m": [
+        0.1120000034570694,
+        0.2700972706079483,
+        0.30000317096710205
+      ],
+      "triangles": 23848,
+      "sha256": "cce035b3b014cdb2bc0a701f50d9aefd148be78349a2064191853222ea24497d",
+      "bytes": 780984,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE13.glb",
+      "preview": "previews/SE13.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。黑色矩形底座、倾斜扁杆、红色环。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE14",
+      "name": "折面桌牌",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "桌面",
+      "size_m": [
+        0.21800000965595245,
+        0.1120000034570694,
+        0.11287985742092133
+      ],
+      "triangles": 6140,
+      "sha256": "bccd4156e0d8e8e6138db3b6d622ad4447bc6e99c2fcdac1b490a7ad7cf0bc58",
+      "bytes": 414072,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE14.glb",
+      "preview": "previews/SE14.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。粉色折面、水平长条比例。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE15",
+      "name": "主席台宽幅显示屏",
+      "rooms": [
+        "309 报告厅"
+      ],
+      "mount": "壁挂",
+      "size_m": [
+        6.056600093841553,
+        0.22600002586841583,
+        1.75600004196167
+      ],
+      "triangles": 53336,
+      "sha256": "f8a57585ef5e38cafe1bceade57ff3f85928c13b58636566a2d06ed429ac04e9",
+      "bytes": 1684992,
+      "origin": "背面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE15.glb",
+      "preview": "previews/SE15.webp",
+      "author": "Nankong",
+      "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
+      "description": "按公开活动照片估绘。横向宽屏、暗边框。尺寸、隐藏构造需现场复核。",
+      "status": "按照片估绘"
+    },
+    {
+      "id": "SE16",
+      "name": "木质双语演讲台",
+      "rooms": [
+        "301 报告厅"
+      ],
+      "mount": "落地",
+      "size_m": [
+        0.9380000233650208,
+        0.690000057220459,
+        1.5476106405258179
+      ],
+      "triangles": 123694,
+      "sha256": "62de003ef8df390d06b5d632eb27174d8a65139095c33589d5d0c4178d9c583e",
+      "bytes": 14967712,
+      "origin": "底面中心",
+      "license": "Nankong 项目内部复用",
+      "file": "models/SE16.glb",
+      "preview": "previews/SE16.webp",
+      "author": "Nankong",
+      "url": "https://sfl.seu.edu.cn/2026/1130/c9826a591184/page.htm",
+      "description": "301 报告厅演讲台 r4。校名采用东南大学视觉识别系统字形，台身按照片估绘，背部设备与内部构造待核实。",
+      "status": "按照片估绘"
+    }
+  ]
+}
