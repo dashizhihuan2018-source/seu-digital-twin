@@ -268,7 +268,7 @@
     const title = button.querySelector('b').textContent;
     one('#orbit').href = button.dataset.view;
     one('#orbit').textContent = '环视'+(index===11?'西座':title)+' ↗';
-    one('#read-case').href = 'media/research-v7.pdf?v=72#page='+pages[index];
+    one('#read-case').href = 'media/research-v7.pdf?v=73#page='+pages[index];
     one('#read-case').textContent = '读报告 · 第 '+pages[index]+' 页 ↗';
     const url = button.dataset.clip;
     const image = url.split('?')[0].replace('.mp4','.jpg');
