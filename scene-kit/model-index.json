@@ -1,0 +1,548 @@
+{
+  "JZ0191": {
+    "name": "新文科大楼 · C17",
+    "topic": "九龙湖校区",
+    "note": "东南大学九龙湖校区，构建 255 外观模型。含东幕墙分格和东北转角修订。",
+    "file": "models/JZ0191.glb",
+    "preview": "previews/JZ0191.webp",
+    "credits": "credits/JZ0191.md",
+    "source": "https://github.com/dashizhihuan2018-source/code-generated-world-buildings/blob/abadd9b75fadcb27247bcd4ea65d788fb3bb8e89/catalogs/seu-c17.md",
+    "author": "Nankong",
+    "license": "Copyright © 2026 Nankong. 保留所有权利",
+    "licenseUrl": "https://github.com/dashizhihuan2018-source/code-generated-world-buildings/blob/abadd9b75fadcb27247bcd4ea65d788fb3bb8e89/catalogs/seu-c17.md",
+    "sha256": "5ca697a9e88b1b8c23fcb80ff81415a997511cf828203c56e2dff20fa4d4d487",
+    "bytes": 61643292,
+    "rawXYZ": [
+      181.72231674194336,
+      88.51000213623047,
+      79.7816162109375
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-buildings/abadd9b75fadcb27247bcd4ea65d788fb3bb8e89/assets/seu-c17/exterior-5ca697a9.glb"
+  },
+  "PJ0229": {
+    "name": "曲柄升降画架",
+    "topic": "建筑美术教室",
+    "note": "木质立柱、升降机构与托板，适合素描教室或教学展陈。",
+    "file": "models/PJ0229.glb",
+    "preview": "previews/PJ0229.webp",
+    "credits": "credits/PJ0229.md",
+    "source": "https://sketchfab.com/3d-models/b68c2c8c85dd41dda8fa020e954322e1",
+    "author": "Virtual Museums of Małopolska",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "c2d59d2dac62617f6cca67bb2076fb26ea76a9d1ca6615e332df376c359f10dd",
+    "bytes": 6377872,
+    "rawXYZ": [
+      0.8049782627735471,
+      2.6213840388344445,
+      0.800528931716247
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/b68c2c8c85dd41dda8fa020e954322e1.glb"
+  },
+  "PJ0230": {
+    "name": "单目生物显微镜",
+    "topic": "实验教学",
+    "note": "配备物镜转盘、载物台和调焦轮，适合实验台近景。",
+    "file": "models/PJ0230.glb",
+    "preview": "previews/PJ0230.webp",
+    "credits": "credits/PJ0230.md",
+    "source": "https://sketchfab.com/3d-models/9562226299a045bab13c3d66f8593208",
+    "author": "Eugen Vahrushin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "4fd56e510f07649424d4ebd469522de10eceaaffb2c0b825657c46699224be6c",
+    "bytes": 2498788,
+    "rawXYZ": [
+      13.458717346191406,
+      32.72987353801727,
+      17.151827812194824
+    ],
+    "trialScale": 0.01,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/9562226299a045bab13c3d66f8593208.glb"
+  },
+  "PJ0231": {
+    "name": "橙色双臂夹灯",
+    "topic": "建筑设计教室",
+    "note": "夹装于制图桌侧边，双臂弹簧与灯罩可作桌面细节。",
+    "file": "models/PJ0231.glb",
+    "preview": "previews/PJ0231.webp",
+    "credits": "credits/PJ0231.md",
+    "source": "https://sketchfab.com/3d-models/f27b6bc0cac8456c937a5b27b343ede5",
+    "author": "Kuutti Siitonen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a6c4dae4564a37971683072eab234b4d938b6f21c1d05694e2b599e40fdb26e1",
+    "bytes": 4922912,
+    "rawXYZ": [
+      0.20172932293126,
+      0.8926106545768059,
+      0.613872620320272
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/f27b6bc0cac8456c937a5b27b343ede5.glb"
+  },
+  "PJ0232": {
+    "name": "绿玻璃阅览灯",
+    "topic": "图书阅览",
+    "note": "黄铜色灯座配弧面灯罩，适合老馆阅读区陈设比选。",
+    "file": "models/PJ0232.glb",
+    "preview": "previews/PJ0232.webp",
+    "credits": "credits/PJ0232.md",
+    "source": "https://sketchfab.com/3d-models/b9458e04d30e4b6284d46d35880a9b95",
+    "author": "HASSAN",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "e046ac3ddf4ef742fa373d45d11a61a21a08c8a224214dcc139c566d336d474c",
+    "bytes": 3257896,
+    "rawXYZ": [
+      1.5625012509942056,
+      1.9631624880553988,
+      1.1581228531282137
+    ],
+    "trialScale": 0.2,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/b9458e04d30e4b6284d46d35880a9b95.glb"
+  },
+  "PJ0233": {
+    "name": "布面升降转椅",
+    "topic": "教师办公室",
+    "note": "蓝色软包、弧形扶手与五星脚轮，用于工位排布。",
+    "file": "models/PJ0233.glb",
+    "preview": "previews/PJ0233.webp",
+    "credits": "credits/PJ0233.md",
+    "source": "https://sketchfab.com/3d-models/af2f07d06f6349158c1d24d87f5ceb95",
+    "author": "AK STUDIO",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d28a51aa565c638a1e776bd5d2f4f8ec07e351f10678b9b48d594accc1a6149d",
+    "bytes": 3668064,
+    "rawXYZ": [
+      0.6782497188829666,
+      1.0616313514471076,
+      0.7216810249764107
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/af2f07d06f6349158c1d24d87f5ceb95.glb"
+  },
+  "PJ0234": {
+    "name": "桶装饮水机与备桶",
+    "topic": "公共茶水间",
+    "note": "立式饮水机配周转水桶，适合教学楼茶水区。",
+    "file": "models/PJ0234.glb",
+    "preview": "previews/PJ0234.webp",
+    "credits": "credits/PJ0234.md",
+    "source": "https://sketchfab.com/3d-models/7f731275e50143b49dca4a1f224f98ec",
+    "author": "RavenLoh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "17067bcabfbcaf47e9595fb8e4cf10f3e9087c103915e9c67e880c02b3eaf41b",
+    "bytes": 6437992,
+    "rawXYZ": [
+      1.522076191259707,
+      1.4918469504827485,
+      0.7498733734367776
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/7f731275e50143b49dca4a1f224f98ec.glb"
+  },
+  "PJ0235": {
+    "name": "壁挂枪式摄像机",
+    "topic": "楼宇入口",
+    "note": "带支架和遮阳罩，适合入口立面及门厅设备示意。",
+    "file": "models/PJ0235.glb",
+    "preview": "previews/PJ0235.webp",
+    "credits": "credits/PJ0235.md",
+    "source": "https://sketchfab.com/3d-models/4d33a847fcb04bc5a4f1cbacc5c09a03",
+    "author": "ASHISH",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "6f986a79cbac347fbcfa8af5b7754788716eebda6d5780b2c3f8ed65a746333d",
+    "bytes": 2366904,
+    "rawXYZ": [
+      0.26456986188212406,
+      0.2890970791333075,
+      0.5428493656437003
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/4d33a847fcb04bc5a4f1cbacc5c09a03.glb"
+  },
+  "PJ0236": {
+    "name": "木架龟背竹盆栽",
+    "topic": "共享门厅",
+    "note": "镂空叶片与高脚木架，可作门厅转角尺度参照。",
+    "file": "models/PJ0236.glb",
+    "preview": "previews/PJ0236.webp",
+    "credits": "credits/PJ0236.md",
+    "source": "https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629",
+    "author": "Giora",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a5fdf79738a912557ef9029b8fc9a476a2d12955d17635203fc4155d21c5947c",
+    "bytes": 7711548,
+    "rawXYZ": [
+      1.0070382846808812,
+      1.575912166180189,
+      0.9162048135056011
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/1ab9bf841df04c07b1819be596327629.glb"
+  },
+  "PJ0237": {
+    "name": "垂叶绿萝盆栽",
+    "topic": "室内绿化",
+    "note": "枝叶下垂，适合窗台、阅览区与住宅客厅。",
+    "file": "models/PJ0237.glb",
+    "preview": "previews/PJ0237.webp",
+    "credits": "credits/PJ0237.md",
+    "source": "https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799",
+    "author": "AllQuad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "767b94deb73cc0fb48e84a32fd8cb52d58fa41e6f93270ce8a060db8709e93c5",
+    "bytes": 3888912,
+    "rawXYZ": [
+      0.8265229310495028,
+      0.7916445487644699,
+      0.9741437543989058
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/e9832f38484f4f85b3f9081b51fa3799.glb"
+  },
+  "PJ0238": {
+    "name": "蓝紫绣球花序",
+    "topic": "庭院花境",
+    "note": "单枝花序扫描件，可用于近景花境局部，不含整株灌木。",
+    "file": "models/PJ0238.glb",
+    "preview": "previews/PJ0238.webp",
+    "credits": "credits/PJ0238.md",
+    "source": "https://sketchfab.com/3d-models/69fd19ab6fe545999fa1e71bea910288",
+    "author": "Akiko_NAKAMURA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "50723eb7b48cd6a1f59ccf046d09140bbfac2de6835564d7dfcca6ff3aaab16a",
+    "bytes": 4194736,
+    "rawXYZ": [
+      0.3002700060606003,
+      0.280859999358654,
+      0.17691999673843384
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/69fd19ab6fe545999fa1e71bea910288.glb"
+  },
+  "PJ0239": {
+    "name": "折叠式手动轮椅",
+    "topic": "无障碍通行",
+    "note": "用于入口及电梯厅通行示意，净距须按实际轮椅复核。",
+    "file": "models/PJ0239.glb",
+    "preview": "previews/PJ0239.webp",
+    "credits": "credits/PJ0239.md",
+    "source": "https://sketchfab.com/3d-models/54911b7d81a44991804c87c6fc58c4df",
+    "author": "Maxence Rouillet",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "3ff2d558b65285f4f5e698c95dd79f70305cd3c8a84b8abcdfa25d5212bb8a1e",
+    "bytes": 2017264,
+    "rawXYZ": [
+      1.3412439823150635,
+      1.9841620173242327,
+      1.9999999882998143
+    ],
+    "trialScale": 0.5,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/54911b7d81a44991804c87c6fc58c4df.glb"
+  },
+  "PJ0240": {
+    "name": "倾斜支架光伏板",
+    "topic": "屋顶设备",
+    "note": "单组斜撑组件，可作屋面设备排布与阴影示意。",
+    "file": "models/PJ0240.glb",
+    "preview": "previews/PJ0240.webp",
+    "credits": "credits/PJ0240.md",
+    "source": "https://sketchfab.com/3d-models/83483a66f8974d7e8f2e7bbde518d606",
+    "author": "rivetech",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "c151abc0a2e9377f4e6a1022c0351f61cf95bc5c8de9bb849974604e1e8266bc",
+    "bytes": 2136912,
+    "rawXYZ": [
+      165.25994873046875,
+      65.12927617063629,
+      66.42751504155042
+    ],
+    "trialScale": 0.01,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/83483a66f8974d7e8f2e7bbde518d606.glb"
+  },
+  "PJ0241": {
+    "name": "三脚架双头工作灯",
+    "topic": "现场照明",
+    "note": "双灯头与落地线缆，适合维修和施工照明场景。",
+    "file": "models/PJ0241.glb",
+    "preview": "previews/PJ0241.webp",
+    "credits": "credits/PJ0241.md",
+    "source": "https://sketchfab.com/3d-models/ff0abe17dc64498191bb41c905d00ab0",
+    "author": "denis_cliofas",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "5a4f73482d640b50698117aa7ee0cb0c72e8490cb82764cc5805eaa52fbeb5b1",
+    "bytes": 6657780,
+    "rawXYZ": [
+      71.5660171508789,
+      110.56016945838927,
+      158.0639305114746
+    ],
+    "trialScale": 0.01,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/ff0abe17dc64498191bb41c905d00ab0.glb"
+  },
+  "PJ0242": {
+    "name": "防护仪器箱",
+    "topic": "测绘与检修",
+    "note": "带提手和锁扣，可作仪器搬运或设备巡检配景。",
+    "file": "models/PJ0242.glb",
+    "preview": "previews/PJ0242.webp",
+    "credits": "credits/PJ0242.md",
+    "source": "https://sketchfab.com/3d-models/68dff75bd52345a296800686ffa95eb4",
+    "author": "Timothy Hsu",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "24597f0caa8cbc48f52a95c869cca6e7b2bacf08b9f780afa2214e394c420c6b",
+    "bytes": 2203992,
+    "rawXYZ": [
+      67.24205017089844,
+      55.801554441452026,
+      19.989220619201667
+    ],
+    "trialScale": 0.01,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/04f95991394a1e783c477c3a34dfd34e7f149c57/assets/sketchfab/68dff75bd52345a296800686ffa95eb4.glb"
+  },
+  "PJ0180": {
+    "name": "石雕龙首",
+    "topic": "传统建筑装饰",
+    "note": "传统建筑细部比选。按安装位置缩放，无东大原物测绘依据。",
+    "file": "models/PJ0180.glb",
+    "preview": "previews/PJ0180.webp",
+    "credits": "credits/PJ0180.md",
+    "source": "https://sketchfab.com/3d-models/828d0a491d09460db168365006894647",
+    "author": "apis-ll",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "1ffec0271b1ac6d2cd4d9036f07b4426352a8bb32fc343d9c7270ef9e2ee6682",
+    "bytes": 8321852,
+    "rawXYZ": [
+      35.65819851602662,
+      25.351606675588158,
+      22.330403456127616
+    ],
+    "trialScale": 0.015,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/e605f459cb24605caff0a0618453e6febe5812cb/assets/sketchfab/828d0a491d09460db168365006894647.glb"
+  },
+  "PJ0181": {
+    "name": "双灯制图桌与画架",
+    "topic": "建筑设计教室",
+    "note": "适合建筑系工作室布置。原文件单位偏大，可先按 0.01 倍试排。",
+    "file": "models/PJ0181.glb",
+    "preview": "previews/PJ0181.webp",
+    "credits": "credits/PJ0181.md",
+    "source": "https://sketchfab.com/3d-models/e57096564d9c411dabb3184bb3fef325",
+    "author": "Raphael Escamilla",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "15abfe003cb623a08738bd3e5f75c9fe9ff0cd75d9ca2879e7be7c1e5c3c47de",
+    "bytes": 13525764,
+    "rawXYZ": [
+      258.35706082118656,
+      175.91915315959147,
+      157.73609814619317
+    ],
+    "trialScale": 0.01,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/e605f459cb24605caff0a0618453e6febe5812cb/assets/sketchfab/e57096564d9c411dabb3184bb3fef325.glb"
+  },
+  "PJ0182": {
+    "name": "单柱悬臂篮球架",
+    "topic": "室外球场",
+    "note": "适合操场边缘和球场组景，落位前复核篮圈高度。",
+    "file": "models/PJ0182.glb",
+    "preview": "previews/PJ0182.webp",
+    "credits": "credits/PJ0182.md",
+    "source": "https://sketchfab.com/3d-models/d3fc2490cbe54e37b6d5b159704c787f",
+    "author": "paethon",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "c8a416e6fa6ae9e306a0504823ef331e79c40e8b5b521f91c1f10e3ea3df15b0",
+    "bytes": 1925804,
+    "rawXYZ": [
+      2.479600157070763,
+      3.5846357813421124,
+      1.6423260058128317
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/e605f459cb24605caff0a0618453e6febe5812cb/assets/sketchfab/d3fc2490cbe54e37b6d5b159704c787f.glb"
+  },
+  "PJ0183": {
+    "name": "多槽自行车停放架",
+    "topic": "非机动车停车区",
+    "note": "可在教学楼入口或小区车棚内成排布置。",
+    "file": "models/PJ0183.glb",
+    "preview": "previews/PJ0183.webp",
+    "credits": "credits/PJ0183.md",
+    "source": "https://sketchfab.com/3d-models/597656d383f94bca8fa098905a126ee1",
+    "author": "plaggy",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "531c8de29a5cea5d62cb479c236651b4165d5e70f3165adee0d7eb326df34d8b",
+    "bytes": 3135920,
+    "rawXYZ": [
+      1.3200000328756687,
+      0.2979999996411049,
+      0.3250000227751926
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/e605f459cb24605caff0a0618453e6febe5812cb/assets/sketchfab/597656d383f94bca8fa098905a126ee1.glb"
+  },
+  "PJ0184": {
+    "name": "木条靠背长椅",
+    "topic": "林荫步道",
+    "note": "适合林下停留点与住宅庭院，原模型长约 2 米。",
+    "file": "models/PJ0184.glb",
+    "preview": "previews/PJ0184.webp",
+    "credits": "credits/PJ0184.md",
+    "source": "https://sketchfab.com/3d-models/01a5b64427984632bb44242da3813bb1",
+    "author": "Berk Gedik",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "f90b3b2b0ab519b11774365005106bae22579144fc552ebf214e8a905f92a6ac",
+    "bytes": 6259780,
+    "rawXYZ": [
+      2,
+      0.8992000230252064,
+      0.7229800432719491
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/e605f459cb24605caff0a0618453e6febe5812cb/assets/sketchfab/01a5b64427984632bb44242da3813bb1.glb"
+  },
+  "PJ0185": {
+    "name": "可移动金属护栏",
+    "topic": "临时通行组织",
+    "note": "用于校门活动分流或施工期人行绕行示意。",
+    "file": "models/PJ0185.glb",
+    "preview": "previews/PJ0185.webp",
+    "credits": "credits/PJ0185.md",
+    "source": "https://sketchfab.com/3d-models/2a09091d4e7b4539abe03f6a50762409",
+    "author": "Rocz3D",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a40573975ba9b52cf58b7bd2add1ca77b23f57ff9c652d093e58c194d798d6d0",
+    "bytes": 1172032,
+    "rawXYZ": [
+      2.1259739547623724,
+      0.9007580443449466,
+      0.5038121998918365
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "url": "https://raw.githubusercontent.com/dashizhihuan2018-source/code-generated-world-props/e605f459cb24605caff0a0618453e6febe5812cb/assets/sketchfab/2a09091d4e7b4539abe03f6a50762409.glb"
+  }
+}

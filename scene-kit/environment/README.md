@@ -1,0 +1,1 @@
+The preview studio uses Kloofendal 48d Partly Cloudy (Pure Sky), by Greg Zaal and Jarod Guest, under CC0. The original 1K Radiance HDR is distributed unchanged. [Asset](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) · [License](https://polyhaven.com/license)
