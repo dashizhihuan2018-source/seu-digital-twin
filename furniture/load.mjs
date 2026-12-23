@@ -18,6 +18,7 @@ export function catalog(root=base) {
 export async function furniture(id, position=[0,0,0], yaw=0, root=base) {
   const row=(await catalog(root)).models.find(m=>m.id===id)
   if(!row) throw Error('未知家具 '+id)
+  if(row.authorization) throw Error('使用须联系南空授权 '+row.authorization)
   const url=new URL(row.file,root).href
   const model=(await once(url,()=>loader.loadAsync(url))).scene.clone(true)
   model.name=id

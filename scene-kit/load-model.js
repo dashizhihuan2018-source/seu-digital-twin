@@ -5,6 +5,7 @@ export async function loadModel(THREE,loader,number,{trial=false,scale}={}) {
   const index=await res.json()
   if(!Object.hasOwn(index,number)) throw Error('未收录编号 '+number)
   const item=index[number]
+  if(item.authorization) throw Error('使用须联系南空授权 '+item.authorization)
   const {scene}=await loader.loadAsync(new URL(item.file,import.meta.url).href)
   const root=new THREE.Group()
   root.name=number

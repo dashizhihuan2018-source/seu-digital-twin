@@ -495,13 +495,15 @@
       "sha256": "e6dbf28afb94223ec12705cbabc5b6e944c67a686d51c769f02345ee7fed7cb2",
       "bytes": 1484952,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-D01.glb",
       "preview": "previews/HS-D01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-D01",
       "description": "弯木背板、包边座垫、锥腿和铜脚套",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0196&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0196%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0196"
     },
     {
       "id": "HS-D02",
@@ -519,13 +521,15 @@
       "sha256": "a769d6c92ce7bce27ee51f75eb35387be48efd0c6b5828d257a6c785131d2369",
       "bytes": 1927416,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-D02.glb",
       "preview": "previews/HS-D02.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-D02",
       "description": "圆角面板、夹层封边、双底脚及螺栓",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0197&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0197%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0197"
     },
     {
       "id": "HS-D03",
@@ -543,13 +547,15 @@
       "sha256": "fb39c92cceff132c6bcd6d67877e0117b95cfa4caddce2101d618fe1aaedefa3",
       "bytes": 2568920,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-D03.glb",
       "preview": "previews/HS-D03.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-D03",
       "description": "石面、导轨、门框、拉手及脚套",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0198&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0198%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0198"
     },
     {
       "id": "HS-T01",
@@ -567,13 +573,15 @@
       "sha256": "5c8baaa579f6a386f6b015a59b22d5fd400af20761eca75fa5ae672fcb5dd32e",
       "bytes": 1990164,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-T01.glb",
       "preview": "previews/HS-T01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-T01",
       "description": "落地锚板、轴盖、木扶手和双软垫",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0199&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0199%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0199"
     },
     {
       "id": "HS-T02",
@@ -591,13 +599,15 @@
       "sha256": "7c14bab0c1846104f2228879faa36eef4438a457e7c37df8e8984baef2cff787",
       "bytes": 1593420,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-T02.glb",
       "preview": "previews/HS-T02.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-T02",
       "description": "格栅、挡书条、鹅颈话筒和底座",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0200&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0200%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0200"
     },
     {
       "id": "HS-T03",
@@ -615,13 +625,15 @@
       "sha256": "75a2773fabee563033bb5127503a9b5149515a4c414e7099817effba616250c4",
       "bytes": 1614848,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-T03.glb",
       "preview": "previews/HS-T03.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-T03",
       "description": "底板锚栓、书网、挡板及穿线盖",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0201&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0201%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0201"
     },
     {
       "id": "HS-H01",
@@ -640,13 +652,15 @@
       "sha256": "846995d96cb675ddcdca05835701e8154fe1bdeba4ea73481b5feabb64d6c9c0",
       "bytes": 1985424,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-H01.glb",
       "preview": "previews/HS-H01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-H01",
       "description": "分体坐背垫、滚边、木扶手和锥腿",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0202&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0202%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0202"
     },
     {
       "id": "HS-H02",
@@ -665,13 +679,15 @@
       "sha256": "be4602db362cc5c8c8961eabc07bdcdf711ec828bac63f1deb2448c66cfa3043",
       "bytes": 1450032,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-H02.glb",
       "preview": "previews/HS-H02.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-H02",
       "description": "金属拉杆、中毂、石面和铜圈",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0203&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0203%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0203"
     },
     {
       "id": "HS-H03",
@@ -689,13 +705,15 @@
       "sha256": "b0e0e998c3f157f01bccf31a47ebb81e5eff176ba851afc9a0df71ebce15c976",
       "bytes": 2478836,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-H03.glb",
       "preview": "previews/HS-H03.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-H03",
       "description": "弧形木托、分段滚边坐垫和脚套",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0204&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0204%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0204"
     },
     {
       "id": "HS-E01",
@@ -714,13 +732,15 @@
       "sha256": "6fd62dcce9e3c85f49fb6bd6b3f5b3f30436e89d8d3dacfab681b157aa2f9789",
       "bytes": 1415608,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-E01.glb",
       "preview": "previews/HS-E01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-E01",
       "description": "独立木条、压钉、方钢横梁及脚垫",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0205&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0205%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0205"
     },
     {
       "id": "HS-E02",
@@ -739,13 +759,15 @@
       "sha256": "1a574c08e79ab893a368e3b587f1b22afd2747c5b5b957949ed0dbb6b378d5c1",
       "bytes": 2082844,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-E02.glb",
       "preview": "previews/HS-E02.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-E02",
       "description": "木格栅、分层台面、走线盖和踢脚",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0206&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0206%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0206"
     },
     {
       "id": "HS-E03",
@@ -764,13 +786,15 @@
       "sha256": "7030128eaccdb1d41ffa66b4575525026d07a284f5e7b7e901df28d2b0fe62ab",
       "bytes": 1770960,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-E03.glb",
       "preview": "previews/HS-E03.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-E03",
       "description": "斜撑、分隔片、底托及双挡杆",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0207&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0207%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0207"
     },
     {
       "id": "HS-C01",
@@ -786,13 +810,15 @@
       "sha256": "48428ad959023f1f5fc8b54f94324ceffd9e307d6b9c371ccc2a590a841d1334",
       "bytes": 2268984,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-C01.glb",
       "preview": "previews/HS-C01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-C01",
       "description": "石面、铜环、竖肋及喇叭座",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0208&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0208%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0208"
     },
     {
       "id": "HS-B01",
@@ -808,13 +834,15 @@
       "sha256": "0fbb2606ab7770a019e443e69dd0106e263c21fc4df09c41c2487a21bca621d4",
       "bytes": 934900,
       "origin": "底部包围盒中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/HS-B01.glb",
       "preview": "previews/HS-B01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#HS-B01",
       "description": "斜背板、分隔片、止口和空白价签槽",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0209&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0209%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0209"
     },
     {
       "id": "EX01",
@@ -832,13 +860,15 @@
       "sha256": "f2b27d2501b2f78afa937e3c2fc1fc31775ae112fd74abddf8f986f313f27236",
       "bytes": 2078052,
       "origin": "底座中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/EX01.glb",
       "preview": "previews/EX01.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#EX01",
       "description": "展陈",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0210&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0210%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0210"
     },
     {
       "id": "EX02",
@@ -856,13 +886,15 @@
       "sha256": "d94b21ae52447067b60fb911529094acf35e45362bc5c219ee7955664c5cffbc",
       "bytes": 2801720,
       "origin": "底座中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/EX02.glb",
       "preview": "previews/EX02.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#EX02",
       "description": "展陈",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0211&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0211%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0211"
     },
     {
       "id": "EX03",
@@ -880,13 +912,15 @@
       "sha256": "fe73024284c69f09f0e7e82a96198734ab86314f38d910bc480ba818607cb937",
       "bytes": 1010092,
       "origin": "底座中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/EX03.glb",
       "preview": "previews/EX03.webp",
       "author": "Nankong",
       "url": "https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/#EX03",
       "description": "展陈",
-      "status": "空间选型"
+      "status": "空间选型",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0212&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0212%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0212"
     },
     {
       "id": "SE01",
@@ -904,13 +938,15 @@
       "sha256": "37999363a141d237f8c9c1630e455764836a27d2ccf744911d97fa14a9a7b919",
       "bytes": 1196060,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE01.glb",
       "preview": "previews/SE01.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。紫红弧背、横向手孔、浅灰脚架。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0213&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0213%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0213"
     },
     {
       "id": "SE02",
@@ -928,13 +964,15 @@
       "sha256": "3aa4d1c807c69780f7c41681dcd06c4321ba82bb17ffa5e2e9856e07dfab3037",
       "bytes": 2158424,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE02.glb",
       "preview": "previews/SE02.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。浅色圆角板、浅灰桌架、下挂书网。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0214&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0214%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0214"
     },
     {
       "id": "SE03",
@@ -952,13 +990,15 @@
       "sha256": "0ffd444dcc9dbea4c2792d2d091f4d0b8d3c61f2da3722728ebe76b2b6b93f45",
       "bytes": 4258080,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE03.glb",
       "preview": "previews/SE03.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。白色前挡板、校名、斜屏、侧台。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0215&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0215%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0215"
     },
     {
       "id": "SE04",
@@ -976,13 +1016,15 @@
       "sha256": "25838b4ec081ae7aa77eb9ef079a8155238d58ff812f15334cdf2a4d8ec44b35",
       "bytes": 2438692,
       "origin": "背面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE04.glb",
       "preview": "previews/SE04.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。上下两层绿板、浅色框、下沿托槽。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0216&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0216%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0216"
     },
     {
       "id": "SE05",
@@ -1000,13 +1042,15 @@
       "sha256": "bf3d16743e65d22f11e2c12ef2896c9b7cc8de11bd569b75cbbda5a879c1a16a",
       "bytes": 369392,
       "origin": "背面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE05.glb",
       "preview": "previews/SE05.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。右侧宽幅屏面与边框。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0217&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0217%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0217"
     },
     {
       "id": "SE06",
@@ -1024,13 +1068,15 @@
       "sha256": "b0192a6ffda0efc3d1c7232a012ad4324a1f48f8f8aedfa7efda83f2ccc2e5d0",
       "bytes": 501832,
       "origin": "背面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE06.glb",
       "preview": "previews/SE06.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。两侧窄白音箱外形。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0218&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0218%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0218"
     },
     {
       "id": "SE07",
@@ -1048,13 +1094,15 @@
       "sha256": "d6b8c3f546d4990e380647e3ecf0b401c145ae33a6d23420530e763d2b0b0d9c",
       "bytes": 1418028,
       "origin": "背面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE07.glb",
       "preview": "previews/SE07.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。左侧支架下的黑白镜头组件。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0219&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0219%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0219"
     },
     {
       "id": "SE08",
@@ -1072,13 +1120,15 @@
       "sha256": "4061158523ab0d4abf4c9349adcdf7de5caead4ec12697662d10ca269f15c855",
       "bytes": 979484,
       "origin": "吊杆顶面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE08.glb",
       "preview": "previews/SE08.webp",
       "author": "Nankong",
       "url": "https://jsgzb.seu.edu.cn/2025/1121/c24802a550006/page.htm",
       "description": "按公开活动照片估绘。长条灯壳、双吊杆。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0220&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0220%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0220"
     },
     {
       "id": "SE09",
@@ -1096,13 +1146,15 @@
       "sha256": "4d00e9761e6da7af35f13325a4bd9c3c440338bdf29b82f484c41d114411c4f4",
       "bytes": 1837588,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE09.glb",
       "preview": "previews/SE09.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。浅木桌面、双段灰挡板、T 脚及小轮。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0221&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0221%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0221"
     },
     {
       "id": "SE10",
@@ -1120,13 +1172,15 @@
       "sha256": "54f12cf04994db01f0bc3a16646d9a873adbb0e3d715ca2d740a85f02b4b75cb",
       "bytes": 1371188,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE10.glb",
       "preview": "previews/SE10.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。白背、短扶手、深色坐垫及交叉脚。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0222&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0222%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0222"
     },
     {
       "id": "SE11",
@@ -1144,13 +1198,15 @@
       "sha256": "dcd374a0d85a3b87898bda7f2af4f3abc787d20c7f0283a17d35df6859fd53ae",
       "bytes": 553324,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE11.glb",
       "preview": "previews/SE11.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。深色长台、前挡板和框线。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0223&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0223%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0223"
     },
     {
       "id": "SE12",
@@ -1168,13 +1224,15 @@
       "sha256": "210ed5b2ffec1b6b288bc9cf372ab42640b588178289b9413ca8fb620360b0a4",
       "bytes": 1568256,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE12.glb",
       "preview": "previews/SE12.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。棕木边框和黑色软包靠背。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0224&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0224%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0224"
     },
     {
       "id": "SE13",
@@ -1192,13 +1250,15 @@
       "sha256": "cce035b3b014cdb2bc0a701f50d9aefd148be78349a2064191853222ea24497d",
       "bytes": 780984,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE13.glb",
       "preview": "previews/SE13.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。黑色矩形底座、倾斜扁杆、红色环。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0225&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0225%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0225"
     },
     {
       "id": "SE14",
@@ -1216,13 +1276,15 @@
       "sha256": "bccd4156e0d8e8e6138db3b6d622ad4447bc6e99c2fcdac1b490a7ad7cf0bc58",
       "bytes": 414072,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE14.glb",
       "preview": "previews/SE14.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。粉色折面、水平长条比例。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0226&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0226%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0226"
     },
     {
       "id": "SE15",
@@ -1240,13 +1302,15 @@
       "sha256": "f8a57585ef5e38cafe1bceade57ff3f85928c13b58636566a2d06ed429ac04e9",
       "bytes": 1684992,
       "origin": "背面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE15.glb",
       "preview": "previews/SE15.webp",
       "author": "Nankong",
       "url": "https://law.seu.edu.cn/2025/1022/c9375a542967/page.htm",
       "description": "按公开活动照片估绘。横向宽屏、暗边框。尺寸、隐藏构造需现场复核。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0227&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0227%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0227"
     },
     {
       "id": "SE16",
@@ -1264,13 +1328,15 @@
       "sha256": "62de003ef8df390d06b5d632eb27174d8a65139095c33589d5d0c4178d9c583e",
       "bytes": 14967712,
       "origin": "底面中心",
-      "license": "Nankong 项目内部复用",
+      "license": "南空原创 · 保留所有权利，使用须联系作者授权",
       "file": "models/SE16.glb",
       "preview": "previews/SE16.webp",
       "author": "Nankong",
       "url": "https://sfl.seu.edu.cn/2026/1130/c9826a591184/page.htm",
       "description": "301 报告厅演讲台 r4。校名采用东南大学视觉识别系统字形，台身按照片估绘，背部设备与内部构造待核实。",
-      "status": "按照片估绘"
+      "status": "按照片估绘",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20PJ0228&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9APJ0228%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "number": "PJ0228"
     }
   ]
 }

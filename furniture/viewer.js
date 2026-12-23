@@ -1,6 +1,6 @@
 // Copyright © 2026 Nankong. 保留所有权利
 const $=s=>document.querySelector(s), say=(s,t)=>$(s).textContent=t;
-const {models,byRoom}=await fetch('catalog.json').then(r=>r.json());
+const {models,byRoom}=await fetch('catalog.json?v=256').then(r=>r.json());
 const rows=models.slice().sort((a,b)=>rank(a)-rank(b)||a.id.localeCompare(b.id));
 function rank(a){return a.id==='SE16'?0:a.id.startsWith('SE')?1:2}
 for(const room of Object.keys(byRoom))$('#room').add(new Option(room,room));
@@ -24,6 +24,10 @@ async function open(){
  say('#group',r.id+'　/　'+r.rooms.join(' · '));say('#title',r.name);say('#description',r.description);
  say('#size','宽 × 深 × 高　'+r.size_m.map(n=>Math.round(n*1000)).join(' × ')+' mm　·　'+r.mount);
  say('#credit',r.author+' · '+(r.id.startsWith('PH')?'Poly Haven · CC0 1.0':'项目素材 · 保留权利'));
+ if(r.authorization){
+  const link=document.createElement('a');link.href=r.authorization;link.textContent='申请授权 ↗';link.target='_blank';link.rel='noopener';
+  $('#credit').append(' · '+r.number+' · ',link);
+ }
  say('#message','正在加载 GLB');$('#message').hidden=false;
  try{
   view??=setup();const load=await view;if(active!==r)return;

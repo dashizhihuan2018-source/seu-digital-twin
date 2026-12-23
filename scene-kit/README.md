@@ -1,22 +1,10 @@
-# 东南大学 · 三维模型调用
+# 新文科大楼与校园配景
 
-共 21 件，编号与代码生成世界一致。模型、预览、署名分别在 models、previews、credits 目录。model-index.json 含编号、相对路径、原始边界、建议试摆比例和 SHA-256。
-
-使用 load-model.js 时传入项目的 THREE 和 GLTFLoader 实例。默认保持原始坐标与比例。需要以底面中心为原点时传入 trial 选项。试摆比例仅用于方案演示，先按目标位置或实物校准尺寸与朝向。
-
-```js
-import {loadModel} from './load-model.js'
-const item = await loadModel(THREE, loader, 'PJ0236', {trial:true})
-scene.add(item)
-```
-
-Sketchfab 通用配景依 CC BY 4.0 使用。随模型保留作者、来源与许可，修改后说明变化。实际摆位由项目组按现场核对。
-
-JZ0191 为九龙湖新文科大楼构建 255 的正式外观，保留项目坐标。已有校园模型请按哈希复用，不要重复叠放。室内与场地仍由东大共模入口加载。另见[人文楼家具 49 件](https://dashizhihuan2018-source.github.io/seu-digital-twin/furniture/)。
+JZ0191 为构建 256 外观，保留原编号，仅供在线预览。[向南空申请授权](https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0191&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0191%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82)。其他 20 件按各自 CC BY 4.0 许可使用，请保留来源及署名。
 
 | 编号 | 模型 | 用途 | 试摆缩放 | 作者 |
 |---|---|---|---|---|
-| [JZ0191](models/JZ0191.glb) | 新文科大楼 · C17 | 九龙湖校区 | 1 | [Nankong](credits/JZ0191.md) |
+| [JZ0191](./#JZ0191) | 新文科大楼 · C17 | 九龙湖校区 | 1 | [Nankong](credits/JZ0191.md) |
 | [PJ0229](models/PJ0229.glb) | 曲柄升降画架 | 建筑美术教室 | 1 | [Virtual Museums of Małopolska](credits/PJ0229.md) |
 | [PJ0230](models/PJ0230.glb) | 单目生物显微镜 | 实验教学 | 0.01 | [Eugen Vahrushin](credits/PJ0230.md) |
 | [PJ0231](models/PJ0231.glb) | 橙色双臂夹灯 | 建筑设计教室 | 1 | [Kuutti Siitonen](credits/PJ0231.md) |
