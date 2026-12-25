@@ -4,6 +4,8 @@
 
 © 2026 Nankong 版权所有。原创建筑模型、渲染图、宣传片、建筑拆解、研究报告、交互设计和文字的版权归 Nankong 所有。仅供个人在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、改编、转载或分发。第三方资料的权利归各自权利人。
 
+[四牌楼 · 孟芳螭首](https://dashizhihuan2018-source.github.io/seu-digital-twin/chishou/) 可在同一视角切换 [E2a 现状估绘](https://dashizhihuan2018-source.github.io/seu-digital-twin/chishou/#E2a) 和 [R2 推定复原](https://dashizhihuan2018-source.github.io/seu-digital-twin/chishou/#R2)。角尖、分枝与背底等缺证细节属推定。E2a 参考 apis-ll 的[《龙头》](https://sketchfab.com/3d-models/828d0a491d09460db168365006894647)改作，依实景重建形体、石材并减面，原作采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。
+
 建筑环视提供 75 栋建筑的实时三维预览。点击建筑进入全屏，拖动旋转，滚轮或双指缩放，右键或双指平移。浏览器不支持自动全屏时，预览占满页面。
 
 网站只提供经处理的展示数据，仅供在线浏览，禁止下载、提取或商用。获取模型须[联系 Nankong](https://dashizhihuan2018-source.github.io/seu-digital-twin/#contact) 并取得授权。[三维浏览组件许可](orbit/LICENSE.txt)

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c3026">
+<meta name="description" content="在同一视角下旋转、放大东南大学四牌楼孟芳图书馆前的石雕螭首，对照现状估绘与破损前推定复原。">
+<title>孟芳螭首 · 东大数字孪生</title>
+<link rel="icon" href="../media/hall.svg">
+<link rel="stylesheet" href="stone.css">
+<script type="importmap">{"imports":{"three":"../furniture/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../"><img src="../media/hall.svg" width="35" height="35" alt="">东大数字孪生</a><a href="../#cases">返回建筑环视　↗</a></div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="place">四牌楼　/　孟芳图书馆前</p><h1>孟芳螭首</h1></div>
+    <div class="switch" role="group" aria-label="切换模型，保留视角与缩放">
+      <button data-model="E2a" aria-pressed="false">现状估绘 <small>E2a</small></button>
+      <button data-model="R2" aria-pressed="false">推定复原 <small>R2</small></button>
+    </div>
+  </div>
+  <section class="display" aria-label="螭首三维对照">
+    <div id="stage" aria-busy="true">
+      <img id="poster" alt="推定复原版螭首斜前视图" src="stone.webp">
+      <canvas id="model" tabindex="0" aria-label="石雕螭首三维模型，可拖动旋转，方向键旋转，加减键缩放，Home 复位"></canvas>
+      <div class="controls">
+        <button id="plus" aria-label="放大" title="放大">＋</button><button id="minus" aria-label="缩小" title="缩小">−</button><button id="reset" aria-label="恢复初始视角" title="恢复初始视角">↺</button>
+      </div>
+      <div class="status"><span id="status" role="status">正在载入三维模型…</span><button hidden id="retry">重试</button></div>
+      <noscript>请启用 JavaScript 以查看三维模型。静态图为推定复原版。</noscript>
+    </div>
+    <div class="bar">
+      <div id="views" role="group" aria-label="观察视角">
+        <button data-shot="hero" aria-pressed="true">全貌</button><button data-shot="front">正视</button><button data-shot="side">侧视</button><button data-shot="top">俯视</button><button data-shot="horn">龙角</button><button data-shot="eye">眉眼</button><button data-shot="mouth">口内</button><button data-shot="rear">鳞背</button>
+      </div>
+      <p class="hint">拖动旋转 · 滚轮或双指缩放 · 切换版本保留视角</p>
+    </div>
+  </section>
+  <section class="info">
+    <h2 id="feature">雕件全貌</h2>
+    <div><p id="note" aria-live="polite">从低伏的鳞背到仰起的鼻端，沿石雕的侧影观察双角的走向。选择上方版本可在同一视角下比较。</p>
+    <p>两版均依据实景估绘。修复版沿残存轮廓补齐缺损，角尖、短枝、远侧眉眼和背底遮挡处仍属推定。<a href="https://history.seu.edu.cn/2018/0321/c19863a210029/page.htm">东南大学校史馆《螭首》 ↗</a></p></div>
+  </section>
+  <details><summary>模型来源与使用许可</summary>
+    <p>现状版 E2a 参考 apis-ll 的<a href="https://sketchfab.com/3d-models/828d0a491d09460db168365006894647">《龙头》</a>改作，原作采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。模型依实景重建头角、眉眼、口鼻、牙齿、身段和石材，网页展示版统一坐标并减面。</p>
+    <p>推定复原版 R2 由 Nankong 重新建模。本站原创内容仅供在线浏览，模型授权请<a href="../#contact">联系 Nankong</a>。第三方内容遵循各自许可。<a href="../furniture/vendor/THREE-LICENSE.txt">Three.js 许可</a></p>
+  </details>
+</main>
+<footer class="wrap">Copyright © 2026 Nankong. 保留所有权利</footer>
+<script type="module">
+import('./viewer.js').catch(()=>{document.querySelector('#status').textContent='三维组件未能载入，当前为推定复原静态图。';const retry=document.querySelector('#retry');retry.hidden=false;retry.onclick=()=>location.reload()})
+</script>
+</body>
+</html>

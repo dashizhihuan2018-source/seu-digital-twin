@@ -1,0 +1,64 @@
+:root{--forest:#0c3026;--leaf:#4b654e;--gold:#e9c574;--paper:#fcfbf6;--rule:#dcded2;--song:"Songti SC",STSong,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:var(--paper);color:var(--forest);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+button{appearance:none;border:none;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #b07c19;outline-offset:2px}
+.wrap{width:min(1392px,91%);margin-inline:auto}
+header{background:var(--forest);color:var(--paper)}
+header .wrap,.brand,.intro,.bar,.switch,#views{display:flex;align-items:center}
+header .wrap,.intro,.bar{justify-content:space-between}
+header .wrap{min-height:64px;font-size:14px}
+header a{text-decoration:none}
+header a:hover{color:var(--gold)}
+.brand{gap:12px;font-weight:600;letter-spacing:.08em;font-size:18px}
+.intro{margin:clamp(20px,3.3vh,46px) 0 22px;gap:14px;align-items:end}
+.place{font-size:13px;letter-spacing:.14em;color:var(--leaf);margin-bottom:5px}
+h1,h2{font-family:var(--song);letter-spacing:.06em;line-height:1.2}
+h1{font-size:clamp(40px,4vw,62px)}
+.switch{background:#edeee6;border:1px solid var(--rule);padding:4px;border-radius:7px}
+.switch button{padding:10px 22px;font-weight:600;border-radius:4px}
+small{font:12px ui-monospace,monospace;margin-left:5px}
+.switch button[aria-pressed=true]{background:var(--forest);color:white;box-shadow:0 3px 5px #13302820}
+.switch button[aria-pressed=true] small{color:var(--gold)}
+#stage{position:relative;isolation:isolate;height:clamp(390px,min(58vw,63svh),790px);background:radial-gradient(ellipse at 57% 44%,#fcfaf3 0%,#f0eee5 59%,#e2e2d7 100%);overflow:hidden}
+#model,#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#model{cursor:grab;touch-action:none}
+#model:active{cursor:grabbing}
+#model:focus-visible{outline-offset:-4px}
+.controls{display:grid;position:absolute;right:18px;top:50%;transform:translateY(-50%);background:#fcfbf6ef;border:1px solid #0c30261a;border-radius:6px;box-shadow:0 3px 14px #0c302610}
+.controls button{width:43px;height:44px;font-size:22px}
+.controls button+button{border-top:1px solid var(--rule)}
+.status,noscript{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--paper);padding:8px 14px;font-size:14px;border-radius:4px;width:max-content;max-width:95%;text-align:center}
+.status:has(#status:empty){display:none}
+#retry{margin-left:10px;text-decoration:underline}
+.bar{gap:8px;border-bottom:1px solid var(--rule);padding:12px 0 14px}
+#views{gap:2px}
+#views button{font-size:15px;padding:9px clamp(10px,1.2vw,20px);border-radius:4px;white-space:nowrap}
+#views button[aria-pressed=true]{color:var(--forest);background:#e3e9da;font-weight:600}
+@media(hover:hover){button:hover{background:#0c30260e}#views button:hover{background:#e3e9da}}
+.hint{font-size:13px;color:var(--leaf)}
+.info{display:grid;grid-template-columns:clamp(175px,22%,320px) 1fr;gap:20px;padding:32px 0;max-width:1180px}
+h2{font-size:26px}
+p+p{margin-top:10px}
+.info p+p,details,footer{color:var(--leaf);font-size:14px}
+details{border-block:1px solid var(--rule);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0;max-width:900px}
+footer{padding:25px 0 44px;font-size:12px}
+@media(max-width:990px){.bar{flex-direction:column}.hint{font-size:12px}#views{width:100%;justify-content:space-between}}
+@media(max-width:680px){
+  header .wrap{min-height:52px;font-size:12px}.brand{font-size:15px;gap:8px}.brand img{width:28px;height:28px}
+  .intro{display:block;margin:20px 0 12px}.intro>div:first-child{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between}
+  .place{font-size:11px;letter-spacing:.03em;margin:0}
+  h1{font-size:clamp(27px,8.4vw,37px)}
+  .switch{margin-top:16px}.switch button{padding:9px 0;flex:1;font-size:15px}
+  #stage{height:clamp(280px,92vw,52svh);margin-inline:-4.9%}
+  .controls{display:flex;right:10px;bottom:10px;top:auto;transform:none}.controls button{height:38px;width:40px;font-size:20px}
+  .controls button+button{border-top:none;border-left:1px solid var(--rule)}
+  .status{bottom:auto;top:10px;font-size:12px}
+  #views{display:grid;grid-template-columns:repeat(4,1fr)}#views button{padding:8px 0}
+  .info{display:block;padding:22px 0;font-size:15px}h2{font-size:22px;margin-bottom:12px}
+  .hint{font-size:clamp(10px,3vw,13px);text-align:center}
+}
