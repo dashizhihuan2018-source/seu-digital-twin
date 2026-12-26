@@ -2,16 +2,17 @@
   "JZ0191": {
     "name": "新文科大楼 · C17",
     "topic": "九龙湖校区",
-    "note": "东南大学九龙湖校区，构建 256。主楼东北角的横梁、窗台与竖框已对齐，保留裙房和其他立面。",
+    "note": "九龙湖校区新文科大楼，构建 261 更新南立面及左墙。保留东北角窗框和横梁的对齐修订。",
     "file": "models/JZ0191.glb",
     "preview": "previews/JZ0191.webp",
     "credits": "credits/JZ0191.md",
-    "source": "https://github.com/dashizhihuan2018-source/code-generated-world-buildings/blob/c8c24b1b7626b066fe23a963d8b8c5fd2765e79f/catalogs/seu-c17.md",
+    "source": "https://github.com/dashizhihuan2018-source/code-generated-world-buildings/blob/8dcc6a958875a7dbc34f9c049e057dda5d1bff0d/catalogs/seu-c17.md",
     "author": "Nankong",
-    "license": "南空原创 · 保留所有权利，使用须联系作者授权",
-    "licenseUrl": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0191&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0191%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
-    "sha256": "f1906abc8fb1b15d5ecaad2a62b6221c8d4feca07724880354fd4eea82771176",
-    "bytes": 61685244,
+    "license": "南空原创部分保留所有权利，使用须联系作者授权",
+    "licenseUrl": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0191&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0191%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+    "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0191&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0191%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+    "sha256": "77195abf977faf16fcb2faeff9138d099e942f2f75d5d6afd6649d7d8fbb03de",
+    "bytes": 61141712,
     "rawXYZ": [
       181.72231674194336,
       88.51000213623047,
@@ -22,8 +23,85 @@
       1.25,
       0.87,
       2
+    ]
+  },
+  "JZ0192": {
+    "name": "李文正图书馆",
+    "topic": "九龙湖校区",
+    "note": "九龙湖校区李文正图书馆。整楼展示双庭院、屋顶与南广场台阶，可切换至南入口 R2a 查看门廊。",
+    "file": "models/JZ0192.glb",
+    "preview": "previews/JZ0192.webp",
+    "credits": "credits/JZ0192.md",
+    "source": "https://github.com/dashizhihuan2018-source/code-generated-world-buildings/blob/8dcc6a958875a7dbc34f9c049e057dda5d1bff0d/catalogs/seu-library.md",
+    "author": "Nankong",
+    "license": "南空原创部分保留所有权利，使用须联系作者授权",
+    "licenseUrl": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0192&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0192%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+    "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0192&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0192%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+    "sha256": "cb7856ffc2a1283b4e89da8762a7b77893b4ffac69b22dcbce6fcb42a0b6ae25",
+    "bytes": 6895560,
+    "rawXYZ": [
+      208.21595764160156,
+      34.639536162519036,
+      148.29085377931312
     ],
-    "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0191&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0191%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82"
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ],
+    "partView": {
+      "name": "李文正图书馆 · 南入口",
+      "topic": "九龙湖校区",
+      "note": "南入口 R2a 局部模型，展示台阶、花池、雨棚与幕墙。与整楼共用 JZ0192，仅供局部对照。",
+      "file": "models/JZ0192-south.glb",
+      "preview": "previews/JZ0192-south.webp",
+      "credits": "credits/JZ0192.md",
+      "source": "https://github.com/dashizhihuan2018-source/code-generated-world-buildings/blob/8dcc6a958875a7dbc34f9c049e057dda5d1bff0d/catalogs/seu-library.md",
+      "author": "Nankong",
+      "license": "南空原创部分保留所有权利，使用须联系作者授权",
+      "licenseUrl": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0192&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0192%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20JZ0192&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9AJZ0192%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+      "sha256": "24b7ef93d9f9279363ab32447b237afdffc7afe3f37968700119757769bed2bd",
+      "bytes": 3460656,
+      "rawXYZ": [
+        120.59157180786133,
+        26.475088953971863,
+        57.61758232116699
+      ],
+      "trialScale": 1,
+      "direction": [
+        1.25,
+        0.87,
+        2
+      ]
+    }
+  },
+  "SM0059": {
+    "name": "法国梧桐",
+    "topic": "四牌楼校区",
+    "note": "四牌楼校区巡检 003 号梧桐，树高约 27.7 米。保留枝杈、根颈涂白与夏叶，R5 树皮烘焙为静态材质。",
+    "file": "models/SM0059.glb",
+    "preview": "previews/SM0059.webp",
+    "credits": "credits/SM0059.md",
+    "source": "https://github.com/dashizhihuan2018-source/code-generated-world-trees/blob/a7b5d5b3c9eddb7eeecc33e3054f7d54ea5bede9/catalogs/seu-plane.md",
+    "author": "Nankong",
+    "license": "南空原创部分保留所有权利，使用须联系作者授权",
+    "licenseUrl": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20SM0059&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9ASM0059%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+    "authorization": "https://github.com/dashizhihuan2018-source/code-generated-world/issues/new?title=%E6%A8%A1%E5%9E%8B%E6%8E%88%E6%9D%83%E7%94%B3%E8%AF%B7%20%C2%B7%20SM0059&body=%E6%A8%A1%E5%9E%8B%E7%BC%96%E5%8F%B7%EF%BC%9ASM0059%0A%E7%94%A8%E9%80%94%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%9C%9F%E9%99%90%EF%BC%9A%0A%0A%E8%AF%B7%E5%8B%BF%E5%9C%A8%E5%85%AC%E5%BC%80%E8%AE%AE%E9%A2%98%E5%A1%AB%E5%86%99%E9%9A%90%E7%A7%81%E4%BF%A1%E6%81%AF%E6%88%96%E4%B8%8A%E4%BC%A0%E4%BF%9D%E5%AF%86%E6%96%87%E4%BB%B6%E3%80%82",
+    "sha256": "cbf690ac3bc2d7230ce7f91c84a58de04da89cb77c046c1da0294d9672a9f29d",
+    "bytes": 3914600,
+    "rawXYZ": [
+      23.43453270169539,
+      27.686107690213344,
+      22.98668026923324
+    ],
+    "trialScale": 1,
+    "direction": [
+      1.25,
+      0.87,
+      2
+    ]
   },
   "PJ0229": {
     "name": "曲柄升降画架",

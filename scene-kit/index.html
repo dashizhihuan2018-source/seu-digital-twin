@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>新文科大楼与校园配景 · 东大数字孪生</title>
+<link rel="icon" href="data:,"><title>东南大学校园模型 · 东大数字孪生</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#163e35;font:16px/1.65 system-ui,sans-serif}a{color:inherit;text-underline-offset:5px}main,header,footer{width:min(1320px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:1px solid #bcc6bc}header b{font:600 21px serif}header a,footer a{text-decoration:none}small,.tag{font:13px monospace;letter-spacing:.06em;color:#50766b}.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);margin:36px 0 44px;gap:4%;align-items:center}.view{position:relative;background:#e5e6df;aspect-ratio:4/3}.view img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}canvas{touch-action:none}.view small{position:absolute;bottom:12px;left:16px;background:#f7f6efe0;padding:4px 9px}button,.btn{border:0;font:inherit;cursor:pointer;color:inherit;background:none;padding:0}.btn{display:inline-block;background:#164c40;color:white;text-decoration:none;padding:11px 19px;border-radius:3px}h1,h2{font-family:Songti SC,STSong,serif;line-height:1.2;margin:16px 0}h1{font-size:clamp(30px,3vw,46px)}h2{font-size:28px}dl{display:grid;grid-template-columns:85px 1fr;gap:6px;font-size:14px;padding:18px 0;border-block:1px solid #ccd2c8;margin:22px 0}dt{color:#60736d}dd{margin:0;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 16px;margin:16px 0 40px}.cards button{text-align:left;align-self:start}.cards img{width:100%;display:block;aspect-ratio:4/3;border-radius:3px;margin-bottom:9px}.cards button:hover img,.cards [aria-pressed=true] img{outline:2px solid #1b6554;outline-offset:2px}.cards strong{display:block}.links{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.links a{font-size:14px}footer{border-top:1px solid #bcc6bc;font-size:13px}#back{color:#416a5c;font-size:14px;text-decoration:underline;text-underline-offset:4px}#hint{pointer-events:none}#listtitle{border-top:1px solid #bcc6bc;padding-top:8px}
 @media(max-width:950px){.cards{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr;gap:22px;margin-top:18px}}@media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}body{font-size:14px}header b{font-size:17px}h2{font-size:24px}.row{gap:5px}.links{gap:12px}header{padding:14px 0}}
@@ -10,21 +10,21 @@
 <body><header><b><a href="../">东大数字孪生</a>　/　校园模型</b><a href="../furniture/">人文楼家具 49 件 ↗</a></header>
 <main><section class="hero"><div class="view"><img id="poster" alt=""><canvas hidden></canvas><small id="hint">模型实渲</small></div>
 <div><div class="tag" id="tag"></div><h1></h1><p id="note"></p><dl id="spec"></dl>
-<div class="links"><button class="btn" id="play">打开 3D 预览</button><button id="detail" hidden>东北角近景</button><a id="download" download>下载 GLB ↓</a><a id="source">模型来源 ↗</a><a id="credit">署名与许可</a></div></div></section>
-<div class="row" id="listtitle"><h2>校园配景 <small>20 件</small></h2><button id="back">返回新文科大楼 ↑</button></div>
+<div class="links"><button class="btn" id="play">打开 3D 预览</button><button id="part" hidden>查看南入口</button><button id="detail" hidden>南立面近景</button><a id="download" download>下载 GLB ↓</a><a id="source">模型来源 ↗</a><a id="credit">署名与许可</a></div></div></section>
+<div class="row" id="listtitle"><h2>更多校园模型 <small>22 件</small></h2><button id="back">返回新文科大楼 ↑</button></div>
 <div class="cards"></div></main>
-<footer><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="model-index.json?v=256">查看模型与许可</a><a href="https://dashizhihuan2018-source.github.io/code-generated-world/?collection=seu#library">东大场景库 ↗</a></footer>
+<footer><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="model-index.json?v=261">查看模型与许可</a><a href="https://dashizhihuan2018-source.github.io/code-generated-world/?collection=seu#library">东大场景库 ↗</a></footer>
 <script type="module">
-const $=s=>document.querySelector(s),items=await fetch('model-index.json?v=256').then(r=>r.json()),canvas=$('canvas');
+const $=s=>document.querySelector(s),items=await fetch('model-index.json?v=261').then(r=>r.json()),canvas=$('canvas');
 let id,version=0,engine,active,frame,dispose;
-function show(){
+function show(part=false){
  const key=location.hash.slice(1);id=Object.hasOwn(items,key)?key:'JZ0191';
  version++;cancelAnimationFrame(frame);if(active){dispose(active);active=null}
- const a=items[id];canvas.hidden=true;$('#poster').hidden=false;$('#poster').src=a.preview+'?v='+a.sha256.slice(0,12);$('#poster').alt=a.name;
+ const a=part?items[id].partView:items[id];canvas.hidden=true;$('#poster').hidden=false;$('#poster').src=a.preview+'?v='+a.sha256.slice(0,12);$('#poster').alt=a.name;
  $('#hint').textContent='模型实渲';$('#tag').textContent=id+'　/　'+a.topic;$('h1').textContent=a.name;$('#note').textContent=a.note;
  $('#play').disabled=false;$('#play').textContent='打开 3D 预览';
  $('#spec').replaceChildren();
- for(const [label,val] of [['模型文件','GLB · '+(a.bytes/1048576).toFixed(1)+' MiB'],['作者',a.author],['许可',a.license],['用途',id==='JZ0191'?'外观估绘，不含室内与设备数据':'场景参考，尺寸与位置需现场复核']]){
+ for(const [label,val] of [['模型文件','GLB · '+(a.bytes/1048576).toFixed(1)+' MiB'],['作者',a.author],['许可',a.license],['用途',id.startsWith('JZ')?'外观估绘，不含室内与设备数据':'场景参考，尺寸与位置需现场复核']]){
  const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=val;$('#spec').append(dt,dd)}
  const link=$('#download');
  link.href=a.authorization || a.file;
@@ -32,33 +32,37 @@ function show(){
  link.textContent=a.authorization?'向南空申请授权 ↗':'下载 GLB ↓';
  link.target=a.authorization?'_blank':'_self';link.rel='noopener';
  $('#detail').hidden=true;
+ $('#part').hidden=!items[id].partView;
+ $('#part').textContent=part?'返回整楼':'查看南入口';
+ $('#part').onclick=()=>{const wasActive=!!active;show(!part);if(wasActive)$('#play').click()};
+ $('#play').onclick=()=>play(a);
  $('#source').href=a.source;$('#credit').href=a.credits;
  for(const b of document.querySelectorAll('.cards button'))b.setAttribute('aria-pressed',b.dataset.id===id)
 }
 for(const [k,a] of Object.entries(items)){
  if(k==='JZ0191')continue;
  const btn=document.createElement('button'),img=new Image(),name=document.createElement('strong'),num=document.createElement('small');
- img.src=a.preview;img.alt='';name.textContent=a.name;num.textContent=k+' · '+a.topic;btn.dataset.id=k;btn.append(img,name,num);btn.onclick=()=>{location.hash=k;scrollTo(0,0)};$('.cards').append(btn)
+ img.src=a.preview+'?v='+a.sha256.slice(0,12);img.alt='';name.textContent=a.name;num.textContent=k+' · '+a.topic;btn.dataset.id=k;btn.append(img,name,num);btn.onclick=()=>{location.hash=k;scrollTo(0,0)};$('.cards').append(btn)
 }
 $('#back').onclick=()=>{location.hash='JZ0191';scrollTo(0,0)};
-window.onhashchange=show;show();
+window.onhashchange=()=>show();show();
 $('#detail').onclick=()=>{
  if(!active || id!=='JZ0191')return;
  const close=engine.toggleDetail();
- $('#detail').textContent=close?'返回全景':'东北角近景';
+ $('#detail').textContent=close?'返回全景':'南立面近景';
 };
-$('#play').onclick=async()=>{
+async function play(a){
  if(active){show();return}
- const ticket=version,a=items[id];$('#play').disabled=true;$('#hint').textContent='加载三维模型…';
+ const ticket=version;$('#play').disabled=true;$('#hint').textContent='加载三维模型…';
  try{
- const [{studio,disposeObject},{GLTFLoader}]=await Promise.all([import('./studio.js'),import('../furniture/vendor/viewer-tools.js')]);
+ const [{studio,disposeObject},{GLTFLoader,MeshoptDecoder}]=await Promise.all([import('./studio.js'),import('../furniture/vendor/viewer-tools.js')]);
  dispose=disposeObject;engine??=studio(canvas,{interactive:true});
- const [{scene}]=await Promise.all([new GLTFLoader().loadAsync(a.file+'?v='+a.sha256.slice(0,12)),engine.environmentReady]);
+ const [{scene}]=await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(a.file+'?v='+a.sha256.slice(0,12)),engine.environmentReady]);
  if(ticket!==version){dispose(scene);return}
- active=scene;engine.show(scene,{componentView:id==='JZ0191'?{target:[51.87,31.26,-43.25],direction:[.656,.048,-.754],extent:21}:undefined,direction:a.direction,background:'#e5e6df'});$('#detail').hidden=id!=='JZ0191';$('#detail').textContent='东北角近景';canvas.hidden=false;$('#poster').hidden=true;
+ active=scene;engine.show(scene,{componentView:id==='JZ0191'?{target:[0,32,28],direction:[-.49,.04,1],extent:66}:undefined,direction:a.direction,background:'#e5e6df'});$('#detail').hidden=id!=='JZ0191';$('#detail').textContent='南立面近景';canvas.hidden=false;$('#poster').hidden=true;
  $('#hint').textContent='拖动旋转 · 滚轮或双指缩放';$('#play').textContent='返回实渲图';
  function draw(){if(ticket!==version)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h&&(w!==canvas.width||h!==canvas.height))engine.resize(w,h);engine.draw();frame=requestAnimationFrame(draw)}draw()
- }catch(e){if(ticket===version)$('#hint').textContent='加载失败，请重试或下载 GLB';console.error(e)}
+ }catch(e){if(ticket===version)$('#hint').textContent='加载失败，请重试';console.error(e)}
  finally{if(ticket===version)$('#play').disabled=false}
 }
 </script></body></html>
